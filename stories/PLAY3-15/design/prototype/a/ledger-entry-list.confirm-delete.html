@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="design-viewport" content="1280x800">
+<title>Ledger entry list (confirm delete)</title>
+<link rel="stylesheet" href="tokens.css">
+<style>.sr{position:absolute;left:-9999px}
+.backdrop{position:fixed;inset:0;background:rgba(31,41,51,.45);z-index:10}
+.modal{position:fixed;z-index:11;left:50%;top:50%;transform:translate(-50%,-50%);width:440px;background:var(--surface);border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.25);padding:var(--sp-5)}
+.modal h2{margin:0 0 var(--sp-2);font-size:18px}
+.modal p{margin:0 0 var(--sp-4);color:var(--ink-2)}
+.named{margin:0 0 var(--sp-5);border:1px solid var(--line);border-radius:var(--radius);background:var(--bg)}
+.named div{display:flex;justify-content:space-between;gap:var(--sp-4);padding:var(--sp-2) var(--sp-3);border-bottom:1px solid var(--line)}
+.named div:last-child{border-bottom:0}
+.named dt{color:var(--ink-3);font-size:var(--fs-s)} .named dd{margin:0;font-weight:600;text-align:right}
+.named .neg{color:var(--neg)}
+.modal-a{display:flex;justify-content:flex-end;gap:var(--sp-2)}</style>
+</head>
+<body>
+<a class="backdrop" href="ledger-entry-list.html" aria-label="Close and keep the entry"></a>
+<div class="modal" role="dialog" aria-labelledby="dlg-t" data-change="new">
+  <h2 id="dlg-t">Delete this entry?</h2>
+  <p>This removes the entry from the ledger.</p>
+  <dl class="named"><div><dt>Date</dt><dd>18 Nov 2026</dd></div><div><dt>Entry</dt><dd>Printer toner — Office Depot</dd></div><div><dt>Amount</dt><dd class="neg">−₪412.50</dd></div></dl>
+  <div class="modal-a"><a class="btn btn-secondary" href="ledger-entry-list.html">Cancel</a><a class="btn btn-primary" href="ledger-entry-list.html#deleted">Delete</a></div>
+</div>
+<header class="topbar"><div class="wrap">
+  <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="#0F766E"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><span>Ledger</span></div>
+  <nav class="nav"><span class="current">Entries</span><span>Reports</span></nav>
+  <a class="back" href="index.html">← Prototype overview</a>
+</div></header>
+<main class="wrap">
+  <div class="pagehead"><h1>Entries</h1><p>November 2026 · 8 entries</p></div>
+  <div class="card"><table class="entries">
+  <thead><tr><th>Date</th><th>Memo</th><th>Category</th><th class="num">Amount</th><th><span class="sr">Actions</span></th></tr></thead>
+  <tbody>
+<tr id="e-1124"><td class="date">24 Nov 2026</td><td>Client payment — Levi & Co. invoice 1187</td><td class="cat">Income</td><td class="num pos">+₪18,400.00</td><td class="act"><button class="rowbtn" type="button" data-change="changed">Delete</button></td></tr>
+<tr id="e-1121"><td class="date">21 Nov 2026</td><td>Office rent — December</td><td class="cat">Rent</td><td class="num neg">−₪6,250.00</td><td class="act"><button class="rowbtn" type="button" data-change="changed">Delete</button></td></tr>
+<tr id="e-1118"><td class="date">18 Nov 2026</td><td>Printer toner — Office Depot</td><td class="cat">Office supplies</td><td class="num neg">−₪412.50</td><td class="act"><button class="rowbtn" type="button" data-change="changed">Delete</button></td></tr>
+<tr id="e-1115"><td class="date">15 Nov 2026</td><td>AWS hosting — October</td><td class="cat">Software</td><td class="num neg">−$186.40</td><td class="act"><button class="rowbtn" type="button" data-change="changed">Delete</button></td></tr>
+<tr id="e-1112"><td class="date">12 Nov 2026</td><td>Train tickets — Haifa client visit</td><td class="cat">Travel</td><td class="num neg">−₪96.00</td><td class="act"><button class="rowbtn" type="button" data-change="changed">Delete</button></td></tr>
+<tr id="e-1109"><td class="date">9 Nov 2026</td><td>Accountant fee — Q3 review</td><td class="cat">Professional fees</td><td class="num neg">−₪1,800.00</td><td class="act"><button class="rowbtn" type="button" data-change="changed">Delete</button></td></tr>
+<tr id="e-1105"><td class="date">5 Nov 2026</td><td>Client payment — Orbit Labs invoice 1179</td><td class="cat">Income</td><td class="num pos">+€2,350.00</td><td class="act"><button class="rowbtn" type="button" data-change="changed">Delete</button></td></tr>
+<tr id="e-1102"><td class="date">2 Nov 2026</td><td>Coffee beans — kitchen</td><td class="cat">Office supplies</td><td class="num neg">−₪138.90</td><td class="act"><button class="rowbtn" type="button" data-change="changed">Delete</button></td></tr>
+  </tbody></table></div>
+  <p class="foot">Amounts in the entry's own currency.</p>
+</main>
+</body></html>
