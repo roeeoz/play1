@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLAY3-13 · Screens</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+.g { max-width: 960px; margin: 0 auto; padding: var(--space-8) var(--space-6) var(--space-12); }
+h1 { margin: 0 0 var(--space-1); font-size: 26px; font-weight: 600; }
+.intro { margin: 0 0 var(--space-8); color: var(--on-surface-variant); line-height: 21px; }
+h2 { margin: 0 0 var(--space-1); font-size: 20px; font-weight: 600; }
+h2 span { color: var(--on-surface-variant); margin-right: 8px; }
+.delta { margin: 0 0 var(--space-6); color: var(--on-surface-variant); }
+.state { margin-bottom: var(--space-8); }
+h3 { margin: 0 0 2px; font-size: var(--halo-text-title); font-weight: 600; }
+.state__line { margin: 0 0 var(--space-3); color: var(--on-surface-variant); font-size: var(--halo-text-small); }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-4); }
+.card { display: flex; flex-direction: column; gap: 4px; border: 1px solid var(--outline); border-radius: var(--radius-md); padding: var(--space-4); background: var(--surface-container); text-decoration: none; }
+.card:hover { border-color: var(--primary-solid); }
+.card strong { color: var(--primary-text); font-size: var(--halo-text-title); }
+.card span { color: var(--on-surface-variant); font-size: var(--halo-text-small); }
+figure { margin: 0; }
+figcaption { margin-top: var(--space-2); font-size: var(--halo-text-small); }
+.frame { display: block; overflow: hidden; border: 1px solid var(--outline); border-radius: var(--radius-md); background: var(--surface); box-shadow: 0 6px 18px -6px rgba(22,33,43,.18); }
+.frame:hover { border-color: var(--primary-solid); }
+.frame iframe { border: 0; transform-origin: 0 0; pointer-events: none; }
+.desk { width: 768px; height: 480px; }
+.desk iframe { width: 1280px; height: 800px; transform: scale(.6); }
+.mob { width: 234px; height: 506px; }
+.mob iframe { width: 390px; height: 844px; transform: scale(.6); }
+.notes { border-top: 1px solid var(--outline); padding-top: var(--space-6); color: var(--on-surface-variant); font-size: var(--halo-text-small); line-height: 19px; }
+.notes h2 { font-size: var(--halo-text-title); color: var(--on-surface); }
+.notes ul { padding-left: 18px; }
+a { color: var(--primary-text); }
+</style>
+</head>
+<body>
+<main class="g">
+  <h1>PLAY3-13 · “Create drafts for” on New Epic</h1>
+  <p class="intro">Every screen and state of the approved structure, drawn from prototype concept A (Inline). Open each state’s desktop and mobile page from its pair below.</p>
+  <section>
+    <h2><span>01</span>New Epic</h2>
+    <p class="delta">Adds the “Create drafts for: PRD | PRD and stories” segmented control under the Jira board and Confluence pills, with one line under it saying what the agent drafts; the rest of the page is as it is today.</p>
+    <div class="state">
+      <h3>Default: “PRD” selected</h3>
+      <p class="state__line">Line under the choice: “The agent drafts the PRD. You ask for the stories after you approve it.”</p>
+      <div class="pair">
+        <a class="card" href="new-epic.default.html"><strong>Desktop</strong><span>new-epic.default.html · 1280 × 800</span></a>
+        <a class="card" href="new-epic.default.mobile.html"><strong>Mobile</strong><span>new-epic.default.mobile.html · 390 × 844</span></a>
+      </div>
+    </div>
+    <div class="state">
+      <h3>“PRD and stories” selected</h3>
+      <p class="state__line">Line under the choice: “The agent drafts the PRD and the user stories together.”</p>
+      <div class="pair">
+        <a class="card" href="new-epic.prd-and-stories.html"><strong>Desktop</strong><span>new-epic.prd-and-stories.html · 1280 × 800</span></a>
+        <a class="card" href="new-epic.prd-and-stories.mobile.html"><strong>Mobile</strong><span>new-epic.prd-and-stories.mobile.html · 390 × 844</span></a>
+      </div>
+    </div>
+  </section>
+  <section class="notes">
+    <h2>Choices made in this screen set</h2>
+    <ul>
+      <li>Drawn from concept A: a 36 px fully rounded segmented control, like the pills above it, labelled “Create drafts for”; the selected option uses Halo’s light blue (primary container, #DBEEF7) with primary text (#005F8C), semibold.</li>
+      <li>The control works as a radio group: “PRD” is selected at first; either option can be clicked on any page and the line under it follows (CSS only).</li>
+      <li>Line under the choice — PRD: “The agent drafts the PRD. You ask for the stories after you approve it.” PRD and stories: “The agent drafts the PRD and the user stories together.”</li>
+      <li>Everything else is New Epic as it is today (NewEpicPage.tsx, NewEpicPage.css, the tokens in src/index.css), filled with a sample epic. Only the new control carries the change mark.</li>
+      <li>“Create epic” keeps today’s Halo blue (#0073AA) and today’s placement on a phone, not the brand teal or the full-width phone button from product memory: the story says everything else on the page stays as it is today.</li>
+      <li>On a phone the label and the control share one line and the line under them wraps; the page scrolls from its top, as today’s page does when the window is short.</li>
+      <li>While the epic is being created the control is disabled like the other fields, and a failed create keeps the selection; neither is a state the inventory names, so neither is drawn.</li>
+      <li>“Create epic” and “Cancel” lead to screens that stay as they are today, so they are drawn and are not links; each page has “Back to the gallery” at the top left. The workspace sidebar is not drawn: it does not change.</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

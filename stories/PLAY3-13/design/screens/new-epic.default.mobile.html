@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Epic</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+.proto-back { position: fixed; top: 12px; left: 16px; z-index: 5; color: var(--primary-text); font-size: var(--halo-text-small); text-decoration: none; }
+.proto-back:hover { text-decoration: underline; }
+.ne { display: flex; box-sizing: border-box; min-height: 100vh; align-items: center; justify-content: center; padding: var(--space-12) var(--space-6); }
+.ne__column { width: 100%; max-width: 656px; margin: 0 auto; }
+.ne__title { display: flex; align-items: center; justify-content: center; gap: var(--space-3); margin: 0 0 var(--space-2); font-size: 34px; font-weight: 600; line-height: 40px; }
+.ne__title-icon { display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; border-radius: var(--radius-sm); background: var(--primary-container); color: var(--primary-text); }
+.ne__title-icon svg { width: 20px; height: 20px; }
+.ne__lead { margin: 0 0 var(--space-6); color: var(--on-surface-variant); text-align: center; }
+.ne__box { border: 1px solid var(--outline); border-radius: 20px; padding: 14px var(--space-4) var(--space-3); background: var(--surface-container); box-shadow: 0 2px 8px rgba(22,33,43,.06); }
+.ne__name { padding: 2px 0 10px; font-size: 17px; font-weight: 600; }
+.ne__description { min-height: 110px; line-height: 21px; color: var(--on-surface); }
+.ne__description p { margin: 0 0 8px; }
+.ne__files { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: var(--space-1) 0; list-style: none; }
+.chip { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--outline); border-radius: 999px; padding: 2px 8px; background: var(--surface); color: rgba(22,33,43,.8); font-size: 11px; }
+.chip svg { width: 12px; height: 12px; }
+.chip__meta { color: rgba(22,33,43,.45); }
+.ne__bar { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-2); }
+.ne__attach { display: inline-flex; width: 34px; height: 34px; align-items: center; justify-content: center; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--on-surface-variant); }
+.ne__attach svg { width: 18px; height: 18px; }
+.ne__hint { flex: 1; color: var(--on-surface-disabled); font-size: var(--halo-text-label); }
+.ne__cancel, .ne__create { height: 36px; border-radius: var(--radius-sm); font: inherit; font-weight: 600; cursor: pointer; }
+.ne__cancel { border: 0; padding: 0 10px; background: transparent; color: var(--on-surface-variant); font-weight: normal; }
+.ne__create { border: 1px solid transparent; padding: 0 var(--space-4); background: var(--primary-solid); color: var(--on-primary); }
+.ne__create:hover { background: var(--primary-solid-hover); }
+.ne__options { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) var(--space-2) 0; }
+.pill { display: inline-flex; max-width: 100%; height: 36px; box-sizing: border-box; align-items: center; gap: var(--space-2); border: 1px solid var(--outline); border-radius: 999px; padding: 0 14px 0 10px; background: var(--surface-container); color: var(--on-surface); font: inherit; font-size: 13.5px; white-space: nowrap; }
+.pill.is-locked { background: var(--surface); color: var(--on-surface-variant); }
+.pill.is-button { cursor: pointer; }
+.pill__mark { display: inline-flex; width: 18px; height: 18px; }
+.pill__mark svg { width: 100%; height: 100%; }
+.pill__key { color: var(--on-surface-variant); }
+.pill strong { font-weight: 600; }
+.pill__icon { width: 13px; height: 13px; color: var(--on-surface-variant); }
+.ne__help { margin-top: 36px; padding: 0 var(--space-2); color: var(--on-surface-variant); font-size: var(--halo-text-small); line-height: 19px; }
+.ne__help p { margin: 0 0 10px; }
+.ne__help strong { color: var(--on-surface); font-weight: 600; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.ne { padding: 56px var(--space-4) var(--space-8); align-items: flex-start; }
+.ne__title { font-size: 28px; line-height: 34px; }
+.ne__options { justify-content: flex-start; }
+
+.drafts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px var(--space-3); margin: var(--space-3) var(--space-2) 0; }
+.drafts__label { color: var(--on-surface-variant); font-size: 13.5px; }
+.seg { display: inline-flex; height: 36px; box-sizing: border-box; border: 1px solid var(--outline); border-radius: 999px; padding: 3px; background: var(--surface-container); }
+.seg label { display: inline-flex; align-items: center; border-radius: 999px; padding: 0 14px; color: var(--on-surface-variant); font-size: 13.5px; cursor: pointer; transition: background var(--fast) var(--ease), color var(--fast) var(--ease); }
+.seg label:hover { color: var(--on-surface); }
+#d-prd:checked ~ .seg label[for=d-prd], #d-both:checked ~ .seg label[for=d-both] { background: var(--primary-container); color: var(--primary-text); font-weight: 600; }
+#d-prd:focus-visible ~ .seg label[for=d-prd], #d-both:focus-visible ~ .seg label[for=d-both] { outline: 2px solid var(--primary-solid); outline-offset: 1px; }
+.drafts__line { flex-basis: 100%; margin: 0; color: var(--on-surface-variant); font-size: var(--halo-text-small); }
+.drafts__line span { display: none; }
+#d-prd:checked ~ .drafts__line .l-prd, #d-both:checked ~ .drafts__line .l-both { display: inline; }
+</style>
+</head>
+<body>
+<a class="proto-back" href="index.html">&larr; Back to the gallery</a>
+<div class="ne">
+  <div class="ne__column">
+    <h1 class="ne__title" id="new-epic-title"><span class="ne__title-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></span>New Epic</h1>
+    <p class="ne__lead">An epic groups the stories the agents will work through. Name it and the factory takes it from there.</p>
+    <form aria-labelledby="new-epic-title">
+      <div class="ne__box">
+        <div class="ne__name" aria-label="Epic name">Supplier onboarding self-service</div>
+        <div class="ne__description" aria-label="Description">
+          <p>Let new suppliers register, upload their compliance documents and track their approval in the supplier portal, instead of emailing procurement.</p>
+          <p>Procurement reviews each request in one queue and sees what is missing at a glance.</p>
+        </div>
+        <ul class="ne__files">
+          <li class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg><span>supplier-portal-research.pdf</span><span class="chip__meta">text + pages</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></li>
+        </ul>
+        <div class="ne__bar">
+          <button type="button" class="ne__attach" aria-label="Attach reference documents" title="Add reference documents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg></button>
+          <span class="ne__hint">Add reference documents (optional)</span>
+          <button type="button" class="ne__cancel">Cancel</button>
+          <button type="button" class="ne__create">Create epic</button>
+        </div>
+      </div>
+      <div class="ne__options">
+        <span class="pill is-locked" title="This board comes from the project and cannot be changed"><span class="pill__mark"><svg viewBox="0 0 72 72" aria-hidden="true"><path fill="#2684ff" d="M69 0H34a16 16 0 0 0 16 16h6v6a16 16 0 0 0 16 16V3a3 3 0 0 0-3-3Z"/><path fill="#0052cc" d="M52 17H17a16 16 0 0 0 16 16h6v6a16 16 0 0 0 16 16V20a3 3 0 0 0-3-3Z"/><path fill="#0052cc" d="M35 34H0a16 16 0 0 0 16 16h6v6a16 16 0 0 0 16 16V37a3 3 0 0 0-3-3Z"/></svg></span><span class="pill__key">Jira board</span><strong>Procurement Portal</strong><svg class="pill__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Set on the project"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+        <button type="button" class="pill is-button"><span class="pill__mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#172B4D" d="M1 18c-.3.4-.5.9-.8 1.2a.8.8 0 0 0 .3 1l5 3.1a.8.8 0 0 0 1-.3l.7-1.2c2-3.2 3.9-2.8 7.5-1.1l4.9 2.3a.8.8 0 0 0 1-.4l2.4-5.3a.8.8 0 0 0-.4-1c-1-.5-3.1-1.5-5-2.4C11 10.7 5.3 11 1 18ZM23 6c.3-.4.5-.9.8-1.2a.8.8 0 0 0-.3-1L18.6.7a.8.8 0 0 0-1 .3l-.7 1.2c-2 3.2-3.9 2.8-7.5 1.1L4.5 1a.8.8 0 0 0-1 .4L1.1 6.7a.8.8 0 0 0 .4 1c1 .5 3.1 1.5 5 2.4C13 13.3 18.7 13 23 6Z"/></svg></span><span class="pill__key">Confluence</span><strong>Product Management</strong><svg class="pill__icon" style="width:14px;height:14px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+          <div class="drafts" role="radiogroup" aria-labelledby="drafts-label" data-change="new">
+            <input class="sr" type="radio" name="drafts" id="d-prd" checked>
+            <input class="sr" type="radio" name="drafts" id="d-both">
+            <span class="drafts__label" id="drafts-label">Create drafts for</span>
+            <span class="seg">
+              <label for="d-prd">PRD</label>
+              <label for="d-both">PRD and stories</label>
+            </span>
+            <p class="drafts__line" aria-live="polite"><span class="l-prd">The agent drafts the PRD. You ask for the stories after you approve it.</span><span class="l-both">The agent drafts the PRD and the user stories together.</span></p>
+          </div>
+      <div class="ne__help">
+        <p><strong>Reference documents</strong> — an image, PDF, DOCX, XLSX, Markdown or plain text (a deck: export it as PDF). The agents read them with the description from the first draft on, images and a PDF&apos;s pages as pictures.</p>
+        <p><strong>Connected tools</strong> — the Jira board is set on the project. The epic&apos;s PRD is written to the Confluence spaces you choose; only spaces selected in the project&apos;s Connections are listed.</p>
+      </div>
+    </form>
+  </div>
+</div>
+</body>
+</html>
