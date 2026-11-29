@@ -1,0 +1,9 @@
+{
+  "storyId": "d857f065-11fa-4c3a-91f2-6b44d395155f",
+  "storyKey": "PLAY3-14",
+  "title": "e2e-judge-per-journey: a --version flag prints the CLI's version",
+  "decisionId": "9f316218-6081-4076-a375-fdd60e3a6926",
+  "actor": "auto-mode",
+  "approvedAt": "2026-11-29T09:25:34Z",
+  "planHeadSha": "b188bca28dd8ea87884ba7fd715ae9bbc710d06e"
+}
