@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screens · Confirm before deleting a ledger entry</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+.gallery{max-width:1040px;margin:0 auto;padding:var(--sp-6) var(--sp-5)}
+.gallery h1{font-size:var(--fs-xl);margin:0 0 var(--sp-2)}
+.gallery .intro{color:var(--ink-2);margin:0 0 var(--sp-6)}
+.group{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:var(--sp-5);margin-bottom:var(--sp-5)}
+.group h2{margin:0 0 var(--sp-1);font-size:18px}
+.group h2 span{color:var(--teal);margin-right:var(--sp-2)}
+.group .delta{margin:0 0 var(--sp-4);color:var(--ink-2)}
+.states{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3)}
+.states a{display:block;border:1px solid var(--line);border-radius:6px;padding:var(--sp-3) var(--sp-4);text-decoration:none;color:var(--ink)}
+.states a:hover{border-color:var(--teal)}
+.states strong{display:block;color:var(--teal)}
+.states small{color:var(--ink-2)}
+.notes h2{font-size:var(--fs-l);margin:0 0 var(--sp-2)}
+.notes ul{color:var(--ink-2);line-height:1.5;padding-left:18px;margin:0}
+.notes li{margin-bottom:var(--sp-2)}
+</style></head>
+<body>
+<main class="gallery">
+  <h1>Confirm before deleting a ledger entry — screens</h1>
+  <p class="intro">Every screen and state of the approved structure, drawn from prototype concept A (Modal) for a desktop browser at 1280×800, the only device the structure names.</p>
+
+  <section class="group">
+    <h2><span>01</span>Ledger entry list</h2>
+    <p class="delta">Delete on an entry now opens a confirmation dialog naming the entry, instead of removing it at once.</p>
+    <ul class="states">
+      <li><a href="ledger-entry-list.default.html"><strong>default</strong><small>The month’s entries, Delete at the end of each row</small></a></li>
+      <li><a href="ledger-entry-list.confirm-delete.html"><strong>confirm-delete</strong><small>Dialog open over the dimmed list: date, entry and amount, Cancel and Delete</small></a></li>
+    </ul>
+  </section>
+
+  <section class="notes">
+    <h2>Choices and assumptions</h2>
+    <ul>
+      <li>No checkout holds today’s ledger screen (structure: <em>not found</em>), so the list is drawn from the story as the approved prototype drew it: date, memo, category, amount with currency, Delete per row.</li>
+      <li>Only the two states the inventory names are drawn; no loading, empty or error state, which the inventory does not name.</li>
+      <li>The dialog names the entry by date, memo and amount. Delete is the primary action in brand teal #0F766E with white text; Cancel is secondary and sits first. No red destructive style.</li>
+      <li>Clicking the dimmed backdrop acts as Cancel; Esc does too in the build. The dialog is <code>role="dialog"</code> with <code>aria-modal="true"</code>; focus starts on Cancel, the safe choice, and returns to the row’s Delete on close.</li>
+      <li>In these pages the “Printer toner — Office Depot” row’s Delete is the live link; every other row opens the same dialog for its own entry in the build.</li>
+      <li>After Delete the list shows without the entry (8 → 7 entries): the default page with <code>#deleted</code>. No toast or undo: the story asks for none.</li>
+      <li>Font: the system UI stack; the product ships no font files.</li>
+    </ul>
+  </section>
+</main>
+</body></html>
