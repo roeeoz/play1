@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept A · Modal</title>
+<meta name="description" content="centred modal over a dimmed list, entry shown as a detail card">
+<link rel="stylesheet" href="tokens.css">
+<style>
+body{background:var(--bg);min-height:100vh;display:flex;align-items:stretch}
+.flow{flex:1;min-width:0;padding:var(--sp-6) var(--sp-5);overflow-x:auto}
+.flow h1{margin:0 0 var(--sp-2);font-size:var(--fs-xl)}
+.flow .intro{margin:0 0 var(--sp-6);color:var(--ink-2);max-width:760px}
+:root{--s:.14}
+@media (min-width:1000px){:root{--s:.17}}
+@media (min-width:1200px){:root{--s:.23}}
+@media (min-width:1400px){:root{--s:.29}}
+@media (min-width:1600px){:root{--s:.35}}
+@media (min-width:1800px){:root{--s:.42}}
+@media (min-width:2000px){:root{--s:.48}}
+@media (min-width:2400px){:root{--s:.6}}
+.diagram{width:calc(1280px * var(--s) * 2.5)}
+.row{display:grid;grid-template-columns:calc(1280px * var(--s)) calc(640px * var(--s)) calc(1280px * var(--s));align-items:start}
+.step{font-size:var(--fs-s);font-weight:700;color:var(--teal);margin-bottom:var(--sp-2)}
+.thumb{display:block;width:calc(1280px * var(--s));height:calc(800px * var(--s));overflow:hidden;border:1px solid var(--line);border-radius:6px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.thumb iframe{width:1280px;height:800px;border:0;transform:scale(var(--s));transform-origin:0 0;pointer-events:none}
+.name{display:block;margin-top:var(--sp-2);font-weight:600}
+.delta{margin:2px 0 0;font-size:var(--fs-s);color:var(--ink-2)}
+.fwd{position:relative;height:calc(800px * var(--s));margin-top:calc(var(--fs-s) + 10px)}
+.fwd svg{position:absolute;left:8px;right:8px;top:50%;width:calc(100% - 16px);height:14px;transform:translateY(-50%);overflow:visible}
+.lbl{font-size:var(--fs-s);color:var(--ink);background:var(--bg);padding:0 4px;text-align:center;line-height:1.3}
+.fwd .lbl{position:absolute;left:4px;right:4px;bottom:calc(50% + 10px)}
+.ret{position:relative;height:96px;margin-top:var(--sp-3)}
+.ret svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ret .lbl{position:absolute;left:30%;right:30%}
+.ret .l1{top:6px} .ret .l2{top:52px}
+.sizes{margin:var(--sp-5) 0 0;color:var(--ink-3);font-size:var(--fs-s)}
+aside{flex:0 0 auto;border-left:1px solid var(--line);background:var(--surface)}
+aside details{height:100%}
+aside details[open]{width:340px;padding:var(--sp-5)}
+aside summary{cursor:pointer;font-weight:700;color:var(--teal)}
+aside details:not([open]){width:44px;padding:var(--sp-4) 0}
+aside details:not([open]) summary{writing-mode:vertical-rl;margin:0 auto;list-style:none}
+aside ul{padding-left:18px;color:var(--ink-2);line-height:1.5}
+aside li{margin-bottom:var(--sp-2)}
+@media (max-width:700px){body{flex-direction:column} aside{border-left:0;border-top:1px solid var(--line)} aside details[open]{width:auto}}
+</style></head>
+<body>
+<div class="flow">
+  <h1>Concept A · Modal: confirm before deleting a ledger entry</h1>
+  <p class="intro">Clicking Delete dims the list and opens a centred modal that names the entry in a small date / entry / amount card. Cancel keeps the entry; Delete removes it and returns to the list.</p>
+  <div class="diagram">
+    <div class="row">
+      <div>
+        <div class="step">01</div>
+        <a class="thumb" href="ledger-entry-list.html"><iframe src="ledger-entry-list.html" title="Ledger entry list"></iframe></a>
+        <a class="name" href="ledger-entry-list.html">Ledger entry list</a>
+        <p class="delta">Delete now asks for confirmation instead of removing at once</p>
+      </div>
+      <div class="fwd">
+        <div class="lbl">Clicks “Delete” on an entry</div>
+        <svg viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="7" x2="100" y2="7" stroke="#0F766E" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+        <svg aria-hidden="true" style="left:auto;right:2px;width:14px"><path d="M0 0 L12 7 L0 14 Z" fill="#0F766E"/></svg>
+      </div>
+      <div>
+        <div class="step">02</div>
+        <a class="thumb" href="ledger-entry-list.confirm-delete.html"><iframe src="ledger-entry-list.confirm-delete.html" title="Ledger entry list (confirm delete)"></iframe></a>
+        <a class="name" href="ledger-entry-list.confirm-delete.html">Ledger entry list (confirm delete)</a>
+        <p class="delta">New: confirmation dialog naming the entry, with Cancel and Delete</p>
+      </div>
+    </div>
+    <div class="ret">
+      <svg aria-hidden="true">
+        <defs><marker id="up" viewBox="0 0 10 10" refX="5" refY="1" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 10 L5 0 L10 10 Z" fill="#0F766E"/></marker></defs>
+        <g stroke="#0F766E" stroke-width="2" fill="none" stroke-dasharray="6 5" stroke-linecap="round">
+          <line x1="76%" y1="0" x2="76%" y2="40"/><line x1="76%" y1="40" x2="24%" y2="40"/><line x1="24%" y1="40" x2="24%" y2="2" marker-end="url(#up)"/>
+          <line x1="84%" y1="0" x2="84%" y2="88"/><line x1="84%" y1="88" x2="16%" y2="88"/><line x1="16%" y1="88" x2="16%" y2="2" marker-end="url(#up)"/>
+        </g>
+      </svg>
+      <div class="lbl l1">“Cancel” (or clicks outside): dialog closes, entry kept</div>
+      <div class="lbl l2">“Delete”: entry removed, dialog closes</div>
+    </div>
+  </div>
+  <p class="sizes">Screens shown as a desktop browser at 1280×800, the only device the approved structure names.</p>
+</div>
+<aside><details open><summary>Choices made in this prototype</summary>
+<ul>
+  <li>No checkout holds a ledger screen (structure: <em>not found</em>), so the list is drawn from the story: a plain desktop table of the month’s entries using the ledger record’s fields (date, memo, category, amount with currency), Delete at the end of each row.</li>
+  <li>Clicking Delete dims the list and opens a centred modal that names the entry in a small date / entry / amount card.</li>
+  <li>The dialog names the entry by its date, memo and amount, the fields that tell one entry from another.</li>
+  <li>Delete in the dialog is the primary action in brand teal #0F766E with white text (standing rule); Cancel is secondary and sits first. No red destructive style.</li>
+  <li>Clicking the dimmed backdrop acts as Cancel. Esc also cancels in the build; it cannot be shown without script.</li>
+  <li>The prototype’s Delete link works on the “Printer toner — Office Depot” row; the others are drawn and open the same dialog for their own entry in the build.</li>
+  <li>After Delete the list shows without the entry (8 → 7 entries). No toast, undo or error state: the story asks for none.</li>
+  <li>Next step: both states of Ledger entry list (default, confirm delete) drawn from the chosen concept.</li>
+</ul></details></aside>
+</body></html>
