@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept A · Inline</title>
+<meta name="description" content="compact segmented control in the pill row style">
+<link rel="stylesheet" href="tokens.css">
+<style>
+body { min-height: 100vh; }
+.wf { display: flex; align-items: stretch; min-height: 100vh; }
+.wf__main { flex: 1; min-width: 0; box-sizing: border-box; padding: var(--space-8) var(--space-8) var(--space-10); }
+.wf__main h1 { margin: 0 0 var(--space-1); font-size: 26px; font-weight: 600; }
+.wf__intro { margin: 0 0 var(--space-8); max-width: 760px; color: var(--on-surface-variant); line-height: 21px; }
+.wf__main { --s: 0.18; overflow-x: auto; }
+@media (min-width: 1100px) { .wf__main { --s: 0.19; } }
+@media (min-width: 1300px) { .wf__main { --s: 0.28; } }
+@media (min-width: 1500px) { .wf__main { --s: 0.42; } }
+@media (min-width: 1800px) { .wf__main { --s: 0.6; } }
+@media (min-width: 2400px) { .wf__main { --s: 0.85; } }
+.flow { display: flex; align-items: flex-start; }
+.end { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 96px; flex: none; height: calc(44px + 800px * var(--s)); }
+.end__node { box-sizing: border-box; width: 100%; border: 1.5px dashed var(--on-surface-disabled); border-radius: 999px; padding: 8px 10px; background: var(--surface-container); color: var(--on-surface-variant); font-size: var(--halo-text-label); text-align: center; line-height: 15px; }
+.arrow { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; flex: none; box-sizing: border-box; width: 120px; height: calc(22px + 400px * var(--s) + 7px); padding: 0 6px; }
+.arrow__label { margin-bottom: 4px; color: var(--on-surface); font-size: var(--halo-text-label); line-height: 15px; text-align: center; }
+.arrow svg { width: 100%; height: 14px; display: block; color: var(--primary-solid); }
+.step { flex: none; display: flex; flex-direction: column; align-items: center; }
+.step__num { height: 22px; color: var(--on-surface-variant); font-size: var(--halo-text-label); font-weight: 600; letter-spacing: .06em; }
+.thumb { display: block; width: calc(1280px * var(--s)); height: calc(800px * var(--s)); overflow: hidden; border: 1px solid var(--outline); border-radius: var(--radius-md); background: var(--surface); box-shadow: 0 6px 18px -6px rgba(22,33,43,.18); }
+.thumb iframe { width: 1280px; height: 800px; border: 0; transform: scale(var(--s)); transform-origin: 0 0; pointer-events: none; }
+.thumb:hover { border-color: var(--primary-solid); }
+.step__name { margin-top: var(--space-3); color: var(--primary-text); font-weight: 600; font-size: var(--halo-text-title); }
+.step__delta { max-width: calc(1280px * var(--s)); margin: 4px 0 0; color: var(--on-surface-variant); font-size: var(--halo-text-small); text-align: center; }
+.flow { position: relative; margin-bottom: 44px; }
+.ret { position: absolute; left: 0; top: calc(22px + 400px * var(--s) + 28px); bottom: -30px; width: calc(216px + 640px * var(--s)); color: var(--on-surface-disabled); pointer-events: none; }
+.ret svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ret__label { position: absolute; left: 58px; bottom: -24px; width: 150px; color: var(--on-surface); font-size: var(--halo-text-label); line-height: 15px; text-align: center; }
+.aside { flex: none; width: 340px; box-sizing: border-box; border-left: 1px solid var(--outline); background: var(--surface-container); }
+.aside details { height: 100%; }
+.aside summary { padding: var(--space-4); font-weight: 600; cursor: pointer; color: var(--on-surface); }
+.aside .body { padding: 0 var(--space-4) var(--space-6); color: var(--on-surface-variant); font-size: var(--halo-text-small); line-height: 19px; }
+.aside h2 { margin: var(--space-4) 0 var(--space-1); color: var(--on-surface); font-size: var(--halo-text-small); font-weight: 600; }
+.aside ul { margin: 0; padding-left: 18px; }
+.aside li { margin-bottom: 6px; }
+.aside:has(details:not([open])) { width: 44px; }
+.aside details:not([open]) summary { writing-mode: vertical-rl; padding: var(--space-4) 12px; list-style: none; }
+@media (max-width: 700px) {
+  .wf { flex-direction: column; }
+  .aside, .aside:has(details:not([open])) { width: auto; border-left: 0; border-top: 1px solid var(--outline); }
+  .aside details:not([open]) summary { writing-mode: horizontal-tb; }
+  .flow { flex-wrap: wrap; }
+}
+a { color: var(--primary-text); }
+</style>
+</head>
+<body>
+<div class="wf">
+  <main class="wf__main">
+    <h1>Concept A · Inline</h1>
+    <p class="wf__intro">The product owner opens New Epic, says whether the agent drafts the PRD only or the PRD and the stories, and creates the epic; the screens before and after stay as they are today.</p>
+    <div class="flow">
+      <div class="end"><div class="end__node">Primary navigation<br>as it is today</div></div>
+      <div class="arrow"><div class="arrow__label">Clicks “New Epic”</div><svg viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7H94" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" fill="none"/><path d="M92 1l8 6-8 6z" fill="currentColor"/></svg></div>
+      <div class="step">
+        <div class="step__num">01</div>
+        <a class="thumb" href="new-epic.html"><iframe src="new-epic.html" title="New Epic" tabindex="-1"></iframe></a>
+        <a class="step__name" href="new-epic.html">New Epic</a>
+        <p class="step__delta">Adds “Create drafts for: PRD | PRD and stories” as a segmented control under the pills, with the line saying what the agent drafts.</p>
+      </div>
+      <div class="arrow"><div class="arrow__label">Keeps “PRD” or picks “PRD and stories”, clicks “Create epic”</div><svg viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7H94" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" fill="none"/><path d="M92 1l8 6-8 6z" fill="currentColor"/></svg></div>
+      <div class="end"><div class="end__node">Epic conversation<br>as it is today</div></div>
+      <div class="ret"><svg aria-hidden="true">
+        <line x1="48" y1="8" x2="48" y2="100%" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5"/>
+        <path d="M42 10 L48 0 L54 10 Z" fill="currentColor"/>
+        <line x1="48" y1="100%" x2="100%" y2="100%" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5"/>
+        <svg x="0" y="100%" width="100%" height="1" overflow="visible">
+          <line x1="100%" y1="-26" x2="100%" y2="0" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5"/>
+        </svg>
+      </svg></div>
+      <div class="ret__label">Clicks “Cancel”, back to Primary navigation</div>
+    </div>
+  </main>
+  <aside class="aside">
+    <details open>
+      <summary>Choices made in this prototype</summary>
+      <div class="body"><h2>Concept A · Inline</h2>
+<ul>
+<li>A compact segmented control on one line with its label, sized like the pills above it (36 px high, fully rounded) so it reads as one more setting of the epic.</li>
+<li>The selected option uses today’s light blue selection (primary container); the line sits right under the control in small grey text.</li>
+<li>Adds about 60 px to the page.</li>
+</ul>
+<h2>Shared by both concepts</h2>
+<ul>
+<li>The page is New Epic as it is today (NewEpicPage.tsx): same box, pills, help text and Halo tokens. Only the new choice carries the change mark.</li>
+<li>The choice sits under the Jira board and Confluence pills, above the help text, as the structure decided.</li>
+<li>“PRD” is selected at first. Click “PRD and stories” on the page to see the line under the choice change (CSS radio buttons, no script).</li>
+<li>Line under the choice: PRD — “The agent drafts the PRD. You ask for the stories after you approve it.” PRD and stories — “The agent drafts the PRD and the user stories together.”</li>
+<li>“Create epic” keeps today’s Halo blue (#0073AA), and today’s phone layout, not the brand teal or the full-width phone button from product memory: the story says everything else on the page stays as it is today.</li>
+<li>“Create epic” and “Cancel” go to screens that stay as they are today and have no page, so they are drawn but are not links. Use “Back to the flow” at the top left.</li>
+<li>The workspace sidebar around the page is not drawn: it does not change.</li>
+<li>The page is filled in with a sample epic so Create epic is enabled.</li>
+</ul>
+<h2>Next step draws</h2>
+<ul>
+<li>New Epic: default (PRD) and “PRD and stories” selected, for desktop and phone.</li>
+</ul>
+</div>
+    </details>
+  </aside>
+</div>
+</body>
+</html>
