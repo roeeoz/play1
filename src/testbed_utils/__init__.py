@@ -5,6 +5,8 @@ Demerzel agent. Keep modules small and well-tested; canned tasks in README.md
 target this code.
 """
 
+from importlib import metadata as _metadata
+
 from testbed_utils.dateutils import days_between, humanize_delta, is_weekend
 from testbed_utils.hello import hello_world
 from testbed_utils.numutils import mean, median, percentile
@@ -25,4 +27,9 @@ __all__ = [
     "word_count",
 ]
 
-__version__ = "0.1.0"
+# The version is written only in pyproject.toml; read it from the installed
+# distribution's metadata.
+try:
+    __version__ = _metadata.version("testbed-utils")
+except _metadata.PackageNotFoundError:
+    __version__ = "0+unknown"

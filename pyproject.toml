@@ -16,6 +16,7 @@ pdf-extract = "testbed_utils.pdfutils:main"
 testbed-num-summary = "testbed_utils.numsummary:main"
 testbed-hello = "testbed_utils.hello:main"
 guestbook = "guestbook.app:main"
+play1 = "testbed_utils.play1_cli:main"
 
 [project.optional-dependencies]
 test = ["pytest>=8"]
