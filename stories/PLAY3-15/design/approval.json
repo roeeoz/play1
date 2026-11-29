@@ -9,6 +9,13 @@
       "actor": "auto-mode",
       "approvedAt": "2026-11-29T09:16:47.042161Z",
       "headSha": "f64ad9d2b5db58f67bee60abc36fafb137098389"
+    },
+    {
+      "step": "prototype",
+      "decisionId": "489a3915-4111-4cd8-901c-329dab923fcb",
+      "actor": "auto-mode",
+      "approvedAt": "2026-11-29T09:19:19.394006Z",
+      "headSha": "38d6dae0be7cf02b45f6bc00b37a0a75122f7830"
     }
   ]
 }
