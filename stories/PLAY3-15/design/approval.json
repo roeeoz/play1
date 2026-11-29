@@ -1,0 +1,14 @@
+{
+  "storyId": "81f0820b-f062-4eb4-812c-3a79f4c1ab8c",
+  "storyKey": "PLAY3-15",
+  "title": "e2e-judge-per-journey: a confirmation dialog before deleting a ledger entry",
+  "approvals": [
+    {
+      "step": "structure",
+      "decisionId": "1c7e6937-dc31-4b45-ba47-cad405de07ac",
+      "actor": "auto-mode",
+      "approvedAt": "2026-11-29T09:16:47.042161Z",
+      "headSha": "f64ad9d2b5db58f67bee60abc36fafb137098389"
+    }
+  ]
+}
