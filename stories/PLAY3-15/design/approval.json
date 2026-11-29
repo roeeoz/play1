@@ -16,6 +16,13 @@
       "actor": "auto-mode",
       "approvedAt": "2026-11-29T09:19:19.394006Z",
       "headSha": "38d6dae0be7cf02b45f6bc00b37a0a75122f7830"
+    },
+    {
+      "step": "screens",
+      "decisionId": "d7d66e26-6f77-4e3a-b2d5-06a6993bc6d3",
+      "actor": "auto-mode",
+      "approvedAt": "2026-11-29T09:19:59.598209Z",
+      "headSha": "f8c0863d811193fdf9fb6f47c9c08f02ccf20e1f"
     }
   ]
 }
