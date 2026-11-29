@@ -1,0 +1,14 @@
+{
+  "storyId": "b3cb30fd-2fa3-48a8-93fa-4b99704a3adf",
+  "storyKey": "PLAY3-13",
+  "title": "e2e-design-look-2: design the \"Create drafts for\" choice on Halo's New Epic page",
+  "approvals": [
+    {
+      "step": "structure",
+      "decisionId": "27607266-a982-486e-88a4-cf3e322d75eb",
+      "actor": "auto-mode",
+      "approvedAt": "2026-11-29T06:36:13.521916Z",
+      "headSha": "376fc33ebc1ad6c395541aaea5a0b3744a93d8e0"
+    }
+  ]
+}
