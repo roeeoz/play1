@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="design-viewport" content="1440x900">
+<title>Newsletter sign-up (subscribed)</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  body { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: var(--sp-7) var(--sp-5); }
+  .card { width: 480px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; padding: var(--sp-7); box-shadow: 0 1px 3px rgba(0,0,0,.06); text-align: center; }
+  .done-icon { margin: 0 auto var(--sp-5); }
+  h1 { font-size: var(--fs-xl); line-height: 1.25; margin: 0 0 var(--sp-3); }
+  p { margin: 0 0 var(--sp-6); color: var(--color-muted); }
+  strong { color: var(--color-text); }
+  .back { font-size: var(--fs-base); }
+</style>
+</head>
+<body data-change="new">
+  <main class="card" role="status">
+    <div class="done-icon"><svg width="28" height="28" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h1>You're subscribed</h1>
+    <p>We'll send play1 release news to <strong>dana.levi@example.com</strong>. At most one email a month, and you can unsubscribe at any time.</p>
+    <span class="back">← Back to the site</span>
+  </main>
+</body>
+</html>
