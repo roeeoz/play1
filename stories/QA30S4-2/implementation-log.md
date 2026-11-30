@@ -33,3 +33,11 @@ Install and test leftovers (`*.egg-info`, `__pycache__`, `.pytest_cache`) were r
 ## Not verified
 - No shell linter was run, because the repository doesn't configure one. Some linters would warn about the missing `#!` line, which was left out on purpose.
 - I did not check whether any QA tooling runs `qa/` scripts directly (`./…`). This script needs to be called with `bash`.
+
+## Review fix: `# reviewed` comment (commit `2da46af`)
+A comment on the merge request asked to "add a third comment line to the script: `# reviewed`". The script already had two comment lines (lines 2 and 3). I added `# reviewed` as the third, on line 4, after them. That keeps line 1 (`set -euo pipefail`) and line 2 (`# QA-20261130-S4`) where the plan and the developer put them. The file is now 6 lines and is still mode `100644`.
+
+Checks run again:
+- `bash qa/qa-20261130-s4-hello.sh` prints `hello s4`, then `-- qa-s4 --`, and exits 0. The output is the same bytes as before.
+- `git diff --stat origin/main...HEAD` outside `stories/` shows one added file. The local `main` ref is stale and also shows `qa/qa-20261130-s3-hello.sh`. That file came in through the merge from main, not from this story.
+- `pytest`: 159 passed.
