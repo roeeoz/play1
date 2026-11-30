@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Newsletter sign-up · Screens</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  body { padding: var(--sp-7) var(--sp-6); }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  h1 { font-size: var(--fs-xl); margin: 0 0 var(--sp-2); }
+  .intro { color: var(--color-muted); margin: 0 0 var(--sp-7); }
+  h2 { font-size: var(--fs-lg); margin: 0 0 var(--sp-2); }
+  .sub { color: var(--color-muted); font-size: var(--fs-sm); margin: 0 0 var(--sp-5); }
+  .states { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-4); padding: 0; margin: 0 0 var(--sp-7); list-style: none; }
+  .states a { display: block; padding: var(--sp-4) var(--sp-5); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); text-decoration: none; color: var(--color-text); }
+  .states a:hover { border-color: var(--color-primary); }
+  .states strong { display: block; color: var(--color-primary); }
+  .states span { font-size: var(--fs-sm); color: var(--color-muted); }
+  .notes { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); padding: var(--sp-5); font-size: var(--fs-sm); }
+  .notes h3 { margin: 0 0 var(--sp-3); font-size: var(--fs-base); }
+  .notes ul { margin: 0; padding-left: var(--sp-5); }
+  .notes li { margin-bottom: var(--sp-2); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Newsletter sign-up · Screen set</h1>
+  <p class="intro">Every state of the one new page, drawn from the approved concept B (Split) at desktop 1440×900, the only device the structure names.</p>
+
+  <h2>01 Newsletter sign-up</h2>
+  <p class="sub">New page: the pitch on the left, the form and then the confirmation on the right.</p>
+  <ul class="states">
+    <li><a href="newsletter-sign-up.default.html"><strong>Default</strong><span>Email empty, consent unticked</span></a></li>
+    <li><a href="newsletter-sign-up.invalid-email.html"><strong>Invalid email</strong><span>Message under the email field</span></a></li>
+    <li><a href="newsletter-sign-up.consent-missing.html"><strong>Consent missing</strong><span>Message under the checkbox</span></a></li>
+    <li><a href="newsletter-sign-up.loading.html"><strong>Loading</strong><span>Subscribing…, controls locked</span></a></li>
+    <li><a href="newsletter-sign-up.submission-failed.html"><strong>Submission failed</strong><span>Error banner, input kept</span></a></li>
+    <li><a href="newsletter-sign-up.subscribed.html"><strong>Subscribed</strong><span>Confirmation in the form half</span></a></li>
+  </ul>
+
+  <div class="notes">
+    <h3>Choices made in this screen set</h3>
+    <ul>
+      <li>No phone pages: the structure names desktop only, and the product has no phone layout.</li>
+      <li>No checkout holds the product's website, so there is no shell, logo or font file to copy; the page is centred, uses the system font stack, and the Subscribe button is teal #0F766E with white text per the brand rule.</li>
+      <li>Validation runs when the visitor presses Subscribe; each message sits under its control and keeps what was entered. If both are wrong, both messages show at once (not drawn separately).</li>
+      <li>Loading locks the field, the checkbox and the button, and the button shows a spinner with “Subscribing…”.</li>
+      <li>Submission failed keeps the email and consent; the way out is pressing Subscribe again, so no separate “Try again” control was added.</li>
+      <li>“Back to the site” is drawn but is not a link: the product website has no page in this set.</li>
+      <li>Error wording is proposed here; no source gives it.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>
