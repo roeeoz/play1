@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="design-viewport" content="1440x900">
+<title>Newsletter sign-up</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  body { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: var(--sp-7) var(--sp-5); }
+  .card { width: 480px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; padding: var(--sp-7); box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  .back { display: block; margin-bottom: var(--sp-5); }
+  h1 { font-size: var(--fs-xl); line-height: 1.25; margin: 0 0 var(--sp-3); }
+  .pitch { margin: 0 0 var(--sp-4); color: var(--color-muted); }
+  .points { display: grid; gap: var(--sp-1); margin-bottom: var(--sp-6); }
+  .field { margin-bottom: var(--sp-5); }
+  .consent { margin-bottom: var(--sp-6); }
+  .btn-primary { width: 100%; }
+</style>
+</head>
+<body data-change="new">
+  <main class="card">
+    <span class="back">← Back to the site</span>
+    <h1>Get play1 release news</h1>
+    <p class="pitch">One short email when a new version of play1 ships: what's new and what changed.</p>
+    <ul class="points"><li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> New releases and what changed in them</li><li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> At most one email a month</li><li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Unsubscribe at any time</li></ul>
+    <div class="field">
+      <label class="field-label" for="email">Email address</label>
+      <input class="input" id="email" type="email" value="dana.levi@example.com" autocomplete="email">
+    </div>
+    <label class="consent"><input type="checkbox" checked> <span>Send me the product newsletter. I can unsubscribe at any time.</span></label>
+    <a class="btn-primary" href="newsletter-sign-up.subscribed.html">Subscribe</a>
+  </main>
+</body>
+</html>
