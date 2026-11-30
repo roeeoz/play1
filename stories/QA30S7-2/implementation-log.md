@@ -15,3 +15,11 @@ No departures from the plan.
 
 ## For the merge
 QA30S7-1 adds a line at the same spot (intended conflict check). Whichever story merges second conflicts on that line; resolve by keeping both lines, with `y-line` directly under `shared start`.
+
+## Turn 2 — merge conflict with the base
+QA30S7-1 (`x-line`) merged into `qa-20261130-s7-base` first (#229), so the MR conflicted. The platform merged the base into the work branch; the conflict was only in `qa/qa-20261130-s7-shared.sh`. Resolved as the plan says: both lines kept, `y-line` directly under `shared start`, then `x-line`, then `shared end`. No other line changed. The merge itself also brings in QA30S7-1's own `stories/QA30S7-1/` folder from the base. That folder is not part of this story's change.
+
+Ran:
+- `bash -n qa/qa-20261130-s7-shared.sh`: passes.
+- `bash qa/qa-20261130-s7-shared.sh`: prints `shared start`, `y-line`, `x-line`, `shared end`.
+- `git diff origin/qa-20261130-s7-base --stat -- . ':(exclude)stories/QA30S7-2'`: only the script, 1 insertion (`y-line`), 0 deletions.

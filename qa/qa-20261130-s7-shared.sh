@@ -3,4 +3,5 @@
 set -euo pipefail
 echo "shared start"
 echo "y-line"
+echo "x-line"
 echo "shared end"
