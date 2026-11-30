@@ -1,0 +1,9 @@
+{
+  "storyId": "24b3d069-0a4e-4039-86a0-d7fa74267b4a",
+  "storyKey": "QA30S7-1",
+  "title": "QA-20261130-S7 X: the shared script prints x-line",
+  "decisionId": "53ebf376-f373-4e67-86a7-58a3ba9141b5",
+  "actor": "qa-s7 (guest)",
+  "approvedAt": "2026-11-30T10:01:58Z",
+  "planHeadSha": "82f173ca5f6bd895472a8ddb49aff18fa21c5b60"
+}
