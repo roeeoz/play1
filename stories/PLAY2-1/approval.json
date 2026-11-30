@@ -1,0 +1,9 @@
+{
+  "storyId": "e9429a71-3fa2-4507-9dfc-3ed3e84d97bc",
+  "storyKey": "PLAY2-1",
+  "title": "QA-20261130-S3 A: greeting script prints hello s3",
+  "decisionId": "6e324288-847b-4bfe-a1e3-54e1e1b6909e",
+  "actor": "qa-s3 (guest)",
+  "approvedAt": "2026-11-30T10:01:10Z",
+  "planHeadSha": "7fca6ac9e019354d1f795a4d0adcd4b955b2f4e0"
+}
