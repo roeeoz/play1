@@ -1,0 +1,10 @@
+{
+  "storyId": "3dfe47f8-12fa-4931-90bf-fdf830ab8ab0",
+  "storyKey": "QA30S4-2",
+  "epicKey": "QA30S4-1",
+  "title": "QA-20261130-S4 Greeting script prints hello s4",
+  "decisionId": "c034ca31-ad15-4b41-b2f6-5e97e64634a0",
+  "actor": "qa-s4 (guest)",
+  "approvedAt": "2026-11-30T10:05:37Z",
+  "planHeadSha": "1cf16469c9ffe22508b7efe0d354bd9ca7a4e423"
+}
