@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ONEPOD-4 · Screens</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  html, body { height: auto; }
+  body { background: var(--surface); }
+  main { max-width: 760px; margin: 0 auto; padding: var(--space-4) var(--space-3); }
+  h1 { margin: 0 0 var(--space-1); font-size: 28px; }
+  .intro { margin: 0 0 var(--space-4); color: var(--muted); }
+  section { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space-3); margin-bottom: var(--space-3); }
+  h2 { margin: 0 0 var(--space-1); font-size: 20px; }
+  h2 .n { color: var(--teal); margin-right: var(--space-1); }
+  .tag { font-size: 13px; color: var(--muted); margin: 0 0 var(--space-2); }
+  ul.states { list-style: none; padding: 0; margin: 0; }
+  ul.states a { color: var(--teal); font-weight: 600; }
+  ul.states span { color: var(--muted); font-size: 14px; }
+  h3 { font-size: 16px; margin: 0 0 var(--space-1); }
+  .notes ul { padding-left: 18px; line-height: 1.5; font-size: 14px; margin: 0; }
+  .notes li { margin-bottom: var(--space-1); }
+</style>
+</head>
+<body>
+<main>
+  <h1>ONEPOD-4 · Screens</h1>
+  <p class="intro">The full screen set for the greeting page, drawn from prototype concept A (Bare) for desktop, landscape, 1280×800.</p>
+
+  <section>
+    <h2><span class="n">01</span>Greeting page</h2>
+    <p class="tag">New screen</p>
+    <ul class="states">
+      <li><a href="greeting-page.default.html">default</a> <span>· desktop 1280×800 · <code>one pod</code> centred, the <code>Again</code> button below it</span></li>
+    </ul>
+  </section>
+
+  <section class="notes">
+    <h3>Choices and assumptions</h3>
+    <ul>
+      <li><strong>States:</strong> <code>default</code> only, as in the approved inventory. The page holds no data, so it has no loading, error or empty state.</li>
+      <li><strong>Devices:</strong> desktop only. The structure names no phone, so no <code>.mobile</code> page is drawn.</li>
+      <li><strong>Again:</strong> a primary button, teal #0F766E with white text, per the brand rule. It is a plain button and not a link, so clicking it does nothing; only hover (#115E59) and the focus ring show.</li>
+      <li><strong>Way back:</strong> the page has no back link, because the story rules out navigation. Return here using the viewer's page list.</li>
+      <li><strong>Type:</strong> the system font stack. play1 ships no font, so none is embedded. The text <code>one pod</code> is 96&nbsp;px bold, with the button 40&nbsp;px below it, as in concept A.</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>
