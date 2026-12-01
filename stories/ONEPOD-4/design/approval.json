@@ -1,0 +1,14 @@
+{
+  "storyId": "31fe93ff-1f51-4ab1-a014-4496f219f5c9",
+  "storyKey": "ONEPOD-4",
+  "title": "e2e-onepod: a one-screen greeting page (design)",
+  "approvals": [
+    {
+      "step": "structure",
+      "decisionId": "968d31b4-2f19-4fbb-a0c9-94351efdcfd9",
+      "actor": "auto-mode",
+      "approvedAt": "2026-12-01T01:09:00.674224Z",
+      "headSha": "e6f6d3c60c48b9413d51d01727dcc862606b9049"
+    }
+  ]
+}
