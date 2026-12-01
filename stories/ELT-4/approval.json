@@ -1,0 +1,9 @@
+{
+  "storyId": "e2594c86-71db-4eb8-9780-1b55d67a04cd",
+  "storyKey": "ELT-4",
+  "title": "e2e-lean2: slugify can transliterate non-ASCII letters",
+  "decisionId": "5d657ff9-6194-4581-882e-27150eecd2ca",
+  "actor": "Ally PO \u0026 DEV",
+  "approvedAt": "2026-12-01T12:43:05Z",
+  "planHeadSha": "3a122fbe57ca5f50934f13ad3e12cb1199e11cc1"
+}
