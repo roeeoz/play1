@@ -1,0 +1,9 @@
+{
+  "storyId": "04070523-43a5-45d9-8084-cfe548eff844",
+  "storyKey": "ELT-1",
+  "title": "e2e-lean2: slugify can transliterate non-ASCII letters",
+  "decisionId": "9d722a7e-db48-434c-abf5-84162a19241c",
+  "actor": "auto-mode",
+  "approvedAt": "2026-12-01T19:15:02Z",
+  "planHeadSha": "ffa59828a4d46b67e5dcbe17ca6300de221b9bdb"
+}
