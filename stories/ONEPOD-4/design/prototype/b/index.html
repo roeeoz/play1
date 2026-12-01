@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="greeting and button in one centred card on a grey background">
+<title>Concept B · Card</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  html, body { height: auto; }
+  body { background: var(--surface); }
+  .layout { display: flex; align-items: stretch; min-height: 100vh; }
+  .flow { flex: 1; min-width: 0; padding: var(--space-4) var(--space-3); }
+  .flow h1 { margin: 0 0 var(--space-1); font-size: 28px; }
+  .flow > p { margin: 0 0 var(--space-4); color: var(--muted); max-width: 70ch; }
+  :root { --s: 0.3; }
+  @media (min-width: 900px)  { :root { --s: 0.4; } }
+  @media (min-width: 1200px) { :root { --s: 0.5; } }
+  @media (min-width: 1600px) { :root { --s: 0.65; } }
+  @media (min-width: 2000px) { :root { --s: 0.8; } }
+  @media (min-width: 2400px) { :root { --s: 1; } }
+  .row { display: flex; justify-content: center; }
+  .step { display: flex; flex-direction: column; align-items: center; width: calc(1280px * var(--s)); }
+  .num { font-weight: 700; color: var(--teal); margin-bottom: var(--space-1); }
+  .thumb {
+    display: block; width: calc(1280px * var(--s)); height: calc(800px * var(--s));
+    overflow: hidden; position: relative;
+    border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--white); box-shadow: 0 4px 16px rgba(15,23,42,.08);
+  }
+  .thumb iframe {
+    width: 1280px; height: 800px; border: 0;
+    transform: scale(var(--s)); transform-origin: 0 0;
+    pointer-events: none;
+  }
+  .name { margin-top: var(--space-1); font-weight: 600; color: var(--teal); }
+  .tag { font-size: 13px; color: var(--muted); }
+  .return { width: 100%; height: 72px; display: block; margin-top: var(--space-1); overflow: visible; }
+  .flow > p.sizes { max-width: none; }
+  .sizes { margin-top: var(--space-3); text-align: center; font-size: 14px; color: var(--muted); }
+  aside { flex: 0 0 auto; background: var(--white); border-left: 1px solid var(--line); }
+  aside details { height: 100%; }
+  aside details[open] { width: 340px; padding: var(--space-3); }
+  aside details:not([open]) { width: 44px; }
+  aside details:not([open]) summary { writing-mode: vertical-rl; padding: var(--space-3) 10px; }
+  aside summary { font-weight: 700; cursor: pointer; color: var(--teal); }
+  aside ul { padding-left: 18px; line-height: 1.5; font-size: 14px; }
+  aside li { margin-bottom: var(--space-1); }
+  @media (max-width: 700px) {
+    .layout { flex-direction: column; }
+    aside { border-left: 0; border-top: 1px solid var(--line); }
+    aside details[open], aside details:not([open]) { width: auto; }
+    aside details:not([open]) summary { writing-mode: horizontal-tb; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <div class="flow">
+    <h1>Concept B · Card</h1>
+    <p>The whole journey is one page: the greeting <code>one pod</code> and an <code>Again</code> button that leaves you on the same page.</p>
+    <div class="row">
+      <div class="step">
+        <div class="num">01</div>
+        <a class="thumb" href="greeting-page.html"><iframe src="greeting-page.html" title="Greeting page"></iframe></a>
+        <a class="name" href="greeting-page.html">Greeting page</a>
+        <span class="tag">New screen</span>
+        <svg class="return" aria-label="Clicks Again (no effect yet), stays on Greeting page">
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0F766E"/></marker></defs>
+          <text x="50%" y="46" text-anchor="middle" font-size="13" fill="#475569" font-family="system-ui, sans-serif">Clicks “Again” (no effect yet)</text>
+          <line x1="85%" y1="0" x2="85%" y2="60" stroke="#0F766E" stroke-width="2" stroke-dasharray="6 5"/>
+          <line x1="85%" y1="60" x2="15%" y2="60" stroke="#0F766E" stroke-width="2" stroke-dasharray="6 5"/>
+          <line x1="15%" y1="60" x2="15%" y2="4" stroke="#0F766E" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ah)"/>
+        </svg>
+      </div>
+    </div>
+    <p class="sizes">Shown at desktop, landscape, 1280×800: the only device the approved structure names.</p>
+  </div>
+  <aside><details open><summary>Choices made in this prototype</summary>
+    <ul>
+      <li><strong>Direction:</strong> the greeting and the button sit together in one centred white card (420&nbsp;px wide) on a light grey page, with the text at a modest 36&nbsp;px.</li>
+      <li><strong>Same in both concepts:</strong> one screen, the text <code>one pod</code> centred, and the <code>Again</code> button under it. No navigation, no data.</li>
+      <li><strong>Again:</strong> a teal (#0F766E) button with white text at its natural width, following the brand rule for primary actions. It is a real button and not a link, so clicking it does nothing. Only the browser's hover and focus show.</li>
+      <li><strong>Way back:</strong> the page has no back link or header, because the story rules out navigation. Return here using the viewer's page list.</li>
+      <li><strong>Type:</strong> the system font stack. play1 ships no font, so none is embedded.</li>
+      <li><strong>Next step:</strong> draws the Greeting page in its one state, <code>default</code>, on desktop at 1280×800.</li>
+    </ul>
+  </details></aside>
+</div>
+</body>
+</html>

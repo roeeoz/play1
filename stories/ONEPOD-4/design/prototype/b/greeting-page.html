@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="design-viewport" content="1280x800">
+<title>Greeting page</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  body { background: var(--surface); }
+  main {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: var(--space-3);
+  }
+  .card {
+    width: 100%; max-width: 420px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(15,23,42,.06), 0 8px 24px rgba(15,23,42,.06);
+    padding: var(--space-4) var(--space-3);
+    display: flex; flex-direction: column; align-items: center;
+    gap: var(--space-3);
+    text-align: center;
+  }
+  h1 { margin: 0; font-size: 36px; font-weight: 600; line-height: 1.2; }
+</style>
+</head>
+<body data-change="new">
+<main>
+  <section class="card">
+    <h1>one pod</h1>
+    <button type="button" class="btn-primary">Again</button>
+  </section>
+</main>
+</body>
+</html>
