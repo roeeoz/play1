@@ -13,16 +13,27 @@ _SLUG_STRIP_RE = re.compile(r"[^\w\s-]")
 _SLUG_COLLAPSE_RE = re.compile(r"[-\s]+")
 
 
+def _slug_char(c: str) -> str:
+    if c.isalpha() or unicodedata.category(c).startswith("M"):
+        return c
+    ascii_c = unicodedata.normalize("NFKD", c).encode("ascii", "ignore").decode("ascii")
+    return _SLUG_STRIP_RE.sub("", ascii_c)
+
+
 def slugify(text: str) -> str:
-    """Convert *text* to a lowercase, ASCII, hyphen-separated slug.
+    """Convert *text* to a lowercase, hyphen-separated slug.
+
+    Letters and combining marks of any script are kept (NFC-composed,
+    lowercased). Other characters are reduced to ASCII as before, and
+    punctuation is removed.
 
     >>> slugify("Hello, World!")
     'hello-world'
+    >>> slugify("Café")
+    'café'
     """
-    normalized = unicodedata.normalize("NFKD", text)
-    ascii_text = normalized.encode("ascii", "ignore").decode("ascii")
-    stripped = _SLUG_STRIP_RE.sub("", ascii_text).strip().lower()
-    return _SLUG_COLLAPSE_RE.sub("-", stripped)
+    kept = unicodedata.normalize("NFC", "".join(map(_slug_char, text)))
+    return _SLUG_COLLAPSE_RE.sub("-", kept.strip().lower())
 
 
 def truncate(text: str, max_length: int, suffix: str = "...") -> str:
