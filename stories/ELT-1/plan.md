@@ -1,121 +1,119 @@
-# ELT-1 — slugify handles non-ASCII letters
+# ELT-1 — slugify keeps non-ASCII letters
 
 ## Context
 
 `testbed_utils.textutils.slugify` (`src/testbed_utils/textutils.py:16`) does
-NFKD-normalise → `encode("ascii", "ignore")` → strip → lowercase → collapse.
-Accented Latin letters that decompose (`é`, `ñ`, `ü`) already come out as ASCII
-(`"Café au Lait"` → `cafe-au-lait`, pinned by `tests/test_textutils.py::test_strips_accents`).
-Every letter NFKD does not reduce to ASCII is **silently dropped**. Checked
-with Python's `unicodedata` over the ranges involved:
+NFKD-normalise → `encode("ascii", "ignore")` → strip punctuation
+(`_SLUG_STRIP_RE`, `[^\w\s-]`) → `strip()` → lowercase → collapse whitespace
+and hyphens (`_SLUG_COLLAPSE_RE`). Accented Latin is reduced to ASCII
+(`"Café au Lait"` → `cafe-au-lait`). Every letter NFKD cannot reduce to ASCII
+is silently dropped: a Hebrew-only title gives `""`, `"Straße"` gives `strae`,
+and Cyrillic, Greek and CJK vanish.
 
-- all Hebrew letters: `U+05D0–U+05EA` (27, incl. final forms), plus
-  `U+05EF` (yod triangle) and the Yiddish ligatures `U+05F0–U+05F2` (`װ ױ ײ`).
-  A Hebrew-only title slugifies to `""`;
-- the 44 Hebrew presentation-form letters `U+FB1D–U+FB4F`: all of them
-  NFKD-decompose to letters in `U+05D0–U+05F2` plus combining marks, so they
-  are covered once those base letters are;
-- 25 Latin letters in `U+00C0–U+017F`:
-  `Æ Ð Ø Þ ß æ ð ø þ Đ đ Ħ ħ ı ĸ Ł ł Ŋ ŋ Œ œ Ŧ ŧ`;
-- in `U+0080–U+00BF`, only `µ` (micro sign), which NFKD turns into Greek `μ`.
+The story asks that every non-ASCII letter be either transliterated or kept,
+and leaves the choice open.
 
-## Decision held for the developer: transliterate or keep
+## Decisions
 
-The story leaves this open and says the two give callers different URLs, so
-the build waits for the developer's answer. Options:
+- **Developer: keep the letters as they are (option C).** The developer
+  accepted that today's slugs for accented titles change
+  (`cafe-au-lait` → `café-au-lait`). `slugify` stops promising ASCII output.
+  The MR description states this.
+- **Developer's choice, asked before the build: combining marks.**
+  The marks are Unicode category M: Hebrew niqqud, the vowel signs of Indic
+  scripts and Thai, and any accent NFC cannot compose. Options:
+  - **Strip them, as `_SLUG_STRIP_RE` does today (default in this plan).**
+    `"שָׁלוֹם"` and `"שלום"` give the same slug, but Indic and Thai words lose
+    their vowel signs (`"हिन्दी"` → `हनद`).
+  - **Keep them.** Every word stays intact (`"हिन्दी"` → `हिन्दी`), but pointed
+    and unpointed Hebrew give different slugs (`"שָׁלוֹם"` stays pointed).
 
-- **A. Transliterate Latin + Hebrew, no new dependency (the plan's default).**
-  Matches what `slugify` already promises (docstring "lowercase, ASCII") and
-  does for accented Latin today; no existing slug that is non-empty today changes
-  except where letters were being dropped. Letters of other scripts (Cyrillic,
-  Greek, CJK…) stay dropped — a departure from done-when 1's "every non-ASCII
-  letter", stated in the docstring and MR description.
-- **B. Transliterate every script via `unidecode`.** Meets "every" literally,
-  but adds a pinned runtime dependency to `pyproject.toml`, which the story's
-  "nothing else in the package changes" arguably rules out.
-- **C. Keep letters as they are.** Meets "every" with no table and no
-  dependency (drop the ASCII encode; `\w` already matches Unicode letters, and
-  NFC instead of NFKD keeps `é` composed), but changes today's slug of every
-  accented title (`cafe-au-lait` → `café-au-lait`), so `test_strips_accents`
-  would be changed, not kept.
+  The plan details the default and notes below what changes for "keep".
 
-The rest of this plan details option A. If B or C is chosen, the steps change
-as noted at the end.
+## Change — `src/testbed_utils/textutils.py`, `slugify` only
 
-## Change (option A) — `src/testbed_utils/textutils.py` only
+```python
+normalized = unicodedata.normalize("NFC", text)
+stripped = _SLUG_STRIP_RE.sub("", normalized).strip().lower()
+return _SLUG_COLLAPSE_RE.sub("-", stripped)
+```
 
-1. Add a module-level `str.maketrans` table `_TRANSLIT` (next to the existing
-   `_SLUG_*` regexes) for the letters NFKD does not reduce to ASCII:
-   - Latin: `ß→ss, æ→ae, Æ→AE, œ→oe, Œ→OE, ø→o, Ø→O, ð→d, Ð→D, đ→d, Đ→D,
-     þ→th, Þ→TH, ħ→h, Ħ→H, ı→i, ĸ→k, ł→l, Ł→L, ŋ→n, Ŋ→N, ŧ→t, Ŧ→T`
-   - Hebrew (simplified consonantal scheme for unpointed text, one fixed value
-     per letter; a final form maps like its base letter):
-     `א→a, ב→b, ג→g, ד→d, ה→h, ו→v, ז→z, ח→ch, ט→t, י→y, כ ך→k, ל→l,
-     מ ם→m, נ ן→n, ס→s, ע→a, פ ף→p, צ ץ→ts, ק→k, ר→r, ש→sh, ת→t,
-     ׯ→y, װ→vv, ױ→vy, ײ→yy`
-     (alef/ayin map to `a` so no letter vanishes; individual values can be
-     tuned without touching the logic).
-2. In `slugify`, apply `.translate(_TRANSLIT)` **after**
-   `unicodedata.normalize("NFKD", …)` and before the ASCII encode. After NFKD
-   because niqqud become combining marks that the existing encode drops, and
-   presentation forms decompose to base letters the table then catches.
-3. Update the docstring: non-ASCII Latin and Hebrew letters are transliterated
-   to ASCII; letters of other scripts are dropped. Add an example
-   `slugify("Straße")` → `'strasse'`.
+1. **NFC instead of NFKD, and no ASCII encode.** NFC composes `e` + `◌́` into
+   `é`, so decomposed and precomposed input give the same slug. NFC has no
+   compatibility folding, so every letter is kept as it is, including
+   compatibility forms: `ﬁ`, fullwidth `Ａ`, Hebrew presentation forms. NFKC
+   would fold those to other letters (`ﬁ` → `fi`), which is transliteration.
+   Non-ASCII digits such as `²` are kept too (today `²` → `2`).
+2. **Today's order is kept** (strip, then `strip()`, then lower). Both
+   regexes are unchanged. On a `str` pattern, `\w` matches every character for
+   which `str.isalnum()` is true, plus `_`, so every letter passes the strip.
+   One consequence of lowering last: `"İ".lower()` is `i` + U+0307, so
+   `"İstanbul"` → `i̇stanbul`. That is Python's own lowercase of the letter.
+3. **Docstring:** a lowercase, hyphen-separated slug; letters of any script
+   are kept (NFC-composed and lowercased); punctuation and combining marks are
+   removed. Keep the `Hello, World!` example; add `slugify("Café")` → `'café'`.
 
-**Stated exception: `µ` (U+00B5).** NFKD turns it into Greek `μ`; catching it
-would mean mapping Greek `μ` too (half-transliterating Greek) or a second
-translate pass before NFKD. It is a unit symbol in practice, so it stays
-dropped, like other Greek, and is excluded from the exhaustive test by name.
+**If the developer picks "keep marks":** replace the `_SLUG_STRIP_RE.sub` call
+with a filter that also keeps category-M characters, e.g.
+`"".join(c for c in normalized if c.isalnum() or c in "_-" or c.isspace() or unicodedata.category(c).startswith("M"))`,
+and delete `_SLUG_STRIP_RE`, which is then unused. The niqqud test changes to
+expect the pointed form, and the Hindi test expects `हिन्दी`.
 
 No other function, module, `__init__.py`, `pyproject.toml` or README changes
-(README does not mention slugify).
+(README does not mention slugify). No new dependency.
 
 ## Tests — `tests/test_textutils.py`, class `TestSlugify`
 
-Keep the four existing tests unchanged. Add:
-
-- `test_transliterates_latin_letters_nfkd_cannot_decompose`:
-  `"Straße" → "strasse"`, `"Smørrebrød" → "smorrebrod"`, `"Łódź" → "lodz"`,
-  `"Œuvre" → "oeuvre"`.
-- `test_transliterates_hebrew`: `"שלום עולם"` → `"shlvm-avlm"`; a final form
-  equals its base letter (`slugify("ם") == slugify("מ")`).
-- `test_hebrew_with_niqqud_matches_unpointed`: `slugify("שָׁלוֹם") == slugify("שלום")`.
-- `test_hebrew_presentation_forms`: `slugify("שׁ") == "sh"` (shin with
-  shin dot) and `slugify("ﭏ") == "al"` (alef-lamed ligature).
-- `test_mixed_scripts`: `"Café שלום 2026"` → `"cafe-shlvm-2026"`.
-- `test_every_covered_letter_becomes_ascii`: for every `c` with `c.isalpha()`
-  in `U+0080–U+017F` (except `µ`), `U+05D0–U+05F2` and `U+FB1D–U+FB4F`,
-  `slugify(c)` matches `[a-z0-9-]+` (non-empty ASCII). This is done-when 1's
-  check for the covered scope, and it guards the table's completeness.
-
-## If the developer picks B or C
-
-- **B:** add `unidecode` pinned (`unidecode==<current>`) to `dependencies` in
-  `pyproject.toml`; replace the NFKD/encode pair with `unidecode(text)`; no
-  table. Same tests, plus one Cyrillic and one Greek example; the exhaustive
-  test covers every `isalpha()` code point in the BMP.
-- **C:** NFC instead of NFKD, drop the ASCII encode; `test_strips_accents`
-  becomes `"Café au Lait" → "café-au-lait"`; new tests that Hebrew,
-  `ß`, Cyrillic etc. pass through lowercased; the exhaustive test checks that
-  every BMP letter survives in its slug.
+- `test_basic`, `test_collapses_whitespace_and_hyphens`, `test_empty`: unchanged.
+- `test_strips_accents` → rename `test_keeps_accents`:
+  `slugify("Café au Lait") == "café-au-lait"` (accepted by the developer).
+- Add:
+  - `test_keeps_hebrew`: `"שלום עולם"` → `"שלום-עולם"`.
+  - `test_drops_niqqud`: `slugify("שָׁלוֹם") == "שלום"`.
+  - `test_keeps_other_scripts`: `"Straße"` → `"straße"`, `"Привет мир"` →
+    `"привет-мир"`, `"Ελλάδα"` → `"ελλάδα"`.
+  - `test_drops_combining_vowel_signs`: `"हिन्दी"` → `"हनद"` (pins the
+    default; flips under "keep marks").
+  - `test_decomposed_input_matches_precomposed`: `slugify("Café") == "café"`.
+  - `test_keeps_compatibility_letters`: `"ﬁle"` → `"ﬁle"`, `"ＡＢＣ"` → `"ａｂｃ"`.
+  - `test_every_letter_is_kept`: this is done-when 1's check. For every code
+    point `c` from U+0080 to U+10FFFF with `c.isalpha()`, assert that
+    `slugify(c)` equals `c` NFC-normalised, with combining marks removed, then
+    lowercased. A small helper in the test removes marks by
+    `unicodedata.category`. This asserts the exact value, so a letter that was
+    dropped or replaced fails the test. There are no exclusions.
 
 ## Verification
 
-Risk is low (one pure function, string in, string out). Proof is the unit
-tests: `pip install -q -e ".[test]" && pytest` from the play1 root — the
-repo's only gate per its `.factory/testing.md` (no linter or formatter
-configured). Confirm the new exhaustive test fails against the current code and
-passes after the change, and that the existing tests still pass.
+Risk is low (one pure function, string in, string out). The visible effect is
+the slug callers get.
 
-The `verify` skill / review-and-fix / "PR into `main`" rules are in the
-`harel-pdlc-marketplace` repo's CLAUDE.md, a read-only context repo here;
-play1 has no CLAUDE.md or AGENTS.md. Commits go on the story's work branch
-`halo/feat/elt-1-20261201-190254`; the platform pushes it and opens the merge
-request into `main`, and the factory's own review runs on it.
+- **Gate:** `pip install -q -e ".[test]" && pytest` from the play1 root. This
+  is the repo's only gate, per `.factory/testing.md`; no linter or formatter is
+  configured. CI runs it on Python 3.12.
+- **Before and after:** confirm the new tests fail against the current code
+  and pass after the change.
+- **Prototype already run:** the pipeline above was run in a scratch
+  directory outside the repo with `uv run --python` under Python 3.10.20
+  (Unicode 13), 3.12.13 (Unicode 15) and 3.14.6 (Unicode 16).
+  - The exact-value check above held for every letter: 131,189, 136,052 and
+    140,976 letters respectively, with no mismatch and no empty slug.
+  - The examples gave the values in the tests.
+  - The keep-marks variant passed the same check with `NFC(c).lower()` as the
+    expected value.
+- **Build:** runs the repo's tests under 3.12 (`uv run --python 3.12`) as
+  well as the default interpreter. The loop over U+10FFFF takes a few seconds.
+
+Rules: the workspace's CLAUDE.md says "A repository's own instructions apply
+to work in it". The `verify` skill and the review-and-fix rule are in the
+`harel-pdlc-marketplace` repo's CLAUDE.md, a read-only context repo here.
+play1 has no CLAUDE.md or AGENTS.md; its `.factory/testing.md` is the rule
+followed. Commits go on `halo/feat/elt-1-20261201-190254`. The platform pushes
+the branch, opens the merge request into `main` and runs its own review.
 
 ## Assumptions for the MR reviewer
 
-- Option A unless the developer chose otherwise.
-- The Hebrew table is a fixed consonantal scheme (no vowel inference).
-- `µ` is a stated exception (dropped).
+- Keep letters (developer's choice); accented slugs change.
+- NFC, not NFKC: compatibility letters (`ﬁ`, fullwidth) are kept, not folded.
+- Combining marks are stripped (default), unless the developer chooses to keep them.
+- `İ` lowercases to `i̇`, which is Python's `str.lower()`.
