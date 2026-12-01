@@ -153,3 +153,10 @@ def test_parse_lines_matches_parse_csv():
         raw = path.read_text(encoding="utf-8")
         assert parse_lines(io.StringIO(raw)) == parse_csv(path)
     assert parse_lines(HEADER.splitlines(keepends=True) + [GOOD]) == parse_text(HEADER + GOOD)
+
+
+def test_csv_level_error_becomes_ledger_error():
+    # a field beyond csv.field_size_limit() makes the csv module itself fail
+    err = _error(HEADER + GOOD + "r,2026-03-01,1.00,ILS,food," + "m" * 200_000 + "\n")
+    assert err.line == 3
+    assert err.reason.startswith("malformed CSV: ")

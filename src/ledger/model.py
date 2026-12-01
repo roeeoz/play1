@@ -62,8 +62,14 @@ def parse_lines(lines: Iterable[str]) -> list[Transaction]:
     seen: dict[str, int] = {}
     transactions: list[Transaction] = []
     last_line = 0
-    for row in reader:
+    while True:
         line = last_line + 1
+        try:
+            row = next(reader)
+        except StopIteration:
+            break
+        except csv.Error as e:  # e.g. a NUL byte on Python < 3.11
+            raise LedgerError(line, f"malformed CSV: {e}") from None
         last_line = reader.line_num
         if _is_blank(row):
             continue
