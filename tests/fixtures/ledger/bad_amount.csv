@@ -1,0 +1,3 @@
+id,date,amount,currency,category,memo
+t001,2026-03-01,100.00,ILS,salary,
+t002,2026-03-02,-2.505,ILS,groceries,
