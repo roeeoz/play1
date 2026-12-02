@@ -3,7 +3,8 @@
 Fixture content for **deterministic coding-phase testing of the Demerzel agent**
 (per `pdlc-infra/docs/plans/coding-phase-testing-plan.md`, option O6). It gives
 the agent real branch/PR/push targets, real GitHub Actions CI classification,
-and a deterministic fix loop — realism without flakiness.
+and a deterministic fix loop — realism without flakiness. This repository is a
+sandbox that the Halo factory writes to.
 
 **There is no shared testbed repo and no default.** Each developer installs this
 content into a GitHub repo they control and configures their own access token —
