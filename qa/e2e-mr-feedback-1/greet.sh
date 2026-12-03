@@ -1,3 +1,3 @@
 #!/usr/bin/env bash
-# Prints one line: hello from the factory
+# Prints a greeting from the factory
 printf 'hello from the factory\n'
