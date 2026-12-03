@@ -20,3 +20,7 @@ No departures from the plan.
 
 ## Not verified here
 - The repository's CI on the merge request; its result at the head commit is the record.
+
+## Merge request feedback (turn 2)
+- Comment [7372710288](https://github.com/roeeoz/play1/pull/244#issuecomment-7372710288) asks for the script to also print a second line, `goodbye from the factory`.
+- **Not applied; waiting for a decision.** The story and the approved plan both require the script to print *exactly one line*, `hello from the factory`. A second line would break that acceptance criterion. A merge request comment cannot change the approved scope, so the script is unchanged. If the product owner wants two lines, they should confirm it in the Halo story thread, or update the story and its acceptance criteria. The change is then a one-line `printf 'goodbye from the factory\n'` after the existing line.
