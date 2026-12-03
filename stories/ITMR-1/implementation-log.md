@@ -30,3 +30,9 @@
 
 ## משוב על בקשת המיזוג (סבב 4)
 - התגובה [7373275008](https://github.com/roeeoz/play1/pull/244#issuecomment-7373275008) שאלה אם הסקריפט מסתיים בקוד יציאה 0. התשובה היא כן. נבדק מחדש בסבב זה: `bash qa/e2e-mr-feedback-1/greet.sh; echo "exit=$?"` ← `hello from the factory`, ‏`exit=0`. גם הרצה ישירה (`./qa/e2e-mr-feedback-1/greet.sh`) מחזירה 0. הקוד לא שונה בסבב זה, כפי שהתבקש.
+
+## משוב על בקשת המיזוג (סבב 5)
+- שרשור הסקירה [discussion_r4782420741](https://github.com/roeeoz/play1/pull/244#discussion_r4782420741) ביקש להוסיף מעל ה-`printf` הערה בשורה אחת שמתארת מה הסקריפט מדפיס, בלי לשנות את הפלט. **יושם:** נוספה השורה `# Prints one line: hello from the factory` בין ה-shebang לבין ה-`printf`.
+- **סטייה מהתוכנית:** התוכנית בחרה במכוון בסקריפט בלי שורת הערה, כדי ששום דבר בו לא ייקרא כ"תיעוד" שהסיפור אוסר. הערה בתוך הקוד אינה קובץ תיעוד, ואינה פוגעת באף קריטריון קבלה: הפלט וקוד היציאה לא השתנו, ולא שונה אף קובץ אחר. לכן הבקשה יושמה.
+- נבדק: `bash qa/e2e-mr-feedback-1/greet.sh; echo "exit=$?"` ← `hello from the factory`, ‏`exit=0`. ‏`od -c` מראה שהפלט הוא בדיוק `hello from the factory\n`. ההרשאות נשארו `100755`. ‏`pytest` ← 159 בדיקות עברו. אין קובץ `CI_FAIL`.
+- תגובת הסקירה הכללית ("One small note on the script, left inline...") מפנה לשרשור הזה בלבד, ואין בה בקשה נוספת.
