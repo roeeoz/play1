@@ -1,11 +1,11 @@
 # PLAY3-18 — Structure: About screen
 
 ## What changes
-- Users can see the CLI tool's name and version on its web companion page and follow a link to its help page.
+- Users can see the CLI tool's name, a one-line tagline and its version on its web companion page, and open its README on GitHub for help.
 - Adds: `About`.
 - Changes: none. Removes: none.
 - Show the change in their existing components: none.
-- Every other screen stays as it is today; the help page is drawn rounded where the journey reaches it.
+- Every other screen stays as it is today; the GitHub README is drawn rounded where the journey reaches it.
 
 Devices: desktop, landscape, 1280×800
 
@@ -15,15 +15,15 @@ Devices: desktop, landscape, 1280×800
 ## User interaction
 ```mermaid
 flowchart LR
-  A[About] -->|clicks help link| H([Help page])
+  A[About] -->|clicks help link| H([README on GitHub])
 ```
 
 ## Screen inventory
 | screen | purpose | main elements | states | based on |
 |---|---|---|---|---|
-| About | identify the tool and point to its help | tool name heading; version line; help page link | default | new |
+| About | identify the tool and point to its help | tool name heading; one-line tagline under the name; version line; help link to the README on GitHub | default | new |
 
 ## Open branches
 - Which device and viewport? The story says desktop only and the product has no web screens yet, so the document assumes `desktop, landscape, 1280×800`.
-- Where does the help link go, and does that page exist? No checkout has a web help page, so the document treats it as an external page that stays as it is, and the About screen only links to it.
+- What does the tagline say? No source gives its wording, so the Design step uses a short placeholder line for the designer to replace.
 - Where does the version come from? The document shows it as a plain text line (e.g. `0.1.0` as in `pyproject.toml`) and leaves the data source to implementation.
