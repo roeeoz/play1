@@ -1,0 +1,9 @@
+{
+  "storyId": "95504fa8-a0f0-43b1-aaea-2f271c9b72fe",
+  "storyKey": "E2EARGO-3",
+  "title": "e2e-argo-outage-3: a to-do list command-line tool that keeps its items in a JSON file",
+  "decisionId": "f00732d4-b40c-40f2-acd1-9fae6d241b12",
+  "actor": "auto-mode",
+  "approvedAt": "2026-12-03T13:26:18Z",
+  "planHeadSha": "64628e6950fdf2d1c6f9049bb0bf139f351b33bb"
+}
