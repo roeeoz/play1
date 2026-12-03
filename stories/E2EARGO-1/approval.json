@@ -1,0 +1,9 @@
+{
+  "storyId": "ac67f79f-8188-41c1-aa95-55e75b66b1f9",
+  "storyKey": "E2EARGO-1",
+  "title": "e2e-argo-outage: text statistics command-line tool",
+  "decisionId": "62185e66-4b88-4927-a0fa-906c2154359b",
+  "actor": "auto-mode",
+  "approvedAt": "2026-12-03T13:04:34Z",
+  "planHeadSha": "ef737b6b40e1f4c3a77c717dc5710f6fee4676b4"
+}
