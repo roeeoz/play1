@@ -29,6 +29,9 @@ deterministic CI must not fight other users of a shared repo.
   deliberately simple and genuinely extendable. Canned tasks target it.
 - `src/guestbook/` — a small Flask JSON API for guestbook entries (see
   [Guestbook API](#guestbook-api)), living alongside `testbed_utils`.
+- `src/textstats/` — a command-line tool that reports word, sentence and
+  readability statistics for a text file (see
+  [textstats](#textstats--text-statistics)).
 - `tests/` — a small passing pytest suite.
 - `.github/workflows/ci.yml` — two jobs, total runtime well under a minute:
   - **test** — installs the package and runs pytest.
@@ -164,3 +167,100 @@ Both failure modes return 400 with the same shape:
   non-object such as an array or `null`). No `fields` key.
 
 Nothing is stored when a request is rejected.
+
+## textstats — text statistics
+
+`textstats` checks a draft's readability before you send it. For a UTF-8 text
+file it reports the word count, the sentence count, the average sentence length
+(in words), the Flesch reading-ease score, the Flesch-Kincaid grade, the
+Gunning fog index, the SMOG index, and the ten most common words
+(case-insensitive, with English stop words left out). It lives in
+`src/textstats/` and uses only the standard library.
+
+```bash
+pip install -e .
+python -m textstats <file>          # human-readable report
+python -m textstats --json <file>   # the same report as JSON
+```
+
+### Example
+
+Given `draft.txt`:
+
+```text
+My draft is short. The draft is clear, and the ending works. Send the draft to the editor today!
+```
+
+`python -m textstats draft.txt` prints:
+
+```text
+Words: 19
+Sentences: 3
+Average sentence length: 6.33 words
+Flesch reading ease: 98.00
+Flesch-Kincaid grade: 1.16
+Gunning fog index: 4.64
+SMOG index: 6.43
+Most common words:
+  1. draft (3)
+  2. clear (1)
+  3. editor (1)
+  4. ending (1)
+  5. send (1)
+  6. short (1)
+  7. today (1)
+  8. works (1)
+```
+
+`python -m textstats --json draft.txt` prints:
+
+```json
+{
+  "word_count": 19,
+  "sentence_count": 3,
+  "average_sentence_length": 6.33,
+  "top_words": [
+    {
+      "word": "draft",
+      "count": 3
+    },
+    {
+      "word": "clear",
+      "count": 1
+    },
+    {
+      "word": "editor",
+      "count": 1
+    },
+    {
+      "word": "ending",
+      "count": 1
+    },
+    {
+      "word": "send",
+      "count": 1
+    },
+    {
+      "word": "short",
+      "count": 1
+    },
+    {
+      "word": "today",
+      "count": 1
+    },
+    {
+      "word": "works",
+      "count": 1
+    }
+  ],
+  "readability": {
+    "flesch_reading_ease": 98.0,
+    "flesch_kincaid_grade": 1.16,
+    "gunning_fog": 4.64,
+    "smog_index": 6.43
+  }
+}
+```
+
+An empty, unreadable (missing, a directory, not UTF-8) or wordless file prints
+one `textstats: error: ...` line on stderr and exits with code 2.
