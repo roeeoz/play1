@@ -29,6 +29,8 @@ deterministic CI must not fight other users of a shared repo.
   deliberately simple and genuinely extendable. Canned tasks target it.
 - `src/guestbook/` — a small Flask JSON API for guestbook entries (see
   [Guestbook API](#guestbook-api)), living alongside `testbed_utils`.
+- `src/unitconv/` — a unit converter command-line tool for length, mass,
+  temperature and volume (see [Unit converter](#unit-converter)).
 - `tests/` — a small passing pytest suite.
 - `.github/workflows/ci.yml` — two jobs, total runtime well under a minute:
   - **test** — installs the package and runs pytest.
@@ -164,3 +166,63 @@ Both failure modes return 400 with the same shape:
   non-object such as an array or `null`). No `fields` key.
 
 Nothing is stored when a request is rejected.
+
+## Unit converter
+
+`src/unitconv/` converts a value between units of length, mass, temperature
+or volume from the terminal. It needs only the standard library. The
+conversion table (unit symbols and their factors) is `unitconv/table.py`;
+each conversion is its own function in `unitconv/convert.py`.
+
+### Running it
+
+```bash
+pip install -e .
+python -m unitconv VALUE FROM TO [--json]
+python -m unitconv --help
+```
+
+### Units
+
+Symbols are case-insensitive (`KM`, `km` and `Km` are the same unit).
+
+| Category | Units |
+| --- | --- |
+| length | `mm` `cm` `m` `km` `in` `ft` `yd` `mi` |
+| mass | `mg` `g` `kg` `t` (metric tonne) `oz` `lb` |
+| volume | `ml` `l` `m3` `tsp` `tbsp` `floz` `cup` `pt` `qt` `gal` |
+| temperature | `c` `f` `k` |
+
+Volumes are US customary measures (a `gal` is 3.785411784 l); imperial
+measures are not included.
+
+### Examples
+
+```console
+$ python -m unitconv 5 km mi
+5 km = 3.10685596119 mi
+$ python -m unitconv 16 oz lb
+16 oz = 1 lb
+$ python -m unitconv -40 c f
+-40 c = -40 f
+$ python -m unitconv 98.6 F c
+98.6 f = 37 c
+$ python -m unitconv 2 cup ml --json
+{"value": 2.0, "from": "cup", "to": "ml", "category": "volume", "result": 473.176473}
+$ python -m unitconv 1 km kg; echo "exit $?"
+python -m unitconv: error: cannot convert length 'km' to mass 'kg'
+exit 2
+```
+
+### Rules
+
+- The text output shows up to 12 significant digits, which hides float noise
+  (`0.30000000000000004` prints as `0.3`). The `--json` `result` is the
+  unrounded conversion result.
+- Negative values are accepted in every category. A negative value in
+  scientific notation needs `--` before it (`python -m unitconv -- -1e3 m km`),
+  because argparse would read `-1e3` as an option.
+- A temperature below absolute zero (0 k, -273.15 c, -459.67 f) is rejected.
+- Bad input — an unknown unit, units from two categories, a value that is not
+  a finite number, a missing argument — prints an error on stderr, nothing on
+  stdout, and exits with code 2. Errors are plain text even with `--json`.
