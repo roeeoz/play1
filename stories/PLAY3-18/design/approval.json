@@ -1,0 +1,14 @@
+{
+  "storyId": "707d25fa-8403-4111-a790-e3305ba2f5e7",
+  "storyKey": "PLAY3-18",
+  "title": "QA-20261203-S4 A: a one-page 'about' screen for a small CLI tool",
+  "approvals": [
+    {
+      "step": "structure",
+      "decisionId": "f6549926-0907-4839-894e-562e83e1e473",
+      "actor": "Ally PO \u0026 DEV",
+      "approvedAt": "2026-12-03T11:11:19.83839Z",
+      "headSha": "5ae9f32fdff0791740668b3f23832bfcda27b8d3"
+    }
+  ]
+}
