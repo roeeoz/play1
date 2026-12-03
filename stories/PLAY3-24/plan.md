@@ -25,12 +25,12 @@ The developer asked for the time zone abbreviation after the date. Everything wr
 - PRD R1 and its leading indicator in §2 define the line as exactly `ZEBRA-CLOCK`, a space and `YYYY-MM-DD`. PRD §8 excludes printing a time zone.
 - The product owner typed "starts with the word ZEBRA-CLOCK, followed by a space and then the ISO date".
 
-The plan follows the developer. The merge request's acceptance check is the amended format, not the PRD's leading indicator. The PRD and story are not edited by this build, so the product owner may want the PRD updated to match.
+The plan follows the developer. The merge request's acceptance check is the amended format, not the PRD's leading indicator (PRD §2) or R1, which is marked "Must — this is the whole purpose of the epic".
 
-Two notes on this format:
+Notes on this format:
 - The abbreviation is not part of ISO 8601. The date part stays ISO 8601, and the full line is no longer a pure ISO value.
-- The abbreviation is whatever the system's zone data gives for `%Z`. For `Asia/Jerusalem` that is `IST` in winter and `IDT` in summer, and for `UTC` it is `UTC`. Some zones have no letter abbreviation and print a numeric form such as `+03`.
-- **Fallback (small departure from "abbreviation"):** a host can give an empty `%Z` (no zone data) or a name with spaces. In that case the script prints the numeric offset `%z` instead, for example `+0300`. The line therefore always has exactly three space-separated fields and no trailing space. A try-out of this logic printed `ZEBRA-CLOCK 2026-12-03 +0300` for `TZ='<>-3'`.
+- The abbreviation is whatever the system's zone data gives for `%Z`. For `Asia/Jerusalem` that is `IST` in winter and `IDT` in summer, and for `UTC` it is `UTC`. Some zones have no letter abbreviation and print a numeric form such as `+03`. The script prints exactly what `%Z` gives, as the developer asked, with no fallback of its own.
+- **Known limitation, accepted:** on a host whose `%Z` is empty, the line ends in a trailing space. On a host whose `%Z` contains spaces, the line has more than three fields. Neither case occurs with standard zone data (macOS, or Ubuntu with tzdata).
 
 ## Approach
 Add one new file and change no other file.
@@ -42,13 +42,8 @@ The script follows the existing qa scripts. It uses POSIX `#!/bin/sh` like `qa/q
 #!/bin/sh
 # PLAY3-24: prints "ZEBRA-CLOCK YYYY-MM-DD TZ" (today's local date in ISO 8601, then the local time zone abbreviation); --help prints one summary line; any other argument is refused on stderr with exit 2.
 if [ "$#" -eq 0 ]; then
-	now=$(date '+%Y-%m-%d %z %Z') || exit 1
-	day=${now%% *}
-	rest=${now#* }
-	offset=${rest%% *}
-	zone=${rest#* }
-	case $zone in '' | *' '*) zone=$offset ;; esac
-	printf 'ZEBRA-CLOCK %s %s\n' "$day" "$zone"
+	now=$(date '+%Y-%m-%d %Z') || exit 1
+	printf 'ZEBRA-CLOCK %s\n' "$now"
 	exit 0
 fi
 if [ "$#" -eq 1 ] && [ "$1" = "--help" ]; then
@@ -65,13 +60,13 @@ exit 2
 ```
 
 Design notes:
-- **One `date` call:** the date, the offset and the zone come from a single `date` call, so they cannot disagree across midnight or a DST change. `%Y-%m-%d`, `%z` and `%Z` are supported by both GNU and BSD/macOS `date`. `TZ` is not set, so all three come from the machine's local settings.
-- **Exit code when `date` fails (open: the developer decides):** the story defines only exit codes 0 and 2. The plan exits 1 so the script never prints a half line with exit 0. The developer chooses between:
-  - keeping exit 1;
-  - using exit 2 instead (one-character change);
-  - dropping the `|| exit 1` guard, which leaves no code the story doesn't name.
+- **One `date` call:** the date and the zone come from a single `date` call, so they cannot disagree across midnight or a DST change. `%Y-%m-%d` and `%Z` are supported by both GNU and BSD/macOS `date`. `TZ` is not set, so both come from the machine's local settings.
+- **Exit code when `date` fails (beyond the spec; awaiting the developer's ruling):** the story defines only exit codes 0 and 2. The developer said they will decide this, and the build waits for that ruling. The plan proposes exit 1. The other options are exit 2, or dropping `|| exit 1`, which would let a failed `date` print a half line with exit 0. Reasons for 1:
+  - It never prints a half line, `ZEBRA-CLOCK `, with exit 0.
+  - Exit 2 stays reserved for bad calls, as the story uses it.
+  - It matches the repo: `qa/s2-hello.sh`, `qa/s2-hello-test.sh` and `qa/20261110-s3/test_hello.sh` use 1 for failures, and only `qa/qa-20261203-s1.sh` uses 2, for a usage error.
 
-  The build follows whatever the developer rules at approval. If there is no ruling, the build keeps exit 1.
+  The build applies whichever option the developer rules. Each is a one-line change. Reviewers: this is the only exit code the story does not name.
 - **Arguments treated as "any other parameter":** `-h`, the empty string `""`, and `--help` followed by anything (for example `--help x`). Each exits 2 with one line on stderr. The error names the argument that is actually wrong: for `--help x` it names `'x'`, not `--help`. The quotes make an empty argument visible as `''`.
 - **Prefix:** `ZEBRA-CLOCK` is written in capitals exactly, followed by one space.
 
@@ -83,13 +78,45 @@ Build steps:
 ## The platform's plan folder (developer decision: a)
 The platform writes `stories/PLAY3-24/` on this branch: `plan.md`, and `implementation-log.md` after the build. Those files merge with the code, as `stories/PLAY2-8/` did in `d2cb72a` and `stories/PLAY3-19/` did in `8f4843b`. The developer accepted the folder as system records outside R5. The build writes its verification record in `implementation-log.md` as usual.
 
-This overrides the product owner's "touches only the file qa/qa-20261203-s2.sh and nothing else in the repository". The merge request will also include `stories/PLAY3-24/`, so PRD RK2's reviewer check ("the merge request includes another file") will flag it. The merge request description should say that the folder was accepted by the developer, so the reviewer and the product owner are not surprised.
+This overrides the product owner's "touches only the file qa/qa-20261203-s2.sh and nothing else in the repository". The merge request will also include `stories/PLAY3-24/`, so PRD RK2's reviewer check ("the merge request includes another file") will flag it. The merge request description should say that the folder was accepted by the developer. See also "For the product owner" below.
+
+## For the product owner (outside this build)
+The developer's rulings settle the build, but they leave the PRD (Confluence, version 2) out of step with what ships. The developer should raise these with the product owner. No action in this build makes these changes.
+1. **Time zone in the line:** PRD R1, its §2 leading indicator and its §8 still describe `ZEBRA-CLOCK YYYY-MM-DD` with no zone. The PRD needs updating to `ZEBRA-CLOCK YYYY-MM-DD TZ`, or the product owner reverses the change.
+2. **Local date:** PRD §7 marks "local date, not UTC" and "date only" as awaiting product-owner approval. The developer confirmed both for the build; the product owner has not.
+3. **`stories/PLAY3-24/` in the merge request:** this goes against the product owner's "nothing else in the repository" and PRD R5. RK2's check will flag it.
+4. **Standing script rule:** R2–R4 come from product memory, not from this epic's messages. The developer confirmed they apply.
+
+## CI impact (checked against `.github/workflows/ci.yml` and `tests/`)
+Nothing in this plan should turn CI red. CI has two jobs, `test` (`pip install -e ".[test]"`, then `pytest`) and `gate` (fails only if `CI_FAIL` exists at the repo root).
+- **`pytest` won't see the new files:** `pyproject.toml` sets `testpaths = ["tests"]`, so neither the script nor `stories/PLAY3-24/` is collected. The plan adds no test.
+- **No test scans `qa/` or `stories/`:**
+  - Each qa test pins one script by path (`test_qa_20261109_s1_a.py`, `test_qa_s3_greeting.py`, `test_qa_20261203_s1.py`).
+  - The only folder-listing test, `test_folder_contains_only_hello_sh`, pins `hello-world/`.
+  - The only `rglob`, in `test_play1_cli.py`, walks `src/`.
+- **No `CI_FAIL` is added.**
+- **The remaining risk is extra files.** A stray file committed by accident (for example under `hello-world/` or `src/`) could break those tests. The build stages only `qa/qa-20261203-s2.sh` by name, and the files-in-change check below would catch anything else.
+- **CI doesn't exercise the script:** no test runs it, so CI doesn't prove the script's behaviour. The local checks below do.
+
+## Answers to the developer's questions (recorded for the reviewer)
+- **CI runner:** both jobs use `runs-on: ubuntu-latest`. No step sets `shell:`, `TZ` or a container, so `run:` steps use `bash`. From GitHub's runner image, not the repo: `/bin/sh` is `dash`, `date` is GNU coreutils, and the time zone is UTC. There `%Z` prints `UTC`, not `IST`, but CI never runs the script anyway.
+- **qa scripts versus the `--help` rule:** none of the 11 files under `qa/` follows it. Exit codes, read from the source:
+
+| Script | Exit codes | `--help` |
+|---|---|---|
+| `qa/20261109-s1/a.sh`, `qa/20261110-s3/hello.sh`, `qa/qa-20261130-s3-c.sh`, `qa/qa-20261130-s3-hello.sh`, `qa/s3-a.sh`, `qa/s3-hello.sh` | 0 always; ignore arguments | normal output, exit 0 |
+| `qa/qa-20261130-s4-hello.sh` (no shebang, 100644, run with `bash`) | 0; ignores arguments | normal output, exit 0 |
+| `qa/qa-20261203-s1.sh` | 0; 2 with no argument (usage on stdout) | prints `--HELP`, exit 0 |
+| `qa/s2-hello.sh` | 0; 1 for an empty or missing name (stderr) | prints `Hello, --help!`, exit 0 |
+| `qa/20261110-s3/test_hello.sh`, `qa/s2-hello-test.sh` (test harnesses) | 0 pass; 1 fail or setup failure | runs the test |
+
+- **What could make CI red:** see "CI impact" above.
 
 ## Verification
 Run from the repo root:
-- **Default output:** `out=$(sh qa/qa-20261203-s2.sh 2>err); echo "exit=$?"` gives `exit=0`, `err` is empty, and `[ "$out" = "ZEBRA-CLOCK $(date '+%Y-%m-%d %Z')" ]` holds on a host whose `%Z` is a single token. Because this check calls `date` a second time, it can also fail if the two calls straddle midnight or a DST change; re-run it if so.
+- **Default output:** `out=$(sh qa/qa-20261203-s2.sh 2>err); echo "exit=$?"` gives `exit=0`, `err` is empty, and `[ "$out" = "ZEBRA-CLOCK $(date '+%Y-%m-%d %Z')" ]` holds. Because this check calls `date` a second time, it can also fail if the two calls straddle midnight or a DST change; re-run it if so.
 - **Line shape:** `sh qa/qa-20261203-s2.sh | grep -Ec '^ZEBRA-CLOCK [0-9]{4}-[0-9]{2}-[0-9]{2} [^ ]+$'` prints `1`, and `sh qa/qa-20261203-s2.sh | wc -l` prints `1`.
-- **Fixed zones:** `TZ=Asia/Jerusalem sh qa/qa-20261203-s2.sh` ends in ` IST` (in December). `TZ=UTC sh qa/qa-20261203-s2.sh` ends in ` UTC`, and its date equals `TZ=UTC date +%Y-%m-%d`. `TZ='<>-3' sh qa/qa-20261203-s2.sh` (a zone with no abbreviation) ends in ` +0300`, a single token with no trailing space.
+- **Fixed zones:** `TZ=Asia/Jerusalem sh qa/qa-20261203-s2.sh` ends in ` IST` (in December). `TZ=UTC sh qa/qa-20261203-s2.sh` ends in ` UTC`, and its date equals `TZ=UTC date +%Y-%m-%d`.
 - **Run modes:** repeat the default check run directly (`./qa/qa-20261203-s2.sh`) and with `bash`.
 - **Help:** `./qa/qa-20261203-s2.sh --help | wc -l` prints `1`, exit 0, nothing on stderr.
 - **Rejected arguments:** for each of `--bogus`, `-h`, `""` and `--help x`, stdout is empty, stderr is exactly one line, and the exit code is 2. For `--help x`, the error names `'x'`.
