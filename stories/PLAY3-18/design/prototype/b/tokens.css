@@ -1,0 +1,19 @@
+:root {
+  --teal: #0F766E;
+  --teal-dark: #115E59;
+  --ink: #0F172A;
+  --muted: #475569;
+  --line: #E2E8F0;
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --s1: 4px; --s2: 8px; --s3: 16px; --s4: 24px; --s5: 40px; --s6: 64px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: var(--font); color: var(--ink); background: var(--bg); }
+a { color: var(--teal); }
+.proto-back { position: absolute; top: var(--s3); left: var(--s4); font-size: 14px; color: var(--muted); text-decoration: none; }
+.proto-back:hover { color: var(--teal); text-decoration: underline; }
+.help-link { color: var(--teal); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: default; }
