@@ -49,3 +49,9 @@ No change to `pyproject.toml`, CI or existing packages.
 
 - Only Python 3.12 was run; `requires-python` is `>=3.10`. The code uses `dict[...]`/`list[...] | None`
   annotations, which are fine on 3.10.
+
+## Resumed turn (after the earlier attempt ended before its result was reported)
+
+Both commits of the earlier attempt were intact (`4296b0d` code, tests and README; `0dbdf82` this log) and
+the tree was clean. No code change was needed. Re-ran in a fresh virtualenv: `pip install -e ".[test]" && pytest`
+→ 280 passed; `python -m unitconv 5 km mi` → exit 0; `1 km kg` → error, exit 2; `-40 c f --json` → JSON as documented.
