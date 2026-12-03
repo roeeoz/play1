@@ -29,6 +29,8 @@ deterministic CI must not fight other users of a shared repo.
   deliberately simple and genuinely extendable. Canned tasks target it.
 - `src/guestbook/` — a small Flask JSON API for guestbook entries (see
   [Guestbook API](#guestbook-api)), living alongside `testbed_utils`.
+- `src/todo/` — a to-do list command-line tool that keeps its items in a JSON
+  file (see [To-do CLI](#to-do-cli)).
 - `tests/` — a small passing pytest suite.
 - `.github/workflows/ci.yml` — two jobs, total runtime well under a minute:
   - **test** — installs the package and runs pytest.
@@ -164,3 +166,87 @@ Both failure modes return 400 with the same shape:
   non-object such as an array or `null`). No `fields` key.
 
 Nothing is stored when a request is rejected.
+
+## To-do CLI
+
+A to-do list for the terminal. It keeps its items in `todo.json` in the
+current directory and needs nothing beyond the standard library.
+
+### Running it
+
+```bash
+pip install -e .
+python -m todo --help
+```
+
+`--json` goes before the command and makes the tool print its result as one
+JSON document. A title with spaces is one argument, so quote it.
+
+### Commands
+
+```bash
+$ python -m todo add "Buy milk" --due 2026-12-05
+Added 1: Buy milk (due 2026-12-05)
+$ python -m todo add "Call Ada"
+Added 2: Call Ada
+$ python -m todo list
+[ ] 1  Buy milk  (due 2026-12-05)
+[ ] 2  Call Ada
+$ python -m todo done 1
+Done 1: Buy milk
+$ python -m todo --json list
+[{"id": 1, "title": "Buy milk", "done": true, "due": "2026-12-05"}, {"id": 2, "title": "Call Ada", "done": false, "due": null}]
+$ python -m todo remove 2
+Removed 2: Call Ada
+```
+
+- `add TITLE [--due YYYY-MM-DD]` adds an item. The due date must be a real
+  date written as `YYYY-MM-DD`.
+- `list` lists every item by id; `[x]` marks a done item. With no items it
+  prints `No items.` and creates no file.
+- `done ID` marks an item done. Marking it again succeeds and changes nothing.
+- `remove ID` removes an item.
+
+With `--json`, `add`, `done` and `remove` print the item and `list` prints the
+array of items.
+
+A new item's id is one more than the highest id in the list, so removing the
+last item lets its id be used again.
+
+### Data file
+
+```json
+[
+  {
+    "id": 1,
+    "title": "Buy milk",
+    "done": false,
+    "due": "2026-12-05"
+  }
+]
+```
+
+The file is replaced in one step (a temporary file, then a rename), so an
+interrupted save never leaves it half written. A file that is not a list of
+such items is reported as an error and is never overwritten.
+
+### Exit codes and errors
+
+The tool exits 0 on success and 2 on any error, printing nothing on stdout.
+
+```bash
+$ python -m todo add x --due 2026-02-30
+todo: error: invalid due date '2026-02-30': expected YYYY-MM-DD
+$ echo $?
+2
+$ python -m todo --json done 9
+{"error": "no item with id 9"}
+$ python -m todo done abc
+usage: python -m todo done [-h] id
+python -m todo done: error: argument id: invalid id 'abc': expected a positive integer
+```
+
+The tool's own errors go to stderr as one `todo: error:` line, or as
+`{"error": "..."}` with `--json`. Usage errors (an unknown command, a missing
+argument, an id that is not a positive integer) are argparse's usage text on
+stderr, with or without `--json`.
