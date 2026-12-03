@@ -1,0 +1,9 @@
+{
+  "storyId": "b6087f7b-75f4-4b92-8301-288016bb0643",
+  "storyKey": "E2EARGO-2",
+  "title": "e2e-argo-outage-2: a unit converter command-line tool",
+  "decisionId": "93fa9452-28a6-493a-a2d5-4c7a76f1327d",
+  "actor": "auto-mode",
+  "approvedAt": "2026-12-03T13:13:58Z",
+  "planHeadSha": "e64ddb2f0ce483122aa1e66c80464d1e15cfb1f4"
+}
