@@ -18,6 +18,9 @@ testbed-hello = "testbed_utils.hello:main"
 guestbook = "guestbook.app:main"
 play1 = "testbed_utils.play1_cli:main"
 
+[project.scripts]
+testbed-utils = "testbed_utils.__main__:main"
+
 [project.optional-dependencies]
 test = ["pytest>=8"]
 
