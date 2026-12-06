@@ -25,3 +25,6 @@ No departures from the plan.
 - "Prints exactly" means `stop at ci` plus the trailing newline that `echo` adds. This matches `hello-world/hello.sh`. If no newline is wanted, use `printf 'stop at ci'` instead.
 - The story says "Delete after the test". To remove this later, delete the `e2e-stop-at-ci/` folder. Nothing else references it.
 - The authoritative test result is the CI run at the merge request's head commit.
+
+## Continuation turn
+The build was restarted with no new note, so this turn changed nothing. The work branch already held the complete change (`32d3839`). In this turn's fresh virtualenv I re-checked the output bytes (`s t o p   a t   c i \n`), that the folder holds only `hello.sh`, its git mode (`100755`), that there is no `CI_FAIL`, and the test gate (`pytest`: 171 passed). All still pass.
