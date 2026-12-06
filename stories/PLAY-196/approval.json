@@ -1,0 +1,9 @@
+{
+  "storyId": "a8fb1594-748c-495c-b448-e44d86684c3a",
+  "storyKey": "PLAY-196",
+  "title": "e2e-stop-at-ci-20261206: a script prints \"stop at ci\"",
+  "decisionId": "e72a1595-1d49-48d4-9460-765c197a29c2",
+  "actor": "auto-mode",
+  "approvedAt": "2026-12-06T09:21:30Z",
+  "planHeadSha": "5a2e81f0e49df8788d2c8a39551d1224e7106e73"
+}
