@@ -1,0 +1,9 @@
+{
+  "storyId": "4ff5c091-7532-49f6-9c3a-19c9fe16248c",
+  "storyKey": "PLAY2-133",
+  "title": "QA-20261207-S4: write qa/qa-20261207-s4.md with one line \"hello s4\"",
+  "decisionId": "84f6c4ba-badd-492c-99cd-473ac18ab20b",
+  "actor": "qa-s4 (guest)",
+  "approvedAt": "2026-12-07T13:09:06Z",
+  "planHeadSha": "0e4c1c6e401c8a4e2f313c891ee25171ce4a30ad"
+}
