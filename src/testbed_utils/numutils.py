@@ -5,10 +5,14 @@ Deliberately simple and genuinely extendable — pure Python, no numpy.
 
 from __future__ import annotations
 
+import math
+from collections import Counter
 from collections.abc import Iterable
+from fractions import Fraction
 
 _EMPTY_MSG = "numbers must not be empty"
 _RANGE_MSG = "p must be between 0 and 100"
+_PROPORTION_MSG = "proportion must be at least 0 and below 0.5"
 
 
 def mean(numbers: Iterable[float]) -> float:
@@ -61,3 +65,42 @@ def percentile(numbers: Iterable[float], p: float) -> float:
     lower = int(rank)
     upper = min(lower + 1, len(data) - 1)
     return data[lower] + (data[upper] - data[lower]) * (rank - lower)
+
+
+def mode(numbers: Iterable[float]) -> float:
+    """Return the most common value in *numbers*.
+
+    When several values are equally common, the smallest of them is returned.
+
+    >>> mode([1, 2, 2, 3])
+    2
+    >>> mode([3, 1, 3, 1])
+    1
+    """
+    counts = Counter(numbers)
+    if not counts:
+        raise ValueError(_EMPTY_MSG)
+    top = max(counts.values())
+    return min(value for value, count in counts.items() if count == top)
+
+
+def trimmed_mean(numbers: Iterable[float], proportion: float) -> float:
+    """Return the mean of *numbers* after trimming both ends.
+
+    *proportion* of the values (rounded down to whole values) is dropped
+    from each end of the sorted input. *proportion* must be at least 0 and
+    below 0.5.
+
+    >>> trimmed_mean([1, 2, 3, 4, 100], 0.2)
+    3.0
+    >>> trimmed_mean([1, 2, 3], 0)
+    2.0
+    """
+    data = sorted(numbers)
+    if not data:
+        raise ValueError(_EMPTY_MSG)
+    if not 0 <= proportion < 0.5:
+        raise ValueError(_PROPORTION_MSG)
+    # Exact arithmetic: 0.29 * 100 must cut 29, not float's 28.999... -> 28.
+    cut = math.floor(Fraction(str(proportion)) * len(data))
+    return mean(data[cut : len(data) - cut])

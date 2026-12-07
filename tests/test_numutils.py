@@ -5,7 +5,7 @@ import pytest
 
 import testbed_utils
 from testbed_utils import numutils
-from testbed_utils.numutils import mean, median, percentile
+from testbed_utils.numutils import mean, median, mode, percentile, trimmed_mean
 
 
 class TestMean:
@@ -53,6 +53,56 @@ class TestPercentile:
             percentile([1, 2, 3], 150)
 
 
+class TestMode:
+    def test_most_common_value(self):
+        assert mode([1, 2, 2, 3]) == 2
+
+    def test_tie_returns_smallest(self):
+        assert mode([3, 1, 3, 1]) == 1
+
+    def test_single_element(self):
+        assert mode([7]) == 7
+
+    def test_all_distinct_returns_minimum(self):
+        assert mode([5, 3, 9]) == 3
+
+    def test_accepts_iterable(self):
+        assert mode(x for x in [4, 4, 1]) == 4
+
+    def test_empty_raises(self):
+        with pytest.raises(ValueError, match="must not be empty"):
+            mode([])
+
+
+class TestTrimmedMean:
+    def test_trims_both_ends(self):
+        assert trimmed_mean([1, 2, 3, 4, 100], 0.2) == 3.0
+
+    def test_zero_proportion_is_plain_mean(self):
+        assert trimmed_mean([1, 2, 3], 0) == 2.0
+
+    def test_cut_rounds_down(self):
+        # 4 * 0.2 = 0.8 rounds down to 0: nothing is cut.
+        assert trimmed_mean([1, 2, 3, 4], 0.2) == 2.5
+
+    def test_unsorted_input_is_sorted_first(self):
+        assert trimmed_mean([100, 3, 1, 4, 2], 0.2) == 3.0
+
+    def test_cut_is_exact(self):
+        # 100 * 0.29 is 28.999... in floats; the cut must still be 29.
+        data = [0] * 29 + [1] * 42 + [1000] * 29
+        assert trimmed_mean(data, 0.29) == 1.0
+
+    @pytest.mark.parametrize("proportion", [0.5, -0.1, 0.7])
+    def test_out_of_range_proportion_raises(self, proportion):
+        with pytest.raises(ValueError, match="below 0.5"):
+            trimmed_mean([1, 2, 3], proportion)
+
+    def test_empty_raises(self):
+        with pytest.raises(ValueError, match="must not be empty"):
+            trimmed_mean([], 0.1)
+
+
 class TestPackageExports:
     def test_root_import_and_all(self):
         from testbed_utils import mean as root_mean
@@ -80,6 +130,8 @@ class TestDocstringExamples:
             "mean",
             "median",
             "percentile",
+            "mode",
+            "trimmed_mean",
         }
 
     def test_every_public_function_has_a_runnable_example(self):
