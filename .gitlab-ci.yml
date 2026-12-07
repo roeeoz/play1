@@ -1,0 +1,7 @@
+# QA-20261207B-S2: CI configured for GitLab, but nothing on this stack runs it,
+# so no pipeline ever reports on a merge request.
+qa-never-runs:
+  script:
+    - echo "QA-20261207B-S2"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "qa-never-matches"'
