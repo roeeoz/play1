@@ -19,10 +19,10 @@ flowchart LR
 ## Screen inventory
 | screen | purpose | main elements | states | based on |
 |---|---|---|---|---|
-| About | show what `zebra` is and which version is installed | page title; tool name `zebra`; version number; one-line description; link to docs | default; version unavailable | new |
+| About | show what `zebra` is and which version is installed | page title and browser-tab title `S6 About ZEBRA` (exact, per brand.md); tool name `zebra`; version number; one-line description; link to docs | default; version unavailable | new |
 
 ## Open branches
-- No brand file is attached and none is in the repository, so the page title has no brand source: please attach it, or confirm the title. Assumed: plain title `About zebra`, since the story names the tool and the page.
+- brand.md also names an accent colour, #1d6f42, while the story asks to follow it for the title only: should the accent be used, e.g. on the docs link? Assumed: yes, on the docs link only, since the standing teal #0F766E rule covers primary actions and this page has none.
 - Where the version, description and docs URL come from (the tool's package metadata or fixed text) is not stated. Assumed: read from the tool's metadata, with a `version unavailable` state showing a short "Version unknown" line in place of the number when it cannot be read.
 - Devices: the product has no screens today and the story says "desktop only". Assumed: desktop only at the default 1280×800 landscape, no phone layout.
 - Docs link target: assumed it opens the external docs in a new browser tab, so the about page stays open.
