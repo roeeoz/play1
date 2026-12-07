@@ -1,0 +1,9 @@
+{
+  "storyId": "2297fb86-88dc-4154-a599-3670b4e7ccb3",
+  "storyKey": "PLAY-197",
+  "title": "e2e-review-gaps: add mode() and trimmed_mean() to numutils",
+  "decisionId": "7d067882-ef90-4e02-932e-e9e026ea31aa",
+  "actor": "auto-mode",
+  "approvedAt": "2026-12-07T23:38:55Z",
+  "planHeadSha": "c11deeade9c14d2f5abe8436048e343a639b6b92"
+}
