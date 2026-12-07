@@ -1,5 +1,6 @@
 import doctest
 import inspect
+import math
 
 import pytest
 
@@ -97,6 +98,12 @@ class TestTrimmedMean:
         # str(1/3) is 0.333...3, just below 1/3: the cut must still be 1.
         assert trimmed_mean([1, 2, 100], 1 / 3) == 2.0
         assert trimmed_mean([-1000, 1, 2, 3, 4, 1000], 1 / 6) == 2.5
+
+    def test_proportion_just_below_half_keeps_a_value(self):
+        assert trimmed_mean([1, 2], 0.4999999999) == 1.5
+        assert trimmed_mean([1, 2, 3, 4], 0.4999999999) == 2.5
+        assert trimmed_mean(list(range(1000)), 0.4999999999) == 499.5
+        assert trimmed_mean([1, 2], math.nextafter(0.5, 0)) == 1.5
 
     def test_cut_matches_whole_fraction_of_values(self):
         for n in range(1, 201):

@@ -109,4 +109,7 @@ def trimmed_mean(numbers: Iterable[float], proportion: float) -> float:
         cut = int(nearest)
     else:
         cut = math.floor(exact)
+    # proportion < 0.5, so at least one value must remain even when the
+    # snap above rounds a proportion just below 0.5 up to half the input.
+    cut = min(cut, (len(data) - 1) // 2)
     return mean(data[cut : len(data) - cut])

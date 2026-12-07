@@ -56,3 +56,19 @@ values from each end.
 Re-ran: `pytest` → 188 passed; `python -m doctest src/testbed_utils/numutils.py`
 → passed; manual checks `trimmed_mean([1,2,100], 1/3)` → 2.0, the 0.29 case
 → 1.0, `Decimal("0.2")` and `Fraction(1, 3)` proportions → 3.0 and 2.0.
+
+## Review round 2 — fix F-478c2b48 (crash for a proportion just below 0.5)
+
+The round-1 snap rounded `n * proportion` up to `n/2` for an even `n` and a
+proportion just below 0.5 (e.g. `trimmed_mean([1, 2], 0.4999999999)`),
+leaving nothing to average, so `mean()` raised the empty-input error — a
+regression from the first commit. Added a clamp after the snap:
+`cut = min(cut, (len(data) - 1) // 2)`, which restores the invariant that at
+least one value remains whenever `proportion < 0.5`.
+
+New test `test_proportion_just_below_half_keeps_a_value` covers the
+reviewer's four cases (`[1, 2]`, `[1, 2, 3, 4]` and `range(1000)` at
+`0.4999999999`, and `[1, 2]` at `math.nextafter(0.5, 0)`).
+
+Re-ran: `pytest` → 189 passed; `python -m doctest src/testbed_utils/numutils.py`
+→ passed.
