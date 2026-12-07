@@ -1,6 +1,6 @@
 ---
-sourceRef: 24552ea1-0886-45db-8a34-470121451f42
-updatedAt: 2026-12-05T14:22:55Z
+sourceRef: 5a4a7d2f-ac59-49ac-9661-722374bd73eb
+updatedAt: 2026-12-07T19:49:01Z
 ---
 
-The project runs in three environments: dev, staging and prod. Ops provisions environment variables in every one of them.
+The project runs in three environments: dev, staging and prod. The ops team sets environment variables in each environment's own configuration as operations work. The factory does not do this.
