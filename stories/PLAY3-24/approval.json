@@ -1,0 +1,10 @@
+{
+  "storyId": "f2361468-5045-4161-ba97-da0709f196f0",
+  "storyKey": "PLAY3-24",
+  "epicKey": "PLAY3-23",
+  "title": "מפתח מקבל את התאריך של היום בשורה אחת שמתחילה ב-ZEBRA-CLOCK",
+  "decisionId": "023a13cc-9e63-4f42-9aa7-6704cba609b1",
+  "actor": "Ally PO \u0026 DEV",
+  "approvedAt": "2026-12-03T11:30:55Z",
+  "planHeadSha": "de3d32dc7895aa3ac91a0c42aa30586911904aea"
+}
