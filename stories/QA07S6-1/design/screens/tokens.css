@@ -1,0 +1,26 @@
+/* zebra about page — shared tokens (no product stylesheet exists; new screen) */
+:root{
+  --accent:#1d6f42;          /* brand.md accent, used on the docs link */
+  --ink:#1f2328; --muted:#5b636d; --line:#d9dee3;
+  --bg:#f5f7f6; --surface:#ffffff;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --s1:4px; --s2:8px; --s3:16px; --s4:24px; --s5:40px; --s6:64px;
+  --r:10px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.5}
+
+/* About screen (concept A · Card) */
+.page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:var(--s5)}
+.card{width:600px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:0 6px 24px rgba(16,24,40,.08);padding:var(--s5);text-align:center}
+.card h1{margin:0 0 var(--s4);font-size:28px;line-height:1.2;letter-spacing:-.01em}
+.name{font-family:var(--mono);font-size:40px;font-weight:700;margin:0}
+.ver{display:inline-block;margin:var(--s2) 0 var(--s4);font-family:var(--mono);font-size:14px;
+  padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.ver.unknown{border-style:dashed;font-style:italic}
+.desc{margin:0 0 var(--s4);font-size:17px;color:var(--muted)}
+.docs{display:inline-flex;gap:6px;align-items:center;color:var(--accent);font-weight:600;
+  text-decoration:underline;text-underline-offset:3px;cursor:pointer}

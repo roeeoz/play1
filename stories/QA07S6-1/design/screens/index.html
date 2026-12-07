@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>zebra about page · screens</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+.gallery{max-width:1200px;margin:0 auto;padding:var(--s5) var(--s4)}
+.gallery h1{margin:0 0 var(--s1);font-size:26px}
+.gallery .intro{margin:0 0 var(--s5);color:var(--muted)}
+.gallery h2{font-size:20px;margin:0 0 var(--s1)}
+.gallery .sub{color:var(--muted);font-size:14px;margin:0 0 var(--s3)}
+.states{display:flex;gap:var(--s4);flex-wrap:wrap}
+.state{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:var(--s3) var(--s4);min-width:260px}
+.state a{color:var(--accent);font-weight:600}
+.state p{margin:var(--s1) 0 0;font-size:14px;color:var(--muted)}
+.notes{margin-top:var(--s5);font-size:14px}
+.notes li{margin-bottom:var(--s2)}
+</style></head>
+<body>
+<main class="gallery">
+  <h1>zebra about page · screen set</h1>
+  <p class="intro">Every screen and state of QA07S6-1, drawn from the approved concept A · Card, desktop landscape 1280×800.</p>
+  <section>
+    <h2>01 About</h2>
+    <p class="sub">New screen: what zebra is and which version is installed.</p>
+    <div class="states">
+      <div class="state"><a href="about.default.html">default</a><p>Name, version 1.4.2, description, docs link.</p></div>
+      <div class="state"><a href="about.version-unavailable.html">version unavailable</a><p>“Version unknown” in a dashed pill in place of the number.</p></div>
+    </div>
+  </section>
+  <section class="notes">
+    <h2>Choices</h2>
+    <ul>
+      <li>Heading and browser-tab title read exactly <b>S6 About ZEBRA</b> (brand.md).</li>
+      <li>Docs link in the brand.md accent #1d6f42; the page has no primary action, so the teal #0F766E rule does not apply. It opens the external zebra docs in a new tab, so it is drawn but not linked here.</li>
+      <li>No back link or navigation: the approved structure has none and the docs open in a new tab, so the page stays open.</li>
+      <li>Version unavailable: only the version pill changes (dashed, “Version unknown”, with the cause on hover); name, description and docs link stay.</li>
+      <li>Desktop only, as the story asks: no phone pages. System font stack, no font files embedded.</li>
+      <li>Sample content (version 1.4.2, the description) stands for values the build reads from zebra's metadata.</li>
+    </ul>
+  </section>
+</main>
+</body></html>
