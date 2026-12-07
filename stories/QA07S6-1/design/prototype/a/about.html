@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="design-viewport" content="1280x800">
+<title>About</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:var(--s5)}
+.card{width:600px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:0 6px 24px rgba(16,24,40,.08);padding:var(--s5);text-align:center}
+h1{margin:0 0 var(--s4);font-size:28px;line-height:1.2;letter-spacing:-.01em}
+.name{font-family:var(--mono);font-size:40px;font-weight:700;margin:0}
+.ver{display:inline-block;margin:var(--s2) 0 var(--s4);font-family:var(--mono);font-size:14px;
+  padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.desc{margin:0 0 var(--s4);font-size:17px;color:var(--muted)}
+.docs{display:inline-flex;gap:6px;align-items:center;color:var(--accent);font-weight:600;
+  text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+footer{margin-top:var(--s5);padding-top:var(--s3);border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+</style></head>
+<body data-change="new">
+<main class="card">
+  <h1>S6 About ZEBRA</h1>
+  <p class="name">zebra</p>
+  <span class="ver">Version 1.4.2</span>
+  <p class="desc">Converts striped log files into tidy CSV tables from the command line.</p>
+  <span class="docs" title="Opens the zebra docs in a new tab">Read the zebra docs <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span>
+</main>
+</body></html>

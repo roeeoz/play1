@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="design-viewport" content="1280x800">
+<title>About</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+body{background:var(--surface)}
+main{max-width:720px;margin:0 auto;padding:var(--s6) var(--s4)}
+h1{margin:0;font-size:30px;font-weight:700;text-align:center;letter-spacing:-.01em}
+dl{margin:var(--s5) 0 0;border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:160px 1fr;gap:var(--s4);padding:var(--s3) 0;border-bottom:1px solid var(--line);align-items:baseline}
+dt{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+dd{margin:0;font-size:16px}
+.mono{font-family:var(--mono)}
+.big{font-size:24px;font-weight:700}
+.docs{display:inline-flex;gap:6px;align-items:center;color:var(--accent);font-weight:600;
+  text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.hint{color:var(--muted);font-size:13px;margin-left:var(--s2)}
+</style></head>
+<body data-change="new">
+<main>
+  <h1>S6 About ZEBRA</h1>
+  <dl>
+    <div class="row"><dt>Name</dt><dd class="mono big">zebra</dd></div>
+    <div class="row"><dt>Version</dt><dd class="mono">1.4.2</dd></div>
+    <div class="row"><dt>Description</dt><dd>Converts striped log files into tidy CSV tables from the command line.</dd></div>
+    <div class="row"><dt>Docs</dt><dd><span class="docs" title="Opens the zebra docs in a new tab">zebra documentation <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span><span class="hint">opens in a new tab</span></dd></div>
+  </dl>
+</main>
+</body></html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Concept B · Spec sheet</title>
+<meta name="description" content="labelled rows on a plain page, dense and scannable">
+<link rel="stylesheet" href="tokens.css">
+<style>
+body{background:var(--bg)}
+.wrap{display:flex;align-items:stretch;min-height:100vh}
+.flow{flex:1;min-width:0;padding:var(--s4) var(--s5)}
+h1{margin:0 0 var(--s1);font-size:24px}
+.intro{margin:0 0 var(--s5);color:var(--muted)}
+:root{--sc:.26}
+@media (min-width:1300px){:root{--sc:.32}}
+@media (min-width:1600px){:root{--sc:.42}}
+@media (min-width:1800px){:root{--sc:.58}}
+@media (min-width:2400px){:root{--sc:.72}}
+.row{display:flex;align-items:center;gap:var(--s3)}
+.step{font-size:13px;font-weight:700;color:var(--accent);margin-bottom:var(--s1)}
+.thumb{display:block;width:calc(1280px*var(--sc));height:calc(800px*var(--sc));overflow:hidden;
+  border:1px solid var(--line);border-radius:6px;background:#fff;box-shadow:0 4px 14px rgba(16,24,40,.08)}
+.thumb iframe{width:1280px;height:800px;border:0;transform:scale(var(--sc));transform-origin:0 0;pointer-events:none}
+.label{margin-top:var(--s2);font-weight:600}
+.label a{color:var(--accent)}
+.sub{font-size:13px;color:var(--muted)}
+.arrow{display:flex;flex-direction:column;align-items:center;width:200px;flex:none}
+.arrow .act{font-size:13px;text-align:center;color:var(--ink);margin-bottom:4px}
+.ext{flex:0 1 220px;min-width:140px;padding:var(--s3) var(--s4);border:1.5px dashed var(--muted);border-radius:24px;color:var(--muted);text-align:center;font-size:14px;background:var(--surface)}
+.note{margin-top:var(--s5);font-size:13px;color:var(--muted)}
+aside{flex:none;border-left:1px solid var(--line);background:var(--surface)}
+aside details{height:100%}
+aside details[open]{width:340px;padding:var(--s4)}
+aside summary{cursor:pointer;font-weight:700}
+aside details:not([open]) summary{writing-mode:vertical-rl;padding:var(--s3) var(--s2);height:100%}
+aside li{margin-bottom:var(--s2);font-size:14px}
+@media (max-width:700px){.wrap{flex-direction:column} aside{border-left:0;border-top:1px solid var(--line)} aside details[open]{width:auto} aside details:not([open]) summary{writing-mode:horizontal-tb}}
+</style></head>
+<body>
+<div class="wrap">
+<section class="flow">
+  <h1>Concept B · Spec sheet</h1>
+  <p class="intro">The facts as a labelled spec sheet on a plain page: Name, Version, Description and Docs, one row each.</p>
+  <div class="row">
+    <div>
+      <div class="step">01</div>
+      <a class="thumb" href="about.html"><iframe src="about.html" title="About"></iframe></a>
+      <div class="label"><a href="about.html">About</a></div>
+      <div class="sub">New screen</div>
+    </div>
+    <div class="arrow">
+      <div class="act">Clicks the docs link</div>
+      <svg width="180" height="14" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7H190" stroke="var(--accent)" stroke-width="2" fill="none"/><path d="M188 1l10 6-10 6z" fill="var(--accent)"/></svg>
+    </div>
+    <div class="ext">zebra docs<br><span style="font-size:12px">as it is today, opens in a new tab, no page</span></div>
+  </div>
+  <p class="note">Shown at desktop, landscape, 1280×800 — the only device the approved structure names (the story asks for desktop only).</p>
+</section>
+<aside><details open><summary>Choices made in this prototype</summary>
+<ul><li>Direction: a plain, dense spec sheet with labelled rows, like a CLI's --version output laid out as a page.</li><li>Heading reads exactly <b>S6 About ZEBRA</b> (brand.md). The page's &lt;title&gt; here is <b>About</b> so Halo's viewer lists it by screen name; the built page's browser tab takes <b>S6 About ZEBRA</b>.</li><li>Docs link uses the brand.md accent #1d6f42; there is no primary action, so the teal #0F766E rule does not apply.</li><li>Docs link opens the external zebra docs in a new tab; that page stays as it is today, so it is drawn but not linked here.</li><li>No product look exists (zebra has no screens yet): content is centred, system font stack, one palette in tokens.css.</li><li>No navigation or back link is added: the page has none in the approved inventory, and the docs open in a new tab so the page stays open.</li><li>Sample content: zebra 1.4.2 and a sample one-line description; the build reads them from the tool's metadata.</li><li>The next step also draws the <b>version unavailable</b> state (“Version unknown” in place of the number).</li></ul>
+</details></aside>
+</div>
+</body></html>
