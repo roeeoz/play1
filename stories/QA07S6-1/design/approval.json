@@ -1,0 +1,14 @@
+{
+  "storyId": "174e9f7b-0f50-4df8-a27a-4051c3c751d1",
+  "storyKey": "QA07S6-1",
+  "title": "QA-20261207-S6 A: a one-screen 'about' page for a tiny CLI tool",
+  "approvals": [
+    {
+      "step": "structure",
+      "decisionId": "83ae7073-96f6-440a-b103-d563615c8e23",
+      "actor": "qa-s6 (guest)",
+      "approvedAt": "2026-12-07T13:13:07.939415Z",
+      "headSha": "df862c58ce8ba6cef7f2fdd48f0a366edc6c4656"
+    }
+  ]
+}
