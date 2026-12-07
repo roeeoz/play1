@@ -1,0 +1,8 @@
+{
+  "name": "qa-20261207b-s2-web",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  }
+}
