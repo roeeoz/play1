@@ -46,7 +46,18 @@ only git-ignored files in the checkout (`.pytest_cache/`, `*.egg-info/`, `__pyca
 
 ## Departures from the plan
 
-None.
+The first build turn made none. A follow-up turn made one, described in the next section.
+
+## Follow-up turn: QA marker file
+
+A person's note on the build asked for a file `qa/qa-20261207b-s3.md` whose entire content is the single line
+`QA-20261207B-S3 ok`, with nothing else changing. The note says "at the repository root", but the path it gives,
+`qa/qa-20261207b-s3.md`, is inside `qa/`. I read the path as relative to the root and created the file in the
+existing `qa/` folder, next to `qa/qa-20261207-s3.md`. The file holds that one line and a trailing newline.
+
+This file is not in the story or the plan. It was added because a person asked for it on this build. No product
+code changed. After the commit (`chore(Q7BS3-1): add QA marker qa/qa-20261207b-s3.md`), `pytest` still gave
+**171 passed**. `git diff main...HEAD` now shows `stories/Q7BS3-1/` and this one file under `qa/`.
 
 ## Not verified here
 
