@@ -8,7 +8,6 @@ from __future__ import annotations
 import math
 from collections import Counter
 from collections.abc import Iterable
-from fractions import Fraction
 
 _EMPTY_MSG = "numbers must not be empty"
 _RANGE_MSG = "p must be between 0 and 100"
@@ -101,6 +100,13 @@ def trimmed_mean(numbers: Iterable[float], proportion: float) -> float:
         raise ValueError(_EMPTY_MSG)
     if not 0 <= proportion < 0.5:
         raise ValueError(_PROPORTION_MSG)
-    # Exact arithmetic: 0.29 * 100 must cut 29, not float's 28.999... -> 28.
-    cut = math.floor(Fraction(str(proportion)) * len(data))
+    # Round down, but treat a product within float error of a whole number
+    # as that number: 100 * 0.29 (28.999...) cuts 29 and 3 * (1/3)
+    # (0.999...) cuts 1.
+    exact = len(data) * proportion
+    nearest = round(exact)
+    if math.isclose(exact, nearest, rel_tol=1e-9, abs_tol=1e-9):
+        cut = int(nearest)
+    else:
+        cut = math.floor(exact)
     return mean(data[cut : len(data) - cut])

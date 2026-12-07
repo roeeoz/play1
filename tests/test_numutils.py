@@ -93,6 +93,18 @@ class TestTrimmedMean:
         data = [0] * 29 + [1] * 42 + [1000] * 29
         assert trimmed_mean(data, 0.29) == 1.0
 
+    def test_cut_is_exact_for_repeating_fractions(self):
+        # str(1/3) is 0.333...3, just below 1/3: the cut must still be 1.
+        assert trimmed_mean([1, 2, 100], 1 / 3) == 2.0
+        assert trimmed_mean([-1000, 1, 2, 3, 4, 1000], 1 / 6) == 2.5
+
+    def test_cut_matches_whole_fraction_of_values(self):
+        for n in range(1, 201):
+            for k in range(0, (n + 1) // 2):
+                data = list(range(n))
+                expected = mean(data[k : n - k])
+                assert trimmed_mean(data, k / n) == expected, (k, n)
+
     @pytest.mark.parametrize("proportion", [0.5, -0.1, 0.7])
     def test_out_of_range_proportion_raises(self, proportion):
         with pytest.raises(ValueError, match="below 0.5"):
