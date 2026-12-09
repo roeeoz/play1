@@ -47,14 +47,16 @@ Python 3.12.15, in the turn's virtualenv, after `pip install -e ".[test]"`:
 - `python -c "from testbed_utils import initials; print(initials('ada lovelace'))"` printed `AL`
 - `git status` shows no leftover files outside the commit
 
-### Merge request comment: full suite requested before merge
+### Merge request comments: full suite requested before merge
 
-A reviewer asked on the merge request for the full suite (the `package` layer, plain `pytest`) to be run before merging. I ran it again at `0dc62a7`, the branch head when the comment was made, in a fresh virtualenv (Python 3.12.15) after `pip install -e ".[test]"`.
+The reviewer asked twice on the merge request for the whole suite to be run before merging, including the `package` layer (plain `pytest`), not only the unit layer. Each time, I ran it in a fresh virtualenv (Python 3.12.15) after `pip install -e ".[test]"`.
 
-- `pytest` (full suite): **174 passed**, 0 failed, 0 errors, 0 skipped, no warnings, in 0.85 s.
-- `unit` layer: 42 passed.
+| Branch head | `pytest` (full suite, `package` layer) | `unit` layer |
+|---|---|---|
+| `0dc62a7` (first request) | **174 passed**, 0 failed, 0 errors, 0 skipped, no warnings | 42 passed |
+| `f01346e` (second request) | **174 passed**, 0 failed, 0 errors, 0 skipped | 42 passed |
 
-This turn changed no code, only this log. The suite's result therefore also holds for the head the platform pushes after this turn. CI's `test` job at the merge request's head is still the authoritative record.
+Since the code commit `e236077`, only this log has changed. The suite's result therefore also holds for the head the platform pushes after this turn. CI's `test` job at the merge request's head is still the authoritative record.
 
 ## Not verified here
 
