@@ -33,6 +33,10 @@ The `ß` case comes from plain `str.upper()`, which the plan chose: it does no U
 
 Either change is one line in `src/testbed_utils/textutils.py`, plus a test that pins the behaviour you choose.
 
+### Check round 2: same finding, still left open
+
+Round 2 reported F-ab57dd87 again, with no new evidence. The ledger itself marks it as not resolvable by the build. For the reasons above, I made no code change in this round. It stays with the person merging, as the two questions above.
+
 ## What I ran
 
 Python 3.12.15, in the turn's virtualenv, after `pip install -e ".[test]"`:
