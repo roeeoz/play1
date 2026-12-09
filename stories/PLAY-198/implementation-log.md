@@ -33,13 +33,9 @@ The `ß` case comes from plain `str.upper()`, which the plan chose: it does no U
 
 Either change is one line in `src/testbed_utils/textutils.py`, plus a test that pins the behaviour you choose.
 
-### Check round 2: same finding, still left open
+### Later check rounds: same finding, still left open
 
-Round 2 reported F-ab57dd87 again, with no new evidence. The ledger itself marks it as not resolvable by the build. For the reasons above, I made no code change in this round. It stays with the person merging, as the two questions above.
-
-### Check round after the merge request comment: same finding, still left open
-
-The check round after the merge request comment reported F-ab57dd87 again, unchanged and still marked as not resolvable by the build. The reviewer's comment asked only for the full suite to be run. It didn't answer the two questions above, so the approved first-character behaviour stays, and I made no code change.
+Every check round since round 1 has reported F-ab57dd87 again, unchanged and with no new evidence. That includes round 2, the round after the merge request comment, and the round after that. The ledger marks it as not resolvable by the build. The reviewer's merge request comment asked only for the full suite to be run, and it didn't answer the two questions above. So the approved first-character behaviour stays, and I made no code change. Closing the finding needs the person merging to answer those two questions.
 
 ## What I ran
 
