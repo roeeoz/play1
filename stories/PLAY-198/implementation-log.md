@@ -49,12 +49,13 @@ Python 3.12.15, in the turn's virtualenv, after `pip install -e ".[test]"`:
 
 ### Merge request comments: full suite requested before merge
 
-The reviewer asked twice on the merge request for the whole suite to be run before merging, including the `package` layer (plain `pytest`), not only the unit layer. Each time, I ran it in a fresh virtualenv (Python 3.12.15) after `pip install -e ".[test]"`.
+The reviewer asked three times on the merge request for the whole suite to be run before merging, including the `package` layer (plain `pytest`), not only the unit layer. Each time, I ran it in a fresh virtualenv (Python 3.12.15) after `pip install -e ".[test]"`.
 
 | Branch head | `pytest` (full suite, `package` layer) | `unit` layer |
 |---|---|---|
 | `0dc62a7` (first request) | **174 passed**, 0 failed, 0 errors, 0 skipped, no warnings | 42 passed |
 | `f01346e` (second request) | **174 passed**, 0 failed, 0 errors, 0 skipped | 42 passed |
+| `2db0bdb` (third request) | **174 passed**, 0 failed, 0 errors, 0 skipped | 42 passed |
 
 Since the code commit `e236077`, only this log has changed. The suite's result therefore also holds for the head the platform pushes after this turn. CI's `test` job at the merge request's head is still the authoritative record.
 
