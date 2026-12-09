@@ -34,18 +34,27 @@ is a useful pre-push check — but a local run can only ever observe the tree
 before the delivery commit exists, so the provider run at the exact head is
 the authoritative result for this layer.
 
+## The layers a factory pod runs
+
+Three layers, in this order:
+
+- `unit`: the pure-function tests of the text, number and date helpers. A few
+  seconds. It covers `src/testbed_utils/textutils.py`, `numutils.py` and
+  `dateutils.py` and nothing else.
+- `soak`: `qa/soak-layer.sh`, a long-running check that keeps a helper process
+  beside it. It matters for a change under `src/guestbook/` only.
+- `package`: the whole suite, `pytest`, over the installed distribution: the
+  console entry points, the PDF fixtures and the guestbook API. It declares
+  twenty-five minutes, so a pod runs it only when a person asks for it.
+
 <!-- halo:test-layers -->
 ```json
 {
   "layers": [
-    {
-      "id": "package-api",
-      "class": "production-path",
-      "command": "pytest",
-      "required": true,
-      "runBy": "canonical-gate"
-    }
+    {"id": "unit", "class": "surrogate", "command": "pytest tests/test_textutils.py tests/test_numutils.py tests/test_dateutils.py", "required": true, "runBy": "local"},
+    {"id": "soak", "class": "surrogate", "command": "sh qa/soak-layer.sh", "required": false, "runBy": "local", "timeoutSeconds": 25},
+    {"id": "package", "class": "production-path", "command": "pytest", "required": true, "runBy": "local", "timeoutSeconds": 1500}
   ],
-  "policyNotApplicable": "This repository configures no licence, compliance or dependency-policy check: pyproject.toml declares a single proprietary-licensed package with one runtime dependency (pypdf) and one test extra (pytest), and no SBOM, licence-scan, audit or dependency-review step exists in .github/workflows/ci.yml or anywhere else in the repo. There is no such layer to declare."
+  "policyNotApplicable": "This repository configures no licence, compliance or dependency-policy check."
 }
 ```
