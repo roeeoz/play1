@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Concept A · Focused</title>
+<meta name="description" content="one centred card, form and confirmation in the same card">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  body { background: var(--color-bg); }
+  .layout { display: flex; min-height: 100vh; }
+  .flow { flex: 1; min-width: 0; padding: var(--sp-6); }
+  h1 { font-size: var(--fs-xl); margin: 0 0 var(--sp-2); }
+  .intro { margin: 0 0 var(--sp-7); color: var(--color-muted); max-width: 70ch; }
+  :root { --s: 0.1; --arrow: 140px; }
+  @media (min-width: 700px) { :root { --s: 0.07; --arrow: 110px; } }
+  @media (min-width: 900px) { :root { --s: 0.075; } }
+  @media (min-width: 1100px) { :root { --s: 0.14; --arrow: 140px; } }
+  @media (min-width: 1300px) { :root { --s: 0.2; } }
+  @media (min-width: 1600px) { :root { --s: 0.29; } }
+  @media (min-width: 2000px) { :root { --s: 0.42; } }
+  @media (min-width: 2400px) { :root { --s: 0.55; } }
+  .row { display: flex; align-items: flex-start; }
+  .step { flex: none; width: calc(1440px * var(--s)); }
+  .num { font-size: var(--fs-sm); font-weight: 600; color: var(--color-muted); margin-bottom: var(--sp-2); }
+  .thumb { display: block; width: calc(1440px * var(--s)); height: calc(900px * var(--s)); overflow: hidden; position: relative; border: 1px solid var(--color-border); border-radius: 6px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .thumb:hover { border-color: var(--color-primary); }
+  .thumb iframe { width: 1440px; height: 900px; border: 0; transform: scale(var(--s)); transform-origin: 0 0; pointer-events: none; position: absolute; top: 0; left: 0; }
+  .name { display: block; margin-top: var(--sp-2); font-weight: 600; }
+  .sub { font-size: var(--fs-sm); color: var(--color-muted); }
+  .arrow { flex: none; width: var(--arrow); padding: 0 var(--sp-2); margin-top: calc(28px + 900px * var(--s) / 2 - 40px); text-align: center; color: var(--color-primary); }
+  .arrow .label { display: block; font-size: 13px; line-height: 1.3; color: var(--color-text); margin-bottom: var(--sp-1); }
+  .arrow svg { display: block; width: 100%; height: 14px; }
+  .arrow.exit .label { color: var(--color-muted); }
+  .note { margin-top: var(--sp-7); font-size: var(--fs-sm); color: var(--color-muted); }
+  aside { flex: none; border-left: 1px solid var(--color-border); background: var(--color-surface); }
+  aside details { height: 100%; }
+  aside details[open] { width: 340px; padding: var(--sp-5); }
+  aside summary { cursor: pointer; font-weight: 600; color: var(--color-primary); }
+  aside details:not([open]) { width: 44px; }
+  aside details:not([open]) summary { writing-mode: vertical-rl; padding: var(--sp-4) var(--sp-3); }
+  aside ul { padding-left: var(--sp-5); font-size: var(--fs-sm); }
+  aside li { margin-bottom: var(--sp-3); }
+  @media (max-width: 699px) { .layout { flex-direction: column; } aside { border-left: 0; border-top: 1px solid var(--color-border); } aside details[open] { width: auto; } aside details:not([open]) { width: auto; } aside details:not([open]) summary { writing-mode: horizontal-tb; } .row { flex-wrap: wrap; } }
+</style>
+</head>
+<body>
+<div class="layout">
+  <main class="flow">
+    <h1>Concept A · Focused</h1>
+    <p class="intro">One focused card: the visitor reads a short pitch, enters an email, ticks consent and subscribes, then sees the confirmation in the same card.</p>
+    <div class="row">
+      <div class="arrow"><span class="label">Opens the page from the product website (as it is today)</span><svg viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="7" x2="92" y2="7" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="M90 2 L100 7 L90 12 Z" fill="currentColor"/></svg></div>
+      <div class="step">
+        <div class="num">01</div>
+        <a class="thumb" href="newsletter-sign-up.html"><iframe src="newsletter-sign-up.html" title="Newsletter sign-up" tabindex="-1"></iframe></a>
+        <a class="name" href="newsletter-sign-up.html">Newsletter sign-up</a>
+        <span class="sub">New page</span>
+      </div>
+      <div class="arrow"><span class="label">Enters email, ticks consent, clicks “Subscribe”</span><svg viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="7" x2="92" y2="7" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="M90 2 L100 7 L90 12 Z" fill="currentColor"/></svg></div>
+      <div class="step">
+        <div class="num">02</div>
+        <a class="thumb" href="newsletter-sign-up.subscribed.html"><iframe src="newsletter-sign-up.subscribed.html" title="Newsletter sign-up (subscribed)" tabindex="-1"></iframe></a>
+        <a class="name" href="newsletter-sign-up.subscribed.html">Newsletter sign-up (subscribed)</a>
+        <span class="sub">New page, confirmation state</span>
+      </div>
+      <div class="arrow exit"><span class="label">Leaves for the product website (as it is today)</span><svg viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="7" x2="92" y2="7" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4" vector-effect="non-scaling-stroke"/><path d="M90 2 L100 7 L90 12 Z" fill="currentColor"/></svg></div>
+    </div>
+    <p class="note">Shown at desktop 1440×900, the only device the approved structure names; the product has no phone layout and none is wanted.</p>
+  </main>
+  <aside><details open><summary>Choices made in this prototype</summary>
+    <ul>
+      <li><strong>Direction:</strong> one narrow centred card holds the pitch, the form and then the confirmation; everything in a single reading column, Subscribe full-width in the card.</li>
+      <li><strong>Confirmation on the same page.</strong> As the structure approved, it is the page's <em>subscribed</em> state; it gets its own prototype page because the journey leaves from it.</li>
+      <li><strong>Look:</strong> no checkout holds the product's website, so there is no shell to take. The page is centred, in the system font stack, with the primary action teal #0F766E with white text per the brand rule.</li>
+      <li><strong>“Back to the site”</strong> is drawn but not a link: the product website has no page in this set.</li>
+      <li><strong>Sample state:</strong> the form is shown filled in (email entered, consent ticked) so the click-through reads as the happy path; the next step draws the empty default.</li>
+      <li><strong>Consent wording</strong> as the structure assumed: “Send me the product newsletter. I can unsubscribe at any time.”</li>
+      <li><strong>Next step draws</strong> every state from the chosen concept: default, invalid email, consent missing, loading, submission failed, subscribed.</li>
+    </ul>
+  </details></aside>
+</div>
+</body>
+</html>

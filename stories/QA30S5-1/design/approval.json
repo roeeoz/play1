@@ -1,0 +1,28 @@
+{
+  "storyId": "6cead4de-600f-4c3f-8e15-d4cff886ce46",
+  "storyKey": "QA30S5-1",
+  "title": "QA-20261130-S5 Design the newsletter sign-up page",
+  "approvals": [
+    {
+      "step": "structure",
+      "decisionId": "bbba4dc6-179f-493a-b1af-0dc7995fe24e",
+      "actor": "qa-s5 (guest)",
+      "approvedAt": "2026-11-30T10:01:44.863739Z",
+      "headSha": "b16765688b90c8316368a45ca49f5788276d10b0"
+    },
+    {
+      "step": "prototype",
+      "decisionId": "26b71e9b-1d7d-4cc7-9e5c-ca0a2ad29fab",
+      "actor": "qa-s5 (guest)",
+      "approvedAt": "2026-11-30T10:07:14.538934Z",
+      "headSha": "7af105edb9c89822e365d3e118e61fd891857038"
+    },
+    {
+      "step": "screens",
+      "decisionId": "fbde261b-2a58-4508-abc0-f4f3c49c8ceb",
+      "actor": "qa-s5 (guest)",
+      "approvedAt": "2026-11-30T10:14:10.819054Z",
+      "headSha": "2cb5a4837e1d683f6a4422057eb8ac445ca1fea4"
+    }
+  ]
+}
