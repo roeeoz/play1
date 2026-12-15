@@ -34,6 +34,16 @@ is a useful pre-push check — but a local run can only ever observe the tree
 before the delivery commit exists, so the provider run at the exact head is
 the authoritative result for this layer.
 
+## The Go and browser layers (fixture branch hpf/fixture-go-pw)
+
+`go test ./...` covers the Go package `mathx` (Go 1.24, `go.mod`). Run it for
+any change under `mathx/`. `npm run test:browser` launches the Chromium of the
+pinned Playwright (`@playwright/test` 1.61.1, `package-lock.json`) over
+`browser/*.spec.js`; run it for any change under `browser/` or to `package.json`.
+
+The pod gets Go and that Chromium from `.factory/setup.sh`, the entry point the
+project's setup script runs (`setup-go.sh`, `setup-playwright.sh`).
+
 <!-- halo:test-layers -->
 ```json
 {
@@ -44,7 +54,9 @@ the authoritative result for this layer.
       "command": "pytest",
       "required": true,
       "runBy": "canonical-gate"
-    }
+    },
+    {"id": "go", "command": "go test ./...", "runBy": "local"},
+    {"id": "browser", "command": "npm run test:browser", "runBy": "local"}
   ],
   "policyNotApplicable": "This repository configures no licence, compliance or dependency-policy check: pyproject.toml declares a single proprietary-licensed package with one runtime dependency (pypdf) and one test extra (pytest), and no SBOM, licence-scan, audit or dependency-review step exists in .github/workflows/ci.yml or anywhere else in the repo. There is no such layer to declare."
 }
