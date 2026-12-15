@@ -1,0 +1,9 @@
+{
+  "storyId": "95a80d7d-f5ff-45d1-ac21-e14e0d8d885f",
+  "storyKey": "PLAY-202",
+  "title": "hpf-S4: Neg() in mathx (deadline not retried)",
+  "decisionId": "4c3ac978-eb44-482f-a016-86f80640ea67",
+  "actor": "auto-mode",
+  "approvedAt": "2026-12-15T19:33:17Z",
+  "planHeadSha": "d40697fc9687251af069a65af6c80d16eba194a7"
+}
