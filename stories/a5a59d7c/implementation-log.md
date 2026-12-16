@@ -36,3 +36,7 @@ Someone with authority over the story has to settle this when the merge request 
 
 ## Finding F-2eff94c3 raised again: no change
 The review raised this finding again (round 2). I have not changed the code. The developer chose the hyphen and dot separators in the plan, and confirmed them again in the Halo chat ("Keep the separators as they are: I asked for them"). Reverting them would undo that decision. What is left is to bring the story text in line with the code, which is a tracker edit for the story owner, not a code change.
+
+## Merge of `main` (conflict resolved)
+`main` moved on with `reverse_text` (SBA-3, #279). It appends a function and a test class at the same spots as this story, so the files conflicted. I kept both sides. `reverse_text` and `TestReverseText` come first, and `snake_case` and `TestSnakeCaseHelper` come after them, so they stay at the very end of each file as the story asks. Neither side's code was changed. After the merge, `pytest` gave **175 passed**.
+The finding was raised again after the merge of `main` (round 3) and still gets no code change, for the same reason. It will stay open until the story text says that hyphens and dots also separate words.
