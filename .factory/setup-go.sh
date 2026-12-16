@@ -295,10 +295,6 @@ while (($# > 0)); do
       source_flag="$2" flag_given=1
       shift 2
       ;;
-    --source=*)
-      source_flag="${1#--source=}" flag_given=1
-      shift
-      ;;
     *) die "unknown argument '$1' (usage: setup-go.sh [--source public|mirror])" ;;
   esac
 done

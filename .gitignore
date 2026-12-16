@@ -221,3 +221,6 @@ __marimo__/
 node_modules/
 test-results/
 playwright-report/
+
+# Seeded test data (scripts/seed-table.sh)
+.data/

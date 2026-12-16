@@ -2,7 +2,8 @@
   "name": "hpf-fixture",
   "private": true,
   "scripts": {
-    "test:browser": "playwright test"
+    "pretest": "node scripts/test-browser.mjs",
+    "test": "playwright test"
   },
   "devDependencies": {
     "@playwright/test": "1.61.1"

@@ -37,12 +37,12 @@ the authoritative result for this layer.
 ## The Go and browser layers (fixture branch hpf/fixture-go-pw)
 
 `go test ./...` covers the Go package `mathx` (Go 1.24, `go.mod`). Run it for
-any change under `mathx/`. `npm run test:browser` launches the Chromium of the
-pinned Playwright (`@playwright/test` 1.61.1, `package-lock.json`) over
-`browser/*.spec.js`; run it for any change under `browser/` or to `package.json`.
+any change under `mathx/`. The pod gets Go from `.factory/setup.sh`, the entry
+point the project's setup script runs (`setup-go.sh`).
 
-The pod gets Go and that Chromium from `.factory/setup.sh`, the entry point the
-project's setup script runs (`setup-go.sh`, `setup-playwright.sh`).
+`npm test` runs `browser/*.spec.js` on the Chromium that `@playwright/test`
+1.61.1 pins; its `pretest` installs that Chromium when it is missing. The layer
+is extensive (`timeoutSeconds` above 1200): it runs when a person asks for it.
 
 <!-- halo:test-layers -->
 ```json
@@ -56,7 +56,7 @@ project's setup script runs (`setup-go.sh`, `setup-playwright.sh`).
       "runBy": "canonical-gate"
     },
     {"id": "go", "command": "go test ./...", "runBy": "local"},
-    {"id": "browser", "command": "npm run test:browser", "runBy": "local"}
+    {"id": "browser", "command": "npm test", "runBy": "local", "timeoutSeconds": 1800}
   ],
   "policyNotApplicable": "This repository configures no licence, compliance or dependency-policy check: pyproject.toml declares a single proprietary-licensed package with one runtime dependency (pypdf) and one test extra (pytest), and no SBOM, licence-scan, audit or dependency-review step exists in .github/workflows/ci.yml or anywhere else in the repo. There is no such layer to declare."
 }
