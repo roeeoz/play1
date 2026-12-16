@@ -41,3 +41,15 @@ itself is marked not resolvable by the build. Pick one before merging:
   `src/testbed_utils/textutils.py` (`kebab_case`, last line of the file), the docstring's
   second sentence, and the first assert of `TestKebabCase` in `tests/test_textutils.py`.
   With the literal rule, `kebab_case("snake_case name")` gives `"snake_case-name"`.
+
+## Continuation turn (no new note)
+Re-checked the branch at `c84384b`: the code commit is intact, the working tree is
+clean, and `pip install -q -e ".[test]" && pytest` in a fresh turn virtualenv gives
+174 passed. No code changes. F-7719ab15 is still left for the story's owner (see above).
+
+## Check round 2 — F-7719ab15 raised again, still left open
+Same finding, same reason as round 1: the underscore/hyphen rule is a departure the
+approved plan states on purpose, at the developer's request, and the finding is marked
+not resolvable by the build. The code is unchanged. **The reviewer must decide before
+merging:** update the story to include the rule, or revert to the story's literal rule
+as described under "Check round 1" above.
