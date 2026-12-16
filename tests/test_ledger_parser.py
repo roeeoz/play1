@@ -171,6 +171,16 @@ def test_parse_lines_matches_parse_csv():
             3,
             "malformed CSV: ',' expected after '\"'",
         ),
+        (
+            'a,2026-03-01,1.00,ILS,c,m\nb,2026-03-02,2.00,ILS,c,"m" \n',
+            3,
+            "malformed CSV: ',' expected after '\"'",
+        ),
+        (
+            'a,2026-03-01,1.00,ILS,"c" ,m\n',
+            2,
+            "malformed CSV: ',' expected after '\"'",
+        ),
     ],
 )
 def test_malformed_quoting_raises_at_the_rows_line(rows, line, reason):
@@ -178,6 +188,14 @@ def test_malformed_quoting_raises_at_the_rows_line(rows, line, reason):
         parse_text(HEADER + rows)
 
     assert (info.value.line, info.value.reason) == (line, reason)
+
+
+def test_space_before_opening_quote_is_part_of_an_unquoted_field():
+    # Only text after a closing quote is malformed; a leading space makes the
+    # field unquoted, so its quotes are kept, as the csv module always does.
+    row = 'a,2026-03-01,1.00,ILS,c, "m"\n'
+
+    assert parse_text(HEADER + row)[0].memo == '"m"'
 
 
 def test_malformed_header_raises_at_line_1():
