@@ -28,3 +28,9 @@ As asked in the story chat, I added `TestCountVowels.test_empty` to `tests/test_
 The review flagged `TestCountVowels.test_empty` as going past the plan's "No further tests". I did not remove it. A person asked for it in the Halo story chat while the merge request was waiting on review: "Please also assert in the same test class that count_vowels("") is 0. Nothing else." That request changes what was approved, and it is the only change made for it.
 
 The request lives in the story's chat thread, not in the plan or approval record, which is why the review could not find it. This log is the factory's record of it: the platform commits the log beside the plan, so it was not yet in HEAD when the review ran. If the request should be confirmed elsewhere, the reviewer of this merge request can check the story chat. Dropping the test would undo what the person asked for.
+
+## Review request: rename the empty-string test
+As asked in the story chat ("Please rename the test test_empty in TestCountVowels to test_empty_text. Nothing else."), I renamed `TestCountVowels.test_empty` to `test_empty_text` in `tests/test_textutils.py`. Nothing else changed. `pytest` reported 176 passed, and running `TestCountVowels::test_empty_text` on its own passes.
+
+## Check finding F-691408fe raised again: still left open, not changed
+The finding came back with the same text, which still points at an uncommitted log. Since then, the log that records the chat request has been committed on the branch, in `5ee7a6e`. The person also returned to this exact test in a second chat request and asked to rename it to `test_empty_text` (commit `3400eba`). Asking to rename the test confirms they want it kept. Removing it would undo two explicit requests from the person, so the test stays. The merge request's reviewer decides on this finding.
