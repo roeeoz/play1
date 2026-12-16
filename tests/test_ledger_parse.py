@@ -164,14 +164,41 @@ def test_unterminated_quote_is_an_error_not_a_swallowed_file():
     with pytest.raises(LedgerError) as info:
         parse_text(text)
     assert info.value.line == 2
-    assert info.value.reason == "malformed CSV: unexpected end of data"
+    assert info.value.reason == "unterminated quoted field"
 
 
-def test_text_after_closing_quote_is_malformed():
+def test_unterminated_quote_in_header_is_line_1():
     with pytest.raises(LedgerError) as info:
-        parse_text(HEADER + GOOD + 'r,2026-03-01,1.00,ILS,misc,"a"b\n')
-    assert info.value.line == 3
-    assert info.value.reason.startswith("malformed CSV: ")
+        parse_text('id,date,amount,currency,category,"memo\n' + GOOD)
+    assert (info.value.line, info.value.reason) == (1, "unterminated quoted field")
+
+
+def test_unterminated_quote_on_the_last_line_without_newline():
+    with pytest.raises(LedgerError) as info:
+        parse_text(HEADER + GOOD + '\nr,2026-03-01,1.00,ILS,misc,"no end')
+    assert (info.value.line, info.value.reason) == (4, "unterminated quoted field")
+
+
+@pytest.mark.parametrize(
+    "row",
+    [
+        'r,2026-03-01,1.00,ILS,misc,"lunch, team" ',  # trailing space
+        'r,2026-03-01,1.00,ILS,misc,"lunch, team"\t',  # trailing tab
+        'r,2026-03-01,1.00,ILS,"misc" ,"lunch, team"',  # space before a comma
+    ],
+)
+def test_whitespace_around_quoted_fields_is_tolerated(row):
+    *_, last = parse_text(HEADER + GOOD + row + "\n")
+    assert last.category == "misc"
+    assert last.memo == "lunch, team"
+
+
+def test_escaped_quotes_and_multiline_memo_are_not_unterminated():
+    rows = parse_text(
+        HEADER + 'a,2026-03-01,1.00,ILS,misc,"say ""hi"",\nthen go"\n' + GOOD
+    )
+    assert rows[0].memo == 'say "hi",\nthen go'
+    assert [t.id for t in rows] == ["a", "g1"]
 
 
 def test_oversized_field_is_a_ledger_error():

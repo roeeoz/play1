@@ -131,7 +131,7 @@ def test_unterminated_quote_exits_3(tmp_path):
     result = run("report", str(path), "--month", "2026-03")
     assert result.returncode == 3
     assert result.stdout == ""
-    assert result.stderr == f"error: {path}:2: malformed CSV: unexpected end of data\n"
+    assert result.stderr == f"error: {path}:2: unterminated quoted field\n"
 
 
 def test_help_documents_month():

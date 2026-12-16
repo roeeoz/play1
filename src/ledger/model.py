@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import csv
 import re
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal, InvalidOperation
@@ -66,13 +66,44 @@ def _parse_amount(text: str) -> Decimal | str:
     return value
 
 
+def _ends_inside_quotes(raw: str) -> bool:
+    """True if the raw text of one CSV record ends inside a quoted field.
+
+    Mirrors the non-strict csv reader's states for the default dialect. Only
+    an unterminated quote ends a record inside quotes: the reader then
+    swallows the rest of the input into that one field.
+    """
+    state = "start"  # start of a field
+    for ch in raw:
+        if state == "start":
+            state = "start" if ch == "," else "quoted" if ch == '"' else "plain"
+        elif state == "quoted":
+            if ch == '"':
+                state = "quote"  # closing quote, or the first half of ""
+        elif state == "quote":
+            state = "quoted" if ch == '"' else "start" if ch == "," else "plain"
+        elif ch == ",":  # plain
+            state = "start"
+    return state == "quoted"
+
+
 def parse_lines(lines: Iterable[str]) -> list[Transaction]:
     """Parse ledger text given as an iterable of lines.
 
     Raises LedgerError at the first bad header or row; its ``line`` is the
     physical line in the input (the header is line 1, blank lines count).
     """
-    reader = csv.reader(lines, strict=True)
+    # The default (non-strict) reader, so whitespace after a closing quote is
+    # kept in the field and then stripped, like any surrounding space. Each
+    # record's raw text is collected to detect a quote that is never closed.
+    raw_lines: list[str] = []
+
+    def collect() -> Iterator[str]:
+        for text in lines:
+            raw_lines.append(text)
+            yield text
+
+    reader = csv.reader(collect())
     header: dict[str, int] | None = None
     width = 0
     seen: dict[str, int] = {}
@@ -85,10 +116,14 @@ def parse_lines(lines: Iterable[str]) -> list[Transaction]:
         except StopIteration:
             break
         except csv.Error as error:
-            # e.g. a quoted field never closed, which would otherwise swallow
-            # every following row into one memo and give a wrong total.
+            # e.g. a field over csv's size limit, or a NUL byte on Python 3.10.
             raise LedgerError(line, f"malformed CSV: {error}") from None
         last_line = reader.line_num
+        raw = "".join(raw_lines)
+        raw_lines.clear()
+        if _ends_inside_quotes(raw):
+            # Otherwise every following row would vanish into this field.
+            raise LedgerError(line, "unterminated quoted field")
         if header is None:
             if _is_blank(row):
                 raise LedgerError(1, "missing header")
