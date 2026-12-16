@@ -18,3 +18,6 @@ Ran in the turn's virtualenv on Python 3.12:
 
 ## Not verified here
 - CI (`.github/workflows/ci.yml`) on the merge request. Its result at the head commit is the authoritative one.
+
+## Review findings left open
+- **F-e2c6c99f: "count_vowels now counts y, which the story and the plan exclude."** Not reverted, on purpose. The y change is what a person asked for in the Halo story chat while the merge request waited on review ("In count_vowels, also count the letter y as a vowel, and change the test for it"). Under the factory's rules, that request changes what was approved, and reverting it would undo the person's decision. The finding's other fix, rewriting the story and the plan to include y, is not this build's to make: the approved plan is not edited by the build, and the story lives on the tracker. **For the reviewer:** if y should count, update the story and plan text on the tracker (or accept this log as the record) and merge as is. If it should not, revert commit `327ecedd: count y as a vowel in count_vowels and update its test`. The code and tests are consistent either way.
