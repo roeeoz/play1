@@ -65,6 +65,4 @@ class TestIsPalindrome:
     def test_ignores_case_and_spaces(self):
         assert is_palindrome("Never odd or even")
         assert not is_palindrome("hello")
-
-    def test_empty_string_is_palindrome(self):
         assert is_palindrome("")
