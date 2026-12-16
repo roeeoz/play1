@@ -50,3 +50,8 @@ The repository has no linter or formatter configured (`.factory/testing.md`), so
 - As asked in the story chat, I added `assert title_words("x") == "X"` to the
   existing test function. It covers a one-letter text with no whitespace.
   `pytest`: 175 passed.
+
+## Repeated request (story chat): "x"
+- The story chat asked again for `assert title_words("x") == "X"`. It has been in
+  the test since `dbccc62`, so I added nothing, to avoid a duplicate line.
+  `pytest`: 175 passed.
