@@ -20,3 +20,11 @@ The repo has no linter or formatter configured (see `.factory/testing.md`), so n
 - `main` does not export `reverse_text` from `testbed_utils/__init__.py`. That is unchanged here because it is outside this story's scope.
 
 After the merge, `pip install -q -e ".[test]" && pytest` reported 175 passed, and `count_vowels('Hello World')` printed `3`.
+
+## Review request: empty-string test
+As asked in the story chat, I added `TestCountVowels.test_empty` to `tests/test_textutils.py`. It asserts that `count_vowels("")` is `0`, named like the `test_empty` methods in the other test classes. Nothing else changed. `pytest` reported 176 passed.
+
+## Check finding F-691408fe (second test past the plan): left open, not changed
+The review flagged `TestCountVowels.test_empty` as going past the plan's "No further tests". I did not remove it. A person asked for it in the Halo story chat while the merge request was waiting on review: "Please also assert in the same test class that count_vowels("") is 0. Nothing else." That request changes what was approved, and it is the only change made for it.
+
+The request lives in the story's chat thread, not in the plan or approval record, which is why the review could not find it. This log is the factory's record of it: the platform commits the log beside the plan, so it was not yet in HEAD when the review ran. If the request should be confirmed elsewhere, the reviewer of this merge request can check the story chat. Dropping the test would undo what the person asked for.
