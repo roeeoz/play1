@@ -10,6 +10,9 @@ Commit: `327ecedd: add count_vowels helper in testbed_utils.vowels with a test`,
 ## Departures from the plan
 - **y counts as a vowel.** During review, a person in the Halo story chat asked that `count_vowels` also count the letter y and that the test change with it. The story and the plan named only a, e, i, o, u and left y out. The change is in commit `327ecedd: count y as a vowel in count_vowels and update its test`.
 
+## Requests from the story chat
+- **"Add one more assert to the count_vowels test: an empty text gives 0."** No code change. `tests/test_vowels.py` (last line of `test_count_vowels_mixed_case_including_y`) already has `assert count_vowels("") == 0`, from the first build. A second, identical assert would add nothing.
+
 ## Verification
 Ran in the turn's virtualenv on Python 3.12:
 - `pip install -q -e ".[test]" && pytest` (the gate in `.factory/testing.md`): **175 passed**, `tests/test_vowels.py` included. Run again after the y change, with the same result.
