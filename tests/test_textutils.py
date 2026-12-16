@@ -62,3 +62,4 @@ class TestKebabCase:
 
         assert kebab_case("Hello_big-World") == "hello-big-world"
         assert kebab_case("  Hello   Big WORLD ") == "hello-big-world"
+        assert kebab_case("") == ""
