@@ -34,3 +34,8 @@ In the story chat, the developer asked for one more test in `tests/test_snake_ca
 
 ## Check round 3: same two findings, still left open
 The checks reported F-bf51cc66 and F-3ccf2f47 again, with no new facts. Both are still open, for the reasons in "Check round 2" above. Each one records a change the developer asked for in the story chat: hyphen/dot splitting, and the move to `src/` and `tests/`. Undoing either would go against that request. Deciding whether the published story should be updated to match is up to the story owner. The code is unchanged since `5fdece1`. On that head, `pytest` passes with 179 tests, including the 5 tests in `tests/test_snake_case_pe.py`.
+
+## Restarted turn (no note), 2026-12-16
+The build was restarted with no new request. The branch was checked at `92abd74`, and the code is unchanged since `5fdece1`. In a fresh virtualenv, `pip install -q -e ".[test]" && pytest` gave 179 passed, and `pytest tests/test_snake_case_pe.py` gave 5 passed. Nothing new was committed. F-bf51cc66 and F-3ccf2f47 are still open, for the reasons given in "Check round 2" above.
+
+F-bf51cc66 and F-3ccf2f47 were reported again after the restarted turn, with no new facts. Both are still open, for the reasons in "Check round 2". No code was changed.
