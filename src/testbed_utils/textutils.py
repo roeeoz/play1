@@ -64,3 +64,12 @@ def shout(text: str) -> str:
 def whisper(text: str) -> str:
     """Return *text* in lower case followed by three dots."""
     return text.lower() + "..."
+
+
+def count_vowels(text: str) -> int:
+    """Count the vowels a, e, i, o, u in *text*, in upper or lower case.
+
+    >>> count_vowels("Hello World")
+    3
+    """
+    return sum(1 for ch in text if ch in "aeiouAEIOU")
