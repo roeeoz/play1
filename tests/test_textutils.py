@@ -1,4 +1,4 @@
-from testbed_utils.textutils import shout, slugify, truncate, word_count
+from testbed_utils.textutils import shout, slugify, truncate, whisper, word_count
 
 
 class TestSlugify:
@@ -49,3 +49,8 @@ class TestWordCount:
 class TestShout:
     def test_basic(self):
         assert shout("hello world") == "HELLO WORLD!"
+
+
+class TestWhisper:
+    def test_lowercases_and_appends_dots(self):
+        assert whisper("Hello WORLD") == "hello world..."
