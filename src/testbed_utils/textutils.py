@@ -66,6 +66,15 @@ def whisper(text: str) -> str:
     return text.lower() + "..."
 
 
+def reverse_text(text: str) -> str:
+    """Return *text* with its characters in reverse order.
+
+    >>> reverse_text("hello")
+    'olleh'
+    """
+    return text[::-1]
+
+
 def count_vowels(text: str) -> int:
     """Count the vowels a, e, i, o, u in *text*, in upper or lower case.
 
