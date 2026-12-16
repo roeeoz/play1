@@ -1,4 +1,4 @@
-from testbed_utils.textutils import slugify, truncate, word_count
+from testbed_utils.textutils import shout, slugify, truncate, word_count
 
 
 class TestSlugify:
@@ -44,3 +44,8 @@ class TestWordCount:
 
     def test_empty(self):
         assert word_count("") == 0
+
+
+class TestShout:
+    def test_basic(self):
+        assert shout("hello world") == "HELLO WORLD!"
