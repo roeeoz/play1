@@ -28,3 +28,11 @@ The review points out that `snake_case` splits words on `-` and `.` as well as w
 Someone with authority over the story has to settle this when the merge request is reviewed:
 - **Keep the plan's behaviour:** update the story text to match it.
 - **Keep the story's behaviour:** change the function body to `return "_".join(text.lower().split())` (and its docstring), and give the test an input without `-` or `.`.
+
+## Developer request: test empty input (finding F-2eff94c3 settled)
+- In the Halo chat, the developer asked for `TestSnakeCaseHelper.test_lowercases_and_joins_words` to also assert `snake_case("") == ""`. The assert was added at the end of that test.
+- The developer also confirmed that hyphens and dots as separators are what they asked for. That settles review finding F-2eff94c3: the behaviour stays as built. The story text still says whitespace only, and updating it is the story owner's call.
+- I ran `pip install -q -e ".[test]" && pytest` again: **174 passed**.
+
+## Finding F-2eff94c3 raised again: no change
+The review raised this finding again (round 2). I have not changed the code. The developer chose the hyphen and dot separators in the plan, and confirmed them again in the Halo chat ("Keep the separators as they are: I asked for them"). Reverting them would undo that decision. What is left is to bring the story text in line with the code, which is a tracker edit for the story owner, not a code change.
