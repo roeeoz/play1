@@ -45,3 +45,8 @@ The repository has no linter or formatter configured (`.factory/testing.md`), so
 ## Requested change (story chat): "a b"
 - As asked in the story chat, I added `assert title_words("a b") == "A B"` to the
   existing test function. It covers single-letter words. `pytest`: 175 passed.
+
+## Requested change (story chat): "x"
+- As asked in the story chat, I added `assert title_words("x") == "X"` to the
+  existing test function. It covers a one-letter text with no whitespace.
+  `pytest`: 175 passed.
