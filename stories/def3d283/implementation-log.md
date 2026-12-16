@@ -29,3 +29,11 @@ The repository has no linter or formatter configured (`.factory/testing.md`), so
   the test now pins the rule that only the first letter changes, and it covers the
   no-letter word `42`. It is still one small test, as the story asks.
   `pytest`: 175 passed.
+
+## Requested change (story chat): empty text
+- As asked in the story chat, `title_words` now returns `text` unchanged when it
+  is empty, through an explicit `if not text: return text` guard. The docstring
+  says so, and the test has a new `assert title_words("") == ""`.
+- Before this change, empty input already returned `""` (the regex finds no word),
+  so behaviour is the same. The guard states it outright and skips the regex.
+- `pytest`: 175 passed. The docstring example passes `doctest`.
