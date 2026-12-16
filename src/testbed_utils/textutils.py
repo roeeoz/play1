@@ -63,3 +63,12 @@ def headline(text: str) -> str:
     "They're  Big World"
     """
     return _WORD_RE.sub(lambda m: m[0][:1].upper() + m[0][1:].lower(), text)
+
+
+def shout(text: str) -> str:
+    """Return *text* upper-cased with an exclamation mark appended.
+
+    >>> shout("hello")
+    'HELLO!'
+    """
+    return text.upper() + "!"

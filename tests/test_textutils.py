@@ -1,4 +1,4 @@
-from testbed_utils.textutils import headline, slugify, truncate, word_count
+from testbed_utils.textutils import headline, shout, slugify, truncate, word_count
 
 
 class TestSlugify:
@@ -49,3 +49,8 @@ class TestWordCount:
 class TestHeadline:
     def test_title_cases_words(self):
         assert headline("hello they're  big WORLD") == "Hello They're  Big World"
+
+
+class TestShout:
+    def test_basic(self):
+        assert shout("hello world") == "HELLO WORLD!"
