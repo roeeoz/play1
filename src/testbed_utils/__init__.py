@@ -11,11 +11,12 @@ from testbed_utils.dateutils import days_between, humanize_delta, is_weekend
 from testbed_utils.hello import hello_world
 from testbed_utils.numutils import mean, median, percentile
 from testbed_utils.pdfutils import extract_fields
-from testbed_utils.textutils import slugify, truncate, word_count
+from testbed_utils.textutils import headline, slugify, truncate, word_count
 
 __all__ = [
     "days_between",
     "extract_fields",
+    "headline",
     "hello_world",
     "humanize_delta",
     "is_weekend",
