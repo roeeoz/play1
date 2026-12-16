@@ -54,3 +54,11 @@ class TestShout:
 class TestWhisper:
     def test_lowercases_and_appends_dots(self):
         assert whisper("Hello WORLD") == "hello world..."
+
+
+class TestKebabCase:
+    def test_lowercases_and_hyphenates_words(self):
+        from testbed_utils.textutils import kebab_case
+
+        assert kebab_case("Hello_big-World") == "hello-big-world"
+        assert kebab_case("  Hello   Big WORLD ") == "hello-big-world"

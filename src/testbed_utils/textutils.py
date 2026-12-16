@@ -64,3 +64,11 @@ def shout(text: str) -> str:
 def whisper(text: str) -> str:
     """Return *text* in lower case followed by three dots."""
     return text.lower() + "..."
+
+
+def kebab_case(text: str) -> str:
+    """Return *text* lower-cased with its words joined by hyphens.
+
+    Whitespace, underscores and hyphens all separate words.
+    """
+    return "-".join(text.lower().replace("_", " ").replace("-", " ").split())
