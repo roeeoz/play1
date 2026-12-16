@@ -64,3 +64,12 @@ def shout(text: str) -> str:
 def whisper(text: str) -> str:
     """Return *text* in lower case followed by three dots."""
     return text.lower() + "..."
+
+
+def swapcase(text: str) -> str:
+    """Return *text* with upper-case letters lowered and lower-case letters raised.
+
+    >>> swapcase("Hello World")
+    'hELLO wORLD'
+    """
+    return text.swapcase()
