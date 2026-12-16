@@ -17,3 +17,10 @@ The build follows the plan with no departures.
 
 ## Not verified
 - `pytest` (the canonical gate): this change touches no Python, so I did not run it. CI runs it on the MR.
+
+## Merge request review: browser tests run on request
+The reviewer asked on the MR for the browser tests to be run before merging. I ran them on the MR head `d41dae8` with no code changes:
+- `npm test`: the pretest installed the pinned Chromium headless shell (v1228), then `browser/smoke.spec.js` ran: **1 passed** (`the pinned Chromium renders a page`).
+- `go test ./...` again: `ok example.com/hpf/mathx`.
+
+This is a run in the pod, not in CI. The repository's CI does not run the browser layer.
