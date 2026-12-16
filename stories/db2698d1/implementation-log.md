@@ -46,3 +46,18 @@ F-bc7f1314 came back again, unchanged. It is still left open for the same reason
 from `testbed_utils/__init__.py` is outside the story ("Nothing else"), and the finding itself says not to
 change it in this story. The person who merges decides whether a follow-up story adds the export.
 No code changed in this round.
+
+## Developer request: empty-string check
+As the developer asked, `TestReverseWords.test_reverses_and_collapses_whitespace` now also asserts
+`reverse_words("") == ""` (commit `5f83016`). This is one line appended at the end of `tests/test_textutils.py`.
+Ran `pip install -q -e ".[test]" && pytest`: **175 passed**.
+
+## Restarted build (no note)
+Checked the branch: `git diff origin/main -- src tests` shows only the `reverse_words` function and its
+test, both at the very end of their files. The suite passes again (175 passed). Nothing left to build.
+F-bc7f1314 stays open as described above.
+
+## Check round after the empty-string change
+F-bc7f1314 was reported again, unchanged. It is still left open: the story says "Nothing else", and the
+finding itself says not to change `src/testbed_utils/__init__.py` in this story. Adding `reverse_words`
+to the package exports is a scope decision for the person who merges. No code changed in this round.
