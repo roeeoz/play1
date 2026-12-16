@@ -41,3 +41,13 @@ The SBX-5 change compared with `main` is still the three files above. After the 
 - **F-3c2c045c, left open for the reviewer:** no code change, for the reason given in round 1. The re-export is plan step 2, which the developer approved, so removing it is not this build's call.
   - To keep strictly to "Nothing else", delete `headline` from the textutils import line and `"headline"` from `__all__` in `src/testbed_utils/__init__.py`.
   - No test depends on those two lines.
+
+## Second merge of `main` (conflict on MR !273)
+The platform merged `main` into the work branch again. It conflicted with SBX-4 (#271), which added `whisper()`.
+- The only conflicts were the textutils import lines in `src/testbed_utils/__init__.py` and `tests/test_textutils.py`. Both now import `headline, shout, slugify, truncate, whisper, word_count`.
+- `whisper` merged cleanly in `textutils.py`, in the tests and in `__all__`.
+- Compared with `main`, this branch still changes only the three SBX-5 files (+21/−2).
+
+After the merge:
+- `pytest`: 174 passed.
+- `python -m doctest src/testbed_utils/textutils.py`: passed.
