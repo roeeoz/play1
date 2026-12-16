@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="design-viewport" content="1440x900">
+<title>Newsletter sign-up (loading)</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  body { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: var(--sp-7); }
+  .split { width: 1120px; min-height: 560px; display: grid; grid-template-columns: 1fr 1fr; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 16px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  .pitch-side { background: var(--color-tint); padding: var(--sp-8); display: flex; flex-direction: column; justify-content: center; border-right: 1px solid var(--color-border); }
+  .back { margin-bottom: var(--sp-7); }
+  h1 { font-size: var(--fs-2xl); line-height: 1.15; margin: 0 0 var(--sp-4); letter-spacing: -0.01em; }
+  .pitch { font-size: var(--fs-lg); color: var(--color-muted); margin: 0 0 var(--sp-6); }
+  .points { display: grid; gap: var(--sp-3); font-size: var(--fs-base); }
+  .form-side { padding: var(--sp-8); display: flex; flex-direction: column; justify-content: center; }
+  h2 { font-size: var(--fs-lg); margin: 0 0 var(--sp-5); }
+  .field { margin-bottom: var(--sp-5); }
+  .consent-wrap { margin-bottom: var(--sp-6); }
+  .btn-primary { align-self: flex-start; }
+  .done-icon { margin-bottom: var(--sp-5); }
+  .form-side h2.done { font-size: var(--fs-xl); margin: 0 0 var(--sp-3); }
+  .form-side > p { margin: 0; color: var(--color-muted); }
+  .form-side > p strong { color: var(--color-text); }
+</style>
+</head>
+<body data-change="new">
+  <main class="split">
+    <section class="pitch-side">
+      <span class="back">← Back to the site</span>
+      <h1>Get play1 release news</h1>
+      <p class="pitch">One short email when a new version of play1 ships: what's new and what changed.</p>
+      <ul class="points"><li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> New releases and what changed in them</li><li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> At most one email a month</li><li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Unsubscribe at any time</li></ul>
+    </section>
+    <section class="form-side" aria-busy="true">
+      <h2>Subscribe with your email</h2>
+      <div class="field">
+        <label class="field-label" for="email">Email address</label>
+        <input class="input" id="email" type="email" autocomplete="email" value="dana.levi@example.com" disabled>
+      </div>
+      <div class="consent-wrap">
+        <label class="consent is-disabled"><input type="checkbox" checked disabled> <span>Send me the product newsletter. I can unsubscribe at any time.</span></label>
+      </div>
+      <span class="btn-primary" role="button" aria-disabled="true"><span class="spinner" aria-hidden="true"></span>Subscribing…</span>
+    </section>
+  </main>
+</body>
+</html>
