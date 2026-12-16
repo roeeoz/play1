@@ -70,3 +70,22 @@ approved plan already records the rule as their request. Making the code match t
 story's literal wording would go against that ruling. What remains is outside the
 code: the published story text still describes whitespace-only separators, and only
 the story's owner can update it. No code changed in this round.
+
+## Merge of `main` (conflict resolved)
+The platform merged `main` (now at `c032df9`, SBA-3, which adds `reverse_text` and
+`TestReverseText`) into the work branch. Both sides had appended to the end of
+`src/testbed_utils/textutils.py` and `tests/test_textutils.py`. Resolved by keeping
+both: `main`'s `reverse_text` / `TestReverseText` first, then `kebab_case` /
+`TestKebabCase` last, so this story's additions stay at the very end of each file as
+the story asks. No other lines changed; `main`'s new `reverse_text` import at the
+top of the test file came in cleanly from the merge.
+- After the merge, `pip install -q -e ".[test]" && pytest` gave 175 passed (174 +
+  `main`'s new test).
+- `git diff origin/main --stat` lists only the two files plus this story's plan
+  folder.
+
+## Check round after the merge — F-7719ab15 still left open
+Unchanged, for the reason recorded above: the developer ruled in the story chat to keep
+the underscore/hyphen separators, and the approved plan records them as their request.
+The only open step is outside the code: updating the published story text to match.
+No code changed in this round.
