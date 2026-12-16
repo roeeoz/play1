@@ -66,3 +66,4 @@ class TestReverseWords:
         from testbed_utils.textutils import reverse_words
 
         assert reverse_words("  the quick   brown fox ") == "fox brown quick the"
+        assert reverse_words("") == ""
