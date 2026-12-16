@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
-from decimal import ROUND_HALF_EVEN, Decimal, localcontext
+from decimal import ROUND_HALF_EVEN, Context, Decimal, localcontext
 
 from ledger.model import Transaction
 
@@ -93,8 +93,9 @@ def monthly_report(
     sums: dict[str, Decimal] = {}
     counts: dict[str, int] = {}
     count = 0
-    with localcontext() as ctx:
-        ctx.prec = 50
+    # A fresh context (not a copy of the caller's) so the caller's precision,
+    # rounding and traps cannot change the figures.
+    with localcontext(Context(prec=50, rounding=ROUND_HALF_EVEN)):
         divisor = Decimal(rates[base])
         for t in transactions:
             if t.date.year != year or t.date.month != month_number:

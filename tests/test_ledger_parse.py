@@ -71,6 +71,7 @@ GOOD = "g1,2026-03-01,1.00,ILS,misc,m\n"
         ("r,2026-03-01,Infinity,ILS,misc,m", "amount 'Infinity' is not a number"),
         ("r,2026-03-01,1e3,ILS,misc,m", "amount '1e3' is not a number"),
         ("r,2026-03-01,1.505,ILS,misc,m", "amount '1.505' has more than 2 decimal places"),
+        ("r,2026-03-01,1.500,ILS,misc,m", "amount '1.500' has more than 2 decimal places"),
         ("r,2026-03-01,0,ILS,misc,m", "amount must not be zero"),
         ("r,2026-03-01,-0.00,ILS,misc,m", "amount must not be zero"),
         ("r,2026-03-01,1.00,usd,misc,m", "unknown currency 'usd'"),
@@ -126,3 +127,56 @@ def test_parse_lines_matches_parse_csv():
     assert parse_lines(path.read_text(encoding="utf-8").splitlines(keepends=True)) == (
         parse_csv(path)
     )
+
+
+@pytest.mark.parametrize(
+    ("row", "reason"),
+    [
+        # field count is checked before anything else
+        (",2026-3-1,abc,usd,", "expected 6 fields, got 5"),
+        # id before date
+        (",2026-3-1,abc,usd,,m", "empty id"),
+        # date before amount
+        ("r,2026-3-1,abc,usd,,m", "date '2026-3-1' is not YYYY-MM-DD"),
+        # amount before currency
+        ("r,2026-03-01,abc,usd,,m", "amount 'abc' is not a number"),
+        # currency before category
+        ("r,2026-03-01,1.00,usd,,m", "unknown currency 'usd'"),
+        # category before duplicate id
+        ("g1,2026-03-01,1.00,ILS,,m", "empty category"),
+        # a duplicate id with a bad currency reports the currency
+        ("g1,2026-03-01,1.00,usd,misc,m", "unknown currency 'usd'"),
+    ],
+)
+def test_first_failing_check_wins(row, reason):
+    with pytest.raises(LedgerError) as info:
+        parse_text(HEADER + GOOD + row + "\n")
+    assert (info.value.line, info.value.reason) == (3, reason)
+
+
+def test_unterminated_quote_is_an_error_not_a_swallowed_file():
+    text = (
+        HEADER
+        + 't1,2026-03-01,100.00,ILS,misc,"lunch\n'
+        + "t2,2026-03-02,-50.00,ILS,misc,\n"
+        + "t3,2026-03-03,-20.00,ILS,misc,\n"
+    )
+    with pytest.raises(LedgerError) as info:
+        parse_text(text)
+    assert info.value.line == 2
+    assert info.value.reason == "malformed CSV: unexpected end of data"
+
+
+def test_text_after_closing_quote_is_malformed():
+    with pytest.raises(LedgerError) as info:
+        parse_text(HEADER + GOOD + 'r,2026-03-01,1.00,ILS,misc,"a"b\n')
+    assert info.value.line == 3
+    assert info.value.reason.startswith("malformed CSV: ")
+
+
+def test_oversized_field_is_a_ledger_error():
+    huge = "x" * 200_000
+    with pytest.raises(LedgerError) as info:
+        parse_text(HEADER + GOOD + f'r,2026-03-01,1.00,ILS,misc,"{huge}"\n')
+    assert info.value.line == 3
+    assert info.value.reason.startswith("malformed CSV: field larger than field limit")

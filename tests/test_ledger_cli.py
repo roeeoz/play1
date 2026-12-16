@@ -120,6 +120,20 @@ def test_data_error_exits_3():
     )
 
 
+def test_unterminated_quote_exits_3(tmp_path):
+    path = tmp_path / "open_quote.csv"
+    path.write_text(
+        "id,date,amount,currency,category,memo\n"
+        't1,2026-03-01,100.00,ILS,misc,"lunch\n'
+        "t2,2026-03-02,-50.00,ILS,misc,\n",
+        encoding="utf-8",
+    )
+    result = run("report", str(path), "--month", "2026-03")
+    assert result.returncode == 3
+    assert result.stdout == ""
+    assert result.stderr == f"error: {path}:2: malformed CSV: unexpected end of data\n"
+
+
 def test_help_documents_month():
     result = run("report", "--help")
     assert result.returncode == 0

@@ -72,14 +72,22 @@ def parse_lines(lines: Iterable[str]) -> list[Transaction]:
     Raises LedgerError at the first bad header or row; its ``line`` is the
     physical line in the input (the header is line 1, blank lines count).
     """
-    reader = csv.reader(lines)
+    reader = csv.reader(lines, strict=True)
     header: dict[str, int] | None = None
     width = 0
     seen: dict[str, int] = {}
     transactions: list[Transaction] = []
     last_line = 0
-    for row in reader:
+    while True:
         line = last_line + 1
+        try:
+            row = next(reader)
+        except StopIteration:
+            break
+        except csv.Error as error:
+            # e.g. a quoted field never closed, which would otherwise swallow
+            # every following row into one memo and give a wrong total.
+            raise LedgerError(line, f"malformed CSV: {error}") from None
         last_line = reader.line_num
         if header is None:
             if _is_blank(row):

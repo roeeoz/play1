@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import decimal
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
@@ -131,3 +132,24 @@ def test_bad_base_or_top_is_value_error(sample, kwargs):
     with pytest.raises(ValueError) as info:
         monthly_report(sample, "2026-03", **kwargs)
     assert not isinstance(info.value, LedgerError)
+
+
+def test_negative_sum_rounding_to_zero_keeps_its_sign():
+    report = monthly_report([tx("-0.01")], "2026-03", base="EUR")
+    assert str(report.expense) == "-0.00"
+    assert str(report.net) == "-0.00"
+    assert str(report.income) == "0.00"
+    assert [str(c.total) for c in report.categories] == ["-0.00"]
+
+
+def test_result_ignores_the_callers_decimal_context(sample):
+    expected = monthly_report(sample, "2026-03", base="USD")
+    with decimal.localcontext() as ctx:
+        ctx.prec = 3
+        ctx.rounding = decimal.ROUND_FLOOR
+        ctx.traps[decimal.Inexact] = True
+        ctx.traps[decimal.Rounded] = True
+        assert monthly_report(sample, "2026-03", base="USD") == expected
+        cancel = monthly_report([tx("10", n=0), tx("-10", n=1)], "2026-03")
+        assert str(cancel.net) == "0.00"
+        assert str(monthly_report([tx("0.05")], "2026-03", base="EUR").income) == "0.01"
