@@ -69,3 +69,18 @@ outside the plan folder changed.
   The person who merges decides whether to keep it (and update the story) or
   remove it (drop `.replace("-", " ")` and the four hyphen tests), as described
   in round 2.
+
+## Round 6: a request from the story chat
+- Added `assert slug_case_pe("Q") == "q"` to `test_digits_stay` in
+  `tests/test_slug_case_pe.py`, as asked. Commit
+  `122d2b5e: add single-letter assert to test_digits_stay`.
+  `pip install -q -e ".[test]" && pytest` → `184 passed`.
+- F-e704e897 (hyphen splitting beyond the story) stays open for the person who
+  merges, as described in round 2.
+
+## Round 7
+- F-e704e897 came back unchanged and is still left open; the code is unchanged.
+  Hyphen splitting was asked for and approved by the developer in the plan, so
+  removing it is not this build's call. The person who merges decides: keep it
+  (and update the story) or remove it (drop `.replace("-", " ")` and the four
+  hyphen tests), as described in round 2.
