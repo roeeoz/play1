@@ -54,3 +54,10 @@ class TestShout:
 class TestWhisper:
     def test_lowercases_and_appends_dots(self):
         assert whisper("Hello WORLD") == "hello world..."
+
+
+class TestSnakeCaseHelper:
+    def test_lowercases_and_joins_words(self):
+        from testbed_utils.textutils import snake_case
+
+        assert snake_case("Hello  Big-World.Now") == "hello_big_world_now"

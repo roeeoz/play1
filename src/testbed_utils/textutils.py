@@ -64,3 +64,8 @@ def shout(text: str) -> str:
 def whisper(text: str) -> str:
     """Return *text* in lower case followed by three dots."""
     return text.lower() + "..."
+
+
+def snake_case(text: str) -> str:
+    """Return *text* lower-cased with its words (split on whitespace, hyphens and dots) joined by underscores."""
+    return "_".join(text.lower().replace("-", " ").replace(".", " ").split())
