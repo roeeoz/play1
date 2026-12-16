@@ -1,3 +1,5 @@
+import testbed_utils
+from testbed_utils import textutils
 from testbed_utils.textutils import shout, slugify, swapcase, truncate, whisper, word_count
 
 
@@ -59,3 +61,7 @@ class TestWhisper:
 class TestSwapcase:
     def test_swaps_case(self):
         assert swapcase("Hello World 123") == "hELLO wORLD 123"
+
+    def test_exported_from_package_root(self):
+        assert testbed_utils.swapcase is textutils.swapcase
+        assert "swapcase" in testbed_utils.__all__
