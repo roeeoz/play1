@@ -66,6 +66,15 @@ def whisper(text: str) -> str:
     return text.lower() + "..."
 
 
+def reverse_text(text: str) -> str:
+    """Return *text* with its characters in reverse order.
+
+    >>> reverse_text("hello")
+    'olleh'
+    """
+    return text[::-1]
+
+
 def reverse_words(text: str) -> str:
     """Return the words of *text* in reverse order, joined by single spaces."""
     return " ".join(reversed(text.split()))
