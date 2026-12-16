@@ -72,3 +72,8 @@ def shout(text: str) -> str:
     'HELLO!'
     """
     return text.upper() + "!"
+
+
+def whisper(text: str) -> str:
+    """Return *text* in lower case followed by three dots."""
+    return text.lower() + "..."
