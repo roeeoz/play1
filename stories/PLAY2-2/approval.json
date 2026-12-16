@@ -1,0 +1,9 @@
+{
+  "storyId": "6602264c-079d-440c-87b3-d02b0a1bbfb1",
+  "storyKey": "PLAY2-2",
+  "title": "QA-20261130-S3 B: farewell script prints bye s3",
+  "decisionId": "1ae2d62d-3138-494c-8fca-35228eb93155",
+  "actor": "claude-qa (guest)",
+  "approvedAt": "2026-11-30T18:26:07Z",
+  "planHeadSha": "56f03622817f18afd057d5f369ef284fcd43a28f"
+}
