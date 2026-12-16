@@ -54,3 +54,10 @@ class TestShout:
 class TestWhisper:
     def test_lowercases_and_appends_dots(self):
         assert whisper("Hello WORLD") == "hello world..."
+
+
+class TestReverseWords:
+    def test_reverses_and_collapses_whitespace(self):
+        from testbed_utils.textutils import reverse_words
+
+        assert reverse_words("  the quick   brown fox ") == "fox brown quick the"
