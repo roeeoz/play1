@@ -30,3 +30,19 @@ The CI run on the merge request's head commit is the authoritative test result.
   two appended blocks, and the finding itself says not to change this in this story. Adding the export
   is a separate scope decision for the person who merges, for example a follow-up story that adds
   `reverse_words` to the import on line 14 and to `__all__`. No code changed in this round.
+
+## Merge of `main` (conflict resolution)
+The merge request conflicted with `main`. Meanwhile `main` had gained `reverse_text()` and
+`TestReverseText` (SBA-3, #279), appended at the same end-of-file spots as this story's additions.
+The merge kept both sides. `main`'s `reverse_text` and `TestReverseText` come first, and this story's
+`reverse_words` and `TestReverseWords` follow, so they stay at the very end of each file, as the story
+requires. No line from either side was changed.
+
+Ran `pip install -q -e ".[test]" && pytest` after the merge: **175 passed**. `git diff origin/main -- src tests`
+shows only the two appended blocks. Finding F-bc7f1314 is still left open, for the reason given above.
+
+## Check round 2
+F-bc7f1314 came back again, unchanged. It is still left open for the same reason: exporting `reverse_words`
+from `testbed_utils/__init__.py` is outside the story ("Nothing else"), and the finding itself says not to
+change it in this story. The person who merges decides whether a follow-up story adds the export.
+No code changed in this round.
