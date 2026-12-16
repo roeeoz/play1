@@ -61,3 +61,4 @@ class TestSnakeCaseHelper:
         from testbed_utils.textutils import snake_case
 
         assert snake_case("Hello  Big-World.Now") == "hello_big_world_now"
+        assert snake_case("") == ""
