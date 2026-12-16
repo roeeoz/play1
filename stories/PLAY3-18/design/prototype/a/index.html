@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Concept A · Card</title>
+<meta name="description" content="one centred card, labelled version row">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  body { background: var(--bg); }
+  .wrap { display: flex; min-height: 100vh; }
+  .flow { flex: 1; min-width: 0; padding: var(--s5); }
+  h1 { font-size: 26px; margin: 0 0 var(--s2); }
+  .intro { color: var(--muted); margin: 0 0 var(--s5); max-width: 70ch; }
+  :root { --scale: .22; }
+  @media (min-width: 900px)  { :root { --scale: .26; } }
+  @media (min-width: 1200px) { :root { --scale: .36; } }
+  @media (min-width: 1600px) { :root { --scale: .5; } }
+  @media (min-width: 2000px) { :root { --scale: .65; } }
+  @media (min-width: 2400px) { :root { --scale: .8; } }
+  .row { display: flex; align-items: flex-start; gap: var(--s3); }
+  .step { flex: none; }
+  .num { font-size: 13px; font-weight: 700; color: var(--teal); margin-bottom: var(--s2); }
+  .thumb { display: block; width: calc(1280px * var(--scale)); height: calc(800px * var(--scale));
+           overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: #fff;
+           box-shadow: 0 4px 12px rgba(15,23,42,.08); }
+  .thumb iframe { width: 1280px; height: 800px; border: 0; transform: scale(var(--scale));
+                  transform-origin: 0 0; pointer-events: none; }
+  .name { display: inline-block; margin-top: var(--s2); font-weight: 600; }
+  .arrow { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center;
+           height: calc(800px * var(--scale)); margin-top: 26px; width: 170px; }
+  .arrow .label { font-size: 13px; color: var(--ink); margin-bottom: var(--s1); text-align: center; }
+  .arrow svg { display: block; }
+  .end { flex: none; margin-top: calc(400px * var(--scale) + 6px); padding: var(--s2) var(--s4);
+         border: 1.5px solid var(--muted); border-radius: 999px; color: var(--muted); font-size: 14px;
+         background: var(--surface); text-align: center; }
+  .end small { display: block; font-size: 12px; }
+  .sizes { margin-top: var(--s5); font-size: 13px; color: var(--muted); }
+  aside { flex: none; border-left: 1px solid var(--line); background: var(--surface); }
+  aside details { height: 100%; }
+  aside details[open] { width: 340px; padding: var(--s4); }
+  aside summary { cursor: pointer; font-weight: 700; color: var(--teal); }
+  aside details:not([open]) { width: 44px; padding: var(--s3) var(--s2); }
+  aside details:not([open]) summary { writing-mode: vertical-rl; list-style: none; }
+  aside ul { padding-left: 18px; color: var(--ink); font-size: 14px; line-height: 1.5; }
+  @media (max-width: 700px) {
+    .wrap { flex-direction: column; }
+    aside { border-left: 0; border-top: 1px solid var(--line); }
+    aside details[open], aside details:not([open]) { width: auto; }
+    aside details:not([open]) summary { writing-mode: horizontal-tb; }
+    .row { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <main class="flow">
+    <h1>Concept A · Card</h1>
+    <p class="intro">The About screen as one centred card: name, tagline, a labelled version row between rules, then the help link.</p>
+    <div class="row">
+      <div class="step">
+        <div class="num">01</div>
+        <a class="thumb" href="about.html"><iframe src="about.html" title="About"></iframe></a>
+        <a class="name" href="about.html">About</a>
+      </div>
+      <div class="arrow">
+        <div class="label">Clicks the help link</div>
+        <svg width="150" height="14" viewBox="0 0 150 14" aria-hidden="true"><path d="M2 7 H140" stroke="#0F766E" stroke-width="2" fill="none"/><path d="M138 1 L148 7 L138 13 Z" fill="#0F766E"/></svg>
+      </div>
+      <div class="end">README on GitHub<small>as it is today · no page</small></div>
+    </div>
+    <p class="sizes">Shown at desktop 1280×800, scaled down: the approved structure draws for desktop only.</p>
+  </main>
+  <aside><details open><summary>Choices made in this prototype</summary>
+    <ul>
+      <li>Direction: a compact card on a light page, the version as a labelled “Version 0.1.0” row.</li>
+      <li>Sample content from the repo: tool <code>play1</code>, version <code>0.1.0</code> (pyproject.toml). The tagline “Tiny text and date utilities for your shell.” is a placeholder for the designer to replace.</li>
+      <li>The help link is drawn but not clickable: the README lives outside this set, and pages may not link out.</li>
+      <li>The help link is a text link, not a teal button: it is not a primary action, so the teal-button brand rule does not apply.</li>
+      <li>“← Prototype overview” on the page is prototype navigation back to this index, not part of the design.</li>
+      <li>The product has no web screens yet, so there is no shell to take: the page is centred in the window.</li>
+      <li>The next step draws About in its one state, <code>default</code>, at 1280×800.</li>
+    </ul>
+  </details></aside>
+</div>
+</body>
+</html>

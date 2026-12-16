@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PLAY3-18 · Screen gallery</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  body { background: var(--bg); }
+  main { max-width: 960px; margin: 0 auto; padding: var(--s5) var(--s4); }
+  h1 { font-size: 28px; margin: 0 0 var(--s2); }
+  .intro { color: var(--muted); margin: 0 0 var(--s5); }
+  h2 { font-size: 20px; margin: 0 0 var(--s1); }
+  .num { color: var(--teal); font-family: var(--mono); margin-right: var(--s2); }
+  .purpose { color: var(--muted); margin: 0 0 var(--s3); }
+  .states { list-style: none; padding: 0; margin: 0 0 var(--s5); display: flex; gap: var(--s3); }
+  .states a { display: block; padding: var(--s3) var(--s4); background: var(--surface); border: 1px solid var(--line);
+              border-radius: 8px; text-decoration: none; font-weight: 600; }
+  .states a:hover { border-color: var(--teal); }
+  .states small { display: block; color: var(--muted); font-weight: 400; margin-top: var(--s1); }
+  h3 { font-size: 15px; margin: 0 0 var(--s2); }
+  ul.notes { color: var(--ink); font-size: 14px; line-height: 1.6; padding-left: 18px; margin: 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>About screen · Screen set</h1>
+  <p class="intro">Every screen and state of PLAY3-18, drawn from the approved concept B (Typographic) for desktop, 1280×800.</p>
+
+  <section>
+    <h2><span class="num">01</span>About</h2>
+    <p class="purpose">New screen: the tool's name, a one-line tagline, its version and a help link to the README on GitHub.</p>
+    <ul class="states">
+      <li><a href="about.default.html">default<small>desktop · 1280×800</small></a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>Choices made in this set</h3>
+    <ul class="notes">
+      <li>One state only, <code>default</code>, as the inventory names; desktop only, no phone page, as the structure's Devices line says.</li>
+      <li>Sample content from the repo: tool <code>play1</code>, version <code>0.1.0</code> (pyproject.toml). The tagline “Tiny text and date utilities for your shell.” is still a placeholder for the designer to replace.</li>
+      <li>The help link is drawn but not clickable here: the README on GitHub lives outside this set, and pages may not link out. A build points it at the README.</li>
+      <li>The help link stays a text link, not a teal button: it is not a primary action.</li>
+      <li>Fonts: the system UI and monospace stacks, nothing embedded; the product ships no font files.</li>
+      <li>“← Screen gallery” at the top left is review navigation back to this page, not part of the design.</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>
