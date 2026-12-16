@@ -31,3 +31,7 @@ def test_hyphen_runs_mixed_with_spaces_and_at_ends():
 
 def test_hyphens_only():
     assert slug_case_pe("---") == ""
+
+
+def test_non_ascii_dash_is_kept():
+    assert slug_case_pe("A–B") == "a–b"
