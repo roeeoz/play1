@@ -1,4 +1,4 @@
-from snake_case_pe import snake_case_pe
+from testbed_utils.snake_case_pe import snake_case_pe
 
 
 def test_lowercases_and_joins_words():
