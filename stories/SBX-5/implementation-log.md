@@ -51,3 +51,14 @@ The platform merged `main` into the work branch again. It conflicted with SBX-4 
 After the merge:
 - `pytest`: 174 passed.
 - `python -m doctest src/testbed_utils/textutils.py`: passed.
+
+## Third merge of `main` (conflict on MR !273)
+The platform merged `main` into the work branch again. It conflicted with SBA-3 (#279), which added `reverse_text()`.
+- The only conflict was the import line in `tests/test_textutils.py`. It now imports `headline, reverse_text, shout, slugify, truncate, whisper, word_count`.
+- Everything else merged cleanly.
+- `main` does not re-export `reverse_text` from the package. That was left as it is, because it is outside this story.
+- Compared with `main`, this branch still changes only the three SBX-5 files (+21/−2).
+
+After the merge:
+- `pytest`: 175 passed.
+- `python -m doctest src/testbed_utils/textutils.py`: passed.
