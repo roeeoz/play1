@@ -1,0 +1,9 @@
+{
+  "storyId": "327ecedd-8738-4418-94e5-cc99433f7740",
+  "storyKey": "327ecedd",
+  "title": "e2e-roam-operator B add a count_vowels helper",
+  "decisionId": "276b6469-48ab-4e75-bf1e-81e5cfa306c4",
+  "actor": "Ally PO \u0026 DEV",
+  "approvedAt": "2026-12-16T13:18:11Z",
+  "planHeadSha": "a4c56c3bf7ed83bf00f331b609c856e7d3977728"
+}
