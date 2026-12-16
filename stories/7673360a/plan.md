@@ -7,9 +7,10 @@ The story asks for one small Python helper, `snake_case_pe(text)`, in a new file
 next to it. The helper lower-cases the text and joins its whitespace-separated words
 with underscores. An empty string returns an empty string. The story says "Nothing else".
 
-**Change requested by the developer (departs from the story text):** hyphens also separate
-words. For example `"Foo-Bar baz"` gives `"foo_bar_baz"`. This was asked for in the Halo
-chat after the story was published, and the steps below include it.
+**Changes requested by the developer (depart from the story text):** hyphens and dots also
+separate words. For example, `"Foo-Bar baz"` and `"Foo.Bar baz"` both give `"foo_bar_baz"`.
+The developer asked for these in the Halo chat after the story was published, and the
+steps below include both.
 
 What I found in the checkout (`roeeoz/play1` at `c032df9`, branch
 `halo/feat/7673360a-20261216-152357`):
@@ -40,8 +41,8 @@ story as written, which runs into two repository conventions:
    explicitly (see Verification).
 
 The platform never merges, so the person who merges the MR has to accept those blockers
-and merge anyway. The repository does not name a separate owner for the gate. If they would rather follow the repository's rules, there
-are two alternatives, and each one departs from the story:
+and merge anyway. The repository does not name a separate owner for the gate. If they
+would rather follow the repository's rules, there are two alternatives, and each one departs from the story:
 (a) keep the root files and add the test to `testpaths`. This fixes conflict 2 only, and
     adds a change the story does not ask for.
 (b) move the helper to `src/testbed_utils/` and the test to `tests/`. This fixes both, but
@@ -60,18 +61,20 @@ change to the steps below.
    def snake_case_pe(text: str) -> str:
        """Lower-case *text* and join its words with underscores.
 
-       Words are separated by whitespace or hyphens.
+       Words are separated by whitespace, hyphens or dots.
        """
-       return "_".join(text.lower().replace("-", " ").split())
+       return "_".join(text.lower().replace("-", " ").replace(".", " ").split())
    ```
 
-   Each hyphen is first turned into a space. `str.split()` with no argument then splits
-   on any run of whitespace (spaces, tabs, newlines) and drops whatever is at the start
-   or end. So `""`, whitespace-only and hyphen-only input all return `""`. Runs such as
-   `"a--b"` or `"a - b"` give `"a_b"`, never double underscores, and leading or trailing
-   hyphens are dropped (`"-foo-"` → `"foo"`). Only the ASCII hyphen-minus `-` counts as a
-   separator. Underscores, other punctuation and Unicode dashes are left as they are,
-   because nobody asked for more. The docstring has no `>>>` example, because pytest
+   Each hyphen and each dot is first turned into a space. `str.split()` with no argument
+   then splits on any run of whitespace (spaces, tabs, newlines) and drops whatever is at
+   the start or end. So `""`, and input made only of whitespace, hyphens or dots, all
+   return `""`. Runs such as `"a--b"`, `"a..b"` or `"a .- b"` give `"a_b"`, never double
+   underscores. Separators at the start or end are dropped (`"-foo."` → `"foo"`). Every
+   dot counts, including in numbers and abbreviations: `"v1.2"` gives `"v1_2"` and
+   `"e.g. this"` gives `"e_g_this"`. Only the ASCII hyphen-minus `-` and the ASCII full
+   stop `.` are added as separators. Underscores, other punctuation and Unicode dashes are
+   left as they are, because nobody asked for more. The docstring has no `>>>` example, because pytest
    does not run doctests here.
 
 2. **New `test_snake_case_pe.py`** at the repository root, next to the helper:
@@ -86,30 +89,23 @@ change to the steps below.
    def test_single_word():
        assert snake_case_pe("Hello") == "hello"
 
-   def test_collapses_mixed_whitespace():
-       assert snake_case_pe("  Foo\tBar \n Baz  ") == "foo_bar_baz"
-
    def test_empty_string():
        assert snake_case_pe("") == ""
-
-   def test_whitespace_only():
-       assert snake_case_pe(" \t\n ") == ""
 
    def test_hyphens_separate_words():
        assert snake_case_pe("Foo-Bar baz") == "foo_bar_baz"
 
-   def test_hyphen_runs_and_edges_collapse():
-       assert snake_case_pe("-Foo--Bar - Baz-") == "foo_bar_baz"
+   def test_dots_separate_words():
+       assert snake_case_pe("Foo.Bar baz") == "foo_bar_baz"
    ```
 
    What each test is based on:
    - `test_lowercases_and_joins_words`, `test_single_word`, `test_empty_string`: the story.
-   - `test_hyphens_separate_words`: the developer's request.
-   - `test_collapses_mixed_whitespace`, `test_whitespace_only`,
-     `test_hyphen_runs_and_edges_collapse`: **this plan's own decisions**, not asked for.
-     They pin down tabs and newlines, leading and trailing separators, runs of separators,
-     and input with no words. Each result follows from splitting on separators the way
-     `str.split()` does.
+   - `test_hyphens_separate_words`, `test_dots_separate_words`: the developer's requests.
+   Nothing else is tested, in keeping with the story's "Nothing else". The behaviour
+   described under step 1 for runs of separators, separators at the start or end,
+   separator-only input, tabs and newlines comes from `str.split()`. No test pins it
+   down, because nobody specified it.
 
    The test can import the module because, with no `conftest.py`, pytest's default
    `prepend` import mode puts the test file's directory (the repository root) on
@@ -132,6 +128,6 @@ pip install -q -e ".[test]" && pytest && pytest test_snake_case_pe.py
 
 - A bare `pytest`, the canonical gate, must still pass unchanged.
 - `pytest test_snake_case_pe.py` names the file explicitly, which overrides
-  `testpaths`, and all 7 tests must pass.
+  `testpaths`, and all 5 tests must pass.
 - The CI run on the merge request happens later and does not include the new test
   (see conflict 2).
