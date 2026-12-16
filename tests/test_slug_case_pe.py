@@ -35,3 +35,7 @@ def test_hyphens_only():
 
 def test_non_ascii_dash_is_kept():
     assert slug_case_pe("A–B") == "a–b"
+
+
+def test_digits_stay():
+    assert slug_case_pe("A1 b2") == "a1_b2"
