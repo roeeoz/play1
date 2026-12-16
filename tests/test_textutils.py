@@ -1,6 +1,14 @@
 import testbed_utils
 from testbed_utils import textutils
-from testbed_utils.textutils import shout, slugify, swapcase, truncate, whisper, word_count
+from testbed_utils.textutils import (
+    reverse_text,
+    shout,
+    slugify,
+    swapcase,
+    truncate,
+    whisper,
+    word_count,
+)
 
 
 class TestSlugify:
@@ -65,3 +73,8 @@ class TestSwapcase:
     def test_exported_from_package_root(self):
         assert testbed_utils.swapcase is textutils.swapcase
         assert "swapcase" in testbed_utils.__all__
+
+
+class TestReverseText:
+    def test_basic(self):
+        assert reverse_text("hello") == "olleh"

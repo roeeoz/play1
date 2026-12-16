@@ -73,3 +73,12 @@ def swapcase(text: str) -> str:
     'hELLO wORLD'
     """
     return text.swapcase()
+
+
+def reverse_text(text: str) -> str:
+    """Return *text* with its characters in reverse order.
+
+    >>> reverse_text("hello")
+    'olleh'
+    """
+    return text[::-1]
