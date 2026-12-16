@@ -28,3 +28,13 @@
 ## Not verified / notes
 - CI (`.github/workflows/ci.yml`) at the merge request head is the authoritative result.
 - As the plan notes, SBX-5 adds a helper in the same places. If it merges first, this branch needs a rebase that keeps both helpers.
+
+## Merge with main (conflict round)
+- `main` moved on with SBA-3 (`c032df9`, `reverse_text`), which adds a helper at the same places as this branch. The merge conflicted in `src/testbed_utils/textutils.py` and `tests/test_textutils.py`.
+- Resolved by keeping both helpers, as the plan's note said: `swapcase` then `reverse_text` in `textutils.py`, and both `TestSwapcase` and `TestReverseText` in the tests. The test file's import is now one parenthesised import listing both helpers, alphabetically.
+- `src/testbed_utils/__init__.py` merged cleanly. SBA-3 does not re-export `reverse_text` from the package, and this branch leaves that as it is, since it is outside this story.
+- Ran after the merge: `pip install -e ".[test]" && pytest` → 176 passed. `python -m doctest src/testbed_utils/textutils.py` → passed.
+
+## Check round after the merge
+- F-c98dc17c came back again, unchanged. Its test gap stays closed after the merge: `tests/test_textutils.py` (`TestSwapcase.test_exported_from_package_root`) still checks `testbed_utils.swapcase` and `"swapcase" in testbed_utils.__all__`.
+- The scope question is left open on purpose, for the reviewer, as described under "Check round 2". The finding is marked not resolvable, and the approved plan keeps the re-export. No code change was made this round.
