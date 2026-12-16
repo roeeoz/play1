@@ -26,3 +26,10 @@ separator and the ends are stripped, so `"  Foo \t Bar\nBaz  "` → `"foo_bar_ba
   doesn't run doctests here.
 - The repo configures no linter or formatter (`.factory/testing.md`).
 - The authoritative result is CI's `test` job on the merge request.
+
+## Follow-up: test_single_letter
+
+- Asked for in the story chat while the MR was in review: added `test_single_letter` to
+  `tests/test_argo_case_pe.py`, asserting `argo_case_pe("Q") == "q"`. Nothing else changed.
+- Re-ran `pip install -q -e ".[test]" && pytest -rA` in the turn's virtualenv → **179 passed**,
+  including all five `tests/test_argo_case_pe.py` tests.
