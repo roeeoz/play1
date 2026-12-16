@@ -11,6 +11,8 @@ I checked the code at `0556446`:
 
 ## Changes (3 files)
 
+The first file changed is `src/testbed_utils/textutils.py`.
+
 1. **`src/testbed_utils/textutils.py`**: add after `word_count`:
    ```python
    _WORD_RE = re.compile(r"\S+")
