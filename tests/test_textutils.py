@@ -1,4 +1,4 @@
-from testbed_utils.textutils import headline, shout, slugify, truncate, whisper, word_count
+from testbed_utils.textutils import headline, reverse_text, shout, slugify, truncate, whisper, word_count
 
 
 class TestSlugify:
@@ -59,3 +59,8 @@ class TestShout:
 class TestWhisper:
     def test_lowercases_and_appends_dots(self):
         assert whisper("Hello WORLD") == "hello world..."
+
+
+class TestReverseText:
+    def test_basic(self):
+        assert reverse_text("hello") == "olleh"

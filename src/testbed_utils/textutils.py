@@ -77,3 +77,12 @@ def shout(text: str) -> str:
 def whisper(text: str) -> str:
     """Return *text* in lower case followed by three dots."""
     return text.lower() + "..."
+
+
+def reverse_text(text: str) -> str:
+    """Return *text* with its characters in reverse order.
+
+    >>> reverse_text("hello")
+    'olleh'
+    """
+    return text[::-1]
