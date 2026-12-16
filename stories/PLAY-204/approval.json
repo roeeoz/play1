@@ -1,0 +1,9 @@
+{
+  "storyId": "59def0d6-e3b9-4591-8ef0-8b800c6eada9",
+  "storyKey": "PLAY-204",
+  "title": "fix1-S2: Mul() in mathx (setup happy path)",
+  "decisionId": "9862ed3c-7364-433d-b79f-753bac12e194",
+  "actor": "auto-mode",
+  "approvedAt": "2026-12-16T07:52:03Z",
+  "planHeadSha": "891ea63be3556a85132e98366e335f66b99fc314"
+}
