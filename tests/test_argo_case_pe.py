@@ -13,3 +13,6 @@ class TestArgoCasePe:
 
     def test_empty(self):
         assert argo_case_pe("") == ""
+
+    def test_single_letter(self):
+        assert argo_case_pe("Q") == "q"
