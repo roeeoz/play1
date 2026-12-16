@@ -40,3 +40,7 @@ def test_non_ascii_dash_is_kept():
 def test_digits_stay():
     assert slug_case_pe("A1 b2") == "a1_b2"
     assert slug_case_pe("Q") == "q"
+
+
+def test_two_spaces():
+    assert slug_case_pe("a  b") == "a_b"
