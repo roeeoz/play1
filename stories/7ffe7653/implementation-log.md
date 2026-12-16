@@ -53,3 +53,20 @@ approved plan states on purpose, at the developer's request, and the finding is 
 not resolvable by the build. The code is unchanged. **The reviewer must decide before
 merging:** update the story to include the rule, or revert to the story's literal rule
 as described under "Check round 1" above.
+
+## Review change — empty-input check (requested in the story chat)
+- `tests/test_textutils.py`: added `assert kebab_case("") == ""` as the last line of
+  `TestKebabCase.test_lowercases_and_hyphenates_words`. It stays one test.
+- In the same request the developer confirmed the underscore/hyphen separators:
+  "Keep the separators as they are: I asked for them." So F-7719ab15 is settled in
+  favour of the plan; the code is unchanged. Only the published story text still
+  mentions just whitespace, and updating it is the story owner's call.
+- Ran `pip install -q -e ".[test]" && pytest` in the turn virtualenv: 174 passed.
+
+## Check round after the review change — F-7719ab15 left open, decided by the developer
+The finding came back unchanged. It is left open on purpose: the developer ruled on it
+in the story chat ("Keep the separators as they are: I asked for them."), and the
+approved plan already records the rule as their request. Making the code match the
+story's literal wording would go against that ruling. What remains is outside the
+code: the published story text still describes whitespace-only separators, and only
+the story's owner can update it. No code changed in this round.
