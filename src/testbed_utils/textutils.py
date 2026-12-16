@@ -73,3 +73,13 @@ def reverse_text(text: str) -> str:
     'olleh'
     """
     return text[::-1]
+
+
+def is_palindrome(text: str) -> bool:
+    """Return True if *text* reads the same backwards, ignoring case and spaces.
+
+    >>> is_palindrome("Never odd or even")
+    True
+    """
+    normalized = text.replace(" ", "").casefold()
+    return normalized == normalized[::-1]

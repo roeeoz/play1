@@ -1,4 +1,4 @@
-from testbed_utils.textutils import reverse_text, shout, slugify, truncate, whisper, word_count
+from testbed_utils.textutils import is_palindrome, reverse_text, shout, slugify, truncate, whisper, word_count
 
 
 class TestSlugify:
@@ -59,3 +59,9 @@ class TestWhisper:
 class TestReverseText:
     def test_basic(self):
         assert reverse_text("hello") == "olleh"
+
+
+class TestIsPalindrome:
+    def test_ignores_case_and_spaces(self):
+        assert is_palindrome("Never odd or even")
+        assert not is_palindrome("hello")
