@@ -66,6 +66,15 @@ def whisper(text: str) -> str:
     return text.lower() + "..."
 
 
+def reverse_text(text: str) -> str:
+    """Return *text* with its characters in reverse order.
+
+    >>> reverse_text("hello")
+    'olleh'
+    """
+    return text[::-1]
+
+
 def kebab_case(text: str) -> str:
     """Return *text* lower-cased with its words joined by hyphens.
 
