@@ -50,3 +50,12 @@ def word_count(text: str) -> int:
     4
     """
     return len(text.split())
+
+
+def shout(text: str) -> str:
+    """Return *text* upper-cased with an exclamation mark appended.
+
+    >>> shout("hello")
+    'HELLO!'
+    """
+    return text.upper() + "!"
