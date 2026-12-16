@@ -75,12 +75,38 @@ def test_columns_matched_by_name_fields_stripped_extra_ignored():
 
 
 def test_padded_row_with_quoted_fields():
-    text = HEADER + 't010, 2026-03-03, -45.00, ILS, "groceries", "pizza, beer" \n'
+    text = HEADER + 't010, 2026-03-03, -45.00, ILS, "groceries", "pizza, beer"\n'
     assert parse_text(text) == [
         Transaction(
             "t010", datetime.date(2026, 3, 3), Decimal("-45.00"), "ILS", "groceries", "pizza, beer"
         )
     ]
+
+
+def test_unterminated_quote_after_padding_is_an_error_not_swallowed_rows():
+    text = HEADER + 't1, 2026-03-01, 1, ILS, food, "pizza\nt2, 2026-03-02, 5, ILS, food, x\n'
+    err = parse_error(text)
+    assert err.line == 2
+    assert err.reason.startswith("malformed CSV: ")
+
+
+def test_unterminated_quote_without_padding_is_an_error():
+    err = parse_error(HEADER + 't0,2026-03-01,1,ILS,food,ok\n\nt1,2026-03-01,1,ILS,food,"pizza\n')
+    assert err.line == 4
+    assert err.reason.startswith("malformed CSV: ")
+
+
+@pytest.mark.parametrize("row", ['t1,2026-03-01,1,ILS,food,"pizza" ', 't1,2026-03-01,1,ILS,"food" ,m', 't1,2026-03-01,1,ILS,food,"a"b'])
+def test_text_after_closing_quote_is_an_error(row):
+    err = parse_error(HEADER + row + "\n")
+    assert err.line == 2
+    assert err.reason.startswith("malformed CSV: ")
+
+
+def test_unterminated_quote_in_header_is_line_1():
+    err = parse_error('id,date,amount,currency,category,"memo\n')
+    assert err.line == 1
+    assert err.reason.startswith("malformed CSV: ")
 
 
 # Scenario 3

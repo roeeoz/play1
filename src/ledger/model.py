@@ -54,8 +54,10 @@ def parse_lines(lines: Iterable[str]) -> list[Transaction]:
     naming the physical line the row starts on (a quoted field may span lines).
     """
     # skipinitialspace: a quoted field may follow padding (`a, "b, c"`).
-    reader = csv.reader(lines, skipinitialspace=True)
-    header = next(reader, None)
+    # strict: a quote left open to the end of the input, or text after a
+    # closing quote, is an error instead of silently swallowing later rows.
+    reader = csv.reader(lines, skipinitialspace=True, strict=True)
+    header = _next_record(reader, 1)
     if header is None or _is_blank(header):
         raise LedgerError(1, "missing header")
 
@@ -68,9 +70,11 @@ def parse_lines(lines: Iterable[str]) -> list[Transaction]:
 
     transactions: list[Transaction] = []
     seen: dict[str, int] = {}
-    end = reader.line_num  # last physical line consumed so far
-    for row in reader:
-        line, end = end + 1, reader.line_num  # the row starts right after the last one
+    while True:
+        line = reader.line_num + 1  # the row starts right after the last one
+        row = _next_record(reader, line)
+        if row is None:
+            break
         if _is_blank(row):
             continue
         if len(row) != len(header):
@@ -84,6 +88,14 @@ def parse_lines(lines: Iterable[str]) -> list[Transaction]:
             )
         transactions.append(transaction)
     return transactions
+
+
+def _next_record(reader, line: int) -> list[str] | None:
+    """The reader's next record, or None at the end; malformed CSV is a LedgerError."""
+    try:
+        return next(reader, None)
+    except csv.Error as e:
+        raise LedgerError(line, f"malformed CSV: {e}") from None
 
 
 def _is_blank(row: list[str]) -> bool:
