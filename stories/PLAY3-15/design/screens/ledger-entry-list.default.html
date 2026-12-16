@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="design-viewport" content="1280x800">
+<title>Ledger entry list</title>
+<link rel="stylesheet" href="tokens.css">
+<style>.sr{position:absolute;left:-9999px}
+.c7{display:none}
+#deleted:target ~ main #e-1118{display:none}
+#deleted:target ~ main .c8{display:none}
+#deleted:target ~ main .c7{display:inline}</style>
+</head>
+<body>
+<span id="deleted"></span>
+
+<header class="topbar"><div class="wrap">
+  <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="#0F766E"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><span>Ledger</span></div>
+  <nav class="nav"><span class="current">Entries</span><span>Reports</span></nav>
+  <a class="back" href="index.html">← Screen gallery</a>
+</div></header>
+<main class="wrap">
+  <div class="pagehead"><h1>Entries</h1><p>November 2026 · <span class="c8">8 entries</span><span class="c7">7 entries</span></p></div>
+  <div class="card"><table class="entries">
+  <thead><tr><th>Date</th><th>Memo</th><th>Category</th><th class="num">Amount</th><th><span class="sr">Actions</span></th></tr></thead>
+  <tbody>
+<tr id="e-1124"><td class="date">24 Nov 2026</td><td>Client payment — Levi & Co. invoice 1187</td><td class="cat">Income</td><td class="num pos">+₪18,400.00</td><td class="act"><button class="rowbtn" type="button" data-change="changed">Delete</button></td></tr>
+<tr id="e-1121"><td class="date">21 Nov 2026</td><td>Office rent — December</td><td class="cat">Rent</td><td class="num neg">−₪6,250.00</td><td class="act"><button class="rowbtn" type="button" data-change="changed">Delete</button></td></tr>
+<tr id="e-1118"><td class="date">18 Nov 2026</td><td>Printer toner — Office Depot</td><td class="cat">Office supplies</td><td class="num neg">−₪412.50</td><td class="act"><a class="rowbtn" href="ledger-entry-list.confirm-delete.html" data-change="changed">Delete</a></td></tr>
+<tr id="e-1115"><td class="date">15 Nov 2026</td><td>AWS hosting — October</td><td class="cat">Software</td><td class="num neg">−$186.40</td><td class="act"><button class="rowbtn" type="button" data-change="changed">Delete</button></td></tr>
+<tr id="e-1112"><td class="date">12 Nov 2026</td><td>Train tickets — Haifa client visit</td><td class="cat">Travel</td><td class="num neg">−₪96.00</td><td class="act"><button class="rowbtn" type="button" data-change="changed">Delete</button></td></tr>
+<tr id="e-1109"><td class="date">9 Nov 2026</td><td>Accountant fee — Q3 review</td><td class="cat">Professional fees</td><td class="num neg">−₪1,800.00</td><td class="act"><button class="rowbtn" type="button" data-change="changed">Delete</button></td></tr>
+<tr id="e-1105"><td class="date">5 Nov 2026</td><td>Client payment — Orbit Labs invoice 1179</td><td class="cat">Income</td><td class="num pos">+€2,350.00</td><td class="act"><button class="rowbtn" type="button" data-change="changed">Delete</button></td></tr>
+<tr id="e-1102"><td class="date">2 Nov 2026</td><td>Coffee beans — kitchen</td><td class="cat">Office supplies</td><td class="num neg">−₪138.90</td><td class="act"><button class="rowbtn" type="button" data-change="changed">Delete</button></td></tr>
+  </tbody></table></div>
+  <p class="foot">Amounts in the entry's own currency.</p>
+</main>
+</body></html>
