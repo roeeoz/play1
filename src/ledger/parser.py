@@ -7,7 +7,7 @@ import datetime
 import os
 import re
 from decimal import Decimal
-from typing import Iterable
+from typing import Any, Iterable
 
 from ledger.model import CURRENCIES, LedgerError, Transaction
 
@@ -29,8 +29,8 @@ def parse_lines(lines: Iterable[str]) -> list[Transaction]:
     Raises ``LedgerError`` carrying the physical line number (the header is
     line 1 and blank lines count) of the first row that is not valid.
     """
-    reader = csv.reader(lines)
-    header = next(reader, None)
+    reader = csv.reader(lines, strict=True)
+    header = _next_row(reader, 1)
     if header is None:
         raise LedgerError(1, "missing header")
     names = [name.strip() for name in header]
@@ -45,7 +45,7 @@ def parse_lines(lines: Iterable[str]) -> list[Transaction]:
     first_seen: dict[str, int] = {}
     while True:
         line = reader.line_num + 1
-        row = next(reader, None)
+        row = _next_row(reader, line)
         if row is None:
             return transactions
         if not row or (len(row) == 1 and not row[0].strip()):
@@ -62,6 +62,18 @@ def parse_lines(lines: Iterable[str]) -> list[Transaction]:
             )
         first_seen[transaction.id] = line
         transactions.append(transaction)
+
+
+def _next_row(reader: Any, line: int) -> list[str] | None:
+    """Read the row starting on ``line``, or ``None`` at the end of input.
+
+    The reader is strict, so a quote left open does not swallow the rows
+    after it: it ends the input with an error pointing at the row it opened.
+    """
+    try:
+        return next(reader, None)
+    except csv.Error as exc:
+        raise LedgerError(line, f"malformed CSV: {exc}") from None
 
 
 def _parse_row(row: list[str], width: int, index: dict[str, int]) -> Transaction:

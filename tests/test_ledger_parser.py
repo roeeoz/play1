@@ -156,3 +156,35 @@ def test_parse_lines_matches_parse_csv():
 
     assert parse_lines(io.StringIO(text)) == parse_csv(path)
     assert parse_lines(text.splitlines(keepends=True)) == parse_csv(path)
+
+
+@pytest.mark.parametrize(
+    "rows, line, reason",
+    [
+        (
+            'a,2026-03-01,1.00,ILS,c,"open memo\n\nb,2026-03-02,2.00,ILS,c,m\n',
+            2,
+            "malformed CSV: unexpected end of data",
+        ),
+        (
+            'a,2026-03-01,1.00,ILS,c,m\nb,2026-03-02,2.00,ILS,c,"x"y\n',
+            3,
+            "malformed CSV: ',' expected after '\"'",
+        ),
+    ],
+)
+def test_malformed_quoting_raises_at_the_rows_line(rows, line, reason):
+    with pytest.raises(LedgerError) as info:
+        parse_text(HEADER + rows)
+
+    assert (info.value.line, info.value.reason) == (line, reason)
+
+
+def test_malformed_header_raises_at_line_1():
+    with pytest.raises(LedgerError) as info:
+        parse_text('"id,date,amount,currency,category,memo\n')
+
+    assert (info.value.line, info.value.reason) == (
+        1,
+        "malformed CSV: unexpected end of data",
+    )

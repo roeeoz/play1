@@ -93,6 +93,35 @@ def test_usage_errors_exit_2(args):
     assert result.stderr.strip() != ""
 
 
+def test_file_not_utf8_is_usage_error(tmp_path):
+    path = tmp_path / "latin1.csv"
+    path.write_bytes(b"id,date,amount,currency,category,memo\n\xff\n")
+
+    result = run("report", str(path), "--month", "2026-03")
+
+    assert result.returncode == 2
+    assert result.stdout == ""
+    assert f"cannot read {path}" in result.stderr
+
+
+def test_unclosed_quote_is_data_error(tmp_path):
+    path = tmp_path / "unclosed.csv"
+    path.write_text(
+        "id,date,amount,currency,category,memo\n"
+        'a,2026-03-01,-1.00,ILS,c,"open\n'
+        "b,2026-03-02,-2.00,ILS,c,m\n",
+        encoding="utf-8",
+    )
+
+    result = run("report", str(path), "--month", "2026-03")
+
+    assert result.returncode == 3
+    assert result.stdout == ""
+    assert result.stderr == (
+        f"error: {path}:2: malformed CSV: unexpected end of data\n"
+    )
+
+
 def test_data_error_exits_3():
     result = run("report", BAD_AMOUNT, "--month", "2026-03")
 
