@@ -50,9 +50,11 @@ def parse_csv(path: str | PathLike[str]) -> list[Transaction]:
 def parse_lines(lines: Iterable[str]) -> list[Transaction]:
     """Parse ledger text given as an iterable of lines.
 
-    Raises ``LedgerError`` at the first row that cannot become a transaction.
+    Raises ``LedgerError`` at the first row that cannot become a transaction,
+    naming the physical line the row starts on (a quoted field may span lines).
     """
-    reader = csv.reader(lines)
+    # skipinitialspace: a quoted field may follow padding (`a, "b, c"`).
+    reader = csv.reader(lines, skipinitialspace=True)
     header = next(reader, None)
     if header is None or _is_blank(header):
         raise LedgerError(1, "missing header")
@@ -66,10 +68,11 @@ def parse_lines(lines: Iterable[str]) -> list[Transaction]:
 
     transactions: list[Transaction] = []
     seen: dict[str, int] = {}
+    end = reader.line_num  # last physical line consumed so far
     for row in reader:
+        line, end = end + 1, reader.line_num  # the row starts right after the last one
         if _is_blank(row):
             continue
-        line = reader.line_num
         if len(row) != len(header):
             raise LedgerError(line, f"expected {len(header)} fields, got {len(row)}")
         fields = {name: row[index[name]].strip() for name in COLUMNS}

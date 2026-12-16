@@ -74,6 +74,15 @@ def test_columns_matched_by_name_fields_stripped_extra_ignored():
     ]
 
 
+def test_padded_row_with_quoted_fields():
+    text = HEADER + 't010, 2026-03-03, -45.00, ILS, "groceries", "pizza, beer" \n'
+    assert parse_text(text) == [
+        Transaction(
+            "t010", datetime.date(2026, 3, 3), Decimal("-45.00"), "ILS", "groceries", "pizza, beer"
+        )
+    ]
+
+
 # Scenario 3
 def test_bom_blank_lines_and_quoted_memo():
     transactions = parse_csv(FIXTURES / "bom_blank.csv")
@@ -129,6 +138,24 @@ def test_valid_amount_forms():
 def test_line_numbers_count_blank_lines():
     err = parse_error(HEADER + "\n   \nt1,2026-03-01,abc,ILS,c,\n")
     assert err.line == 4
+
+
+def test_bad_row_after_multiline_memo_reports_its_own_start_line():
+    text = HEADER + 't1,2026-03-01,1,ILS,food,"first\nsecond"\n\nt2,2026-03-02,abc,ILS,food,"a\nb"\n'
+    err = parse_error(text)
+    assert (err.line, err.reason) == (5, "amount 'abc' is not a number")
+
+
+def test_multiline_memo_row_is_reported_at_its_first_line():
+    err = parse_error(HEADER + 't1,2026-03-01,abc,ILS,food,"first\nsecond"\n')
+    assert err.line == 2
+
+
+def test_duplicate_id_line_numbers_with_multiline_memo():
+    text = HEADER + 't1,2026-03-01,1,ILS,c,"a\nb"\nt1,2026-03-02,2,ILS,c,\n'
+    err = parse_error(text)
+    assert err.line == 4
+    assert err.reason == "duplicate id 't1' (first seen on line 2)"
 
 
 def test_parsing_stops_at_first_bad_row():
