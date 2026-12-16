@@ -64,3 +64,6 @@ class TestReverseText:
 class TestCountVowels:
     def test_counts_upper_and_lower_case(self):
         assert count_vowels("Hello WORLD, AEIOU aeiou!") == 13
+
+    def test_empty(self):
+        assert count_vowels("") == 0
