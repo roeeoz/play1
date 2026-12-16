@@ -50,3 +50,8 @@ def word_count(text: str) -> int:
     4
     """
     return len(text.split())
+
+
+def whisper(text: str) -> str:
+    """Return *text* in lower case followed by three dots."""
+    return text.lower() + "..."
