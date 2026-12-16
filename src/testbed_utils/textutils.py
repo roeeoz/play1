@@ -56,13 +56,13 @@ def word_count(text: str) -> int:
 def headline(text: str) -> str:
     """Return *text* in title case.
 
-    Each whitespace-separated word gets an upper-case first character and
+    Each whitespace-separated word gets a title-case first character and
     lower-case rest; whitespace is kept exactly as given.
 
     >>> headline("they're  big WORLD")
     "They're  Big World"
     """
-    return _WORD_RE.sub(lambda m: m[0][:1].upper() + m[0][1:].lower(), text)
+    return _WORD_RE.sub(lambda m: m[0].capitalize(), text)
 
 
 def shout(text: str) -> str:
