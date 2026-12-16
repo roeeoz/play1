@@ -41,3 +41,7 @@ The repository has no linter or formatter configured (`.factory/testing.md`), so
 ## Continued build (no new request)
 - Nothing new was asked, and nothing was left uncommitted. I re-ran the gate at
   `1227c70`: `pytest` 175 passed, and `doctest` on the module passed. No code changes.
+
+## Requested change (story chat): "a b"
+- As asked in the story chat, I added `assert title_words("a b") == "A B"` to the
+  existing test function. It covers single-letter words. `pytest`: 175 passed.
