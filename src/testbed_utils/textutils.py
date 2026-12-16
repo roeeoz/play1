@@ -52,6 +52,15 @@ def word_count(text: str) -> int:
     return len(text.split())
 
 
+def shout(text: str) -> str:
+    """Return *text* upper-cased with an exclamation mark appended.
+
+    >>> shout("hello")
+    'HELLO!'
+    """
+    return text.upper() + "!"
+
+
 def whisper(text: str) -> str:
     """Return *text* in lower case followed by three dots."""
     return text.lower() + "..."
