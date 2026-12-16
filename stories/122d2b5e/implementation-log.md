@@ -54,3 +54,18 @@ outside the plan folder changed.
   approved in the plan. The person who merges decides, as described in round 2:
   keep it and update the story, or remove the `.replace` call and the four
   hyphen tests.
+
+## Round 4: a request from the story chat
+- Added `test_digits_stay` (`slug_case_pe("A1 b2") == "a1_b2"`) to
+  `tests/test_slug_case_pe.py`, as asked; nothing else changed. Commit
+  `122d2b5e: add test_digits_stay`.
+  `pip install -q -e ".[test]" && pytest` → `184 passed`.
+- F-e704e897 (hyphen splitting beyond the story) stays open for the person who
+  merges, as described in rounds 2 and 3.
+
+## Round 5
+- F-e704e897 came back unchanged and is still left open; the code is unchanged.
+  Hyphen splitting was asked for and approved by the developer in the plan.
+  The person who merges decides whether to keep it (and update the story) or
+  remove it (drop `.replace("-", " ")` and the four hyphen tests), as described
+  in round 2.
