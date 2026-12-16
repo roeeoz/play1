@@ -22,9 +22,12 @@ def title_words(text: str) -> str:
     ``"(hello"`` becomes ``"(Hello"`` and ``"2nd"`` becomes ``"2Nd"``; a word
     with no letters, such as ``"42"``, is left unchanged. Only that one letter
     changes: every other character keeps its case (unlike :meth:`str.title`).
-    Whitespace is kept exactly as written.
+    Whitespace is kept exactly as written, and empty *text* is returned
+    unchanged.
 
     >>> title_words("hello (big)  2nd world")
     'Hello (Big)  2Nd World'
     """
+    if not text:
+        return text
     return _WORD_RE.sub(lambda m: _cap_first_letter(m.group(0)), text)
