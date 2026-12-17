@@ -1,0 +1,9 @@
+{
+  "storyId": "cb1a61ff-77e9-42fe-b480-fd446d64a216",
+  "storyKey": "cb1a61ff",
+  "title": "e2e-azure build with the new token",
+  "decisionId": "39c2679e-9451-4db3-81f2-3cc2d95a5dcc",
+  "actor": "auto-mode",
+  "approvedAt": "2026-12-17T08:32:45Z",
+  "planHeadSha": "ac0f5500ff0515ade4b2e8af4382b4283b8f8012"
+}
