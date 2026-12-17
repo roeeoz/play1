@@ -1,0 +1,9 @@
+{
+  "storyId": "ea093d14-547a-4ff6-b7b1-4920001117a0",
+  "storyKey": "ECOLD-1",
+  "title": "e2e-coldstart: the greeting page says Good afternoon",
+  "decisionId": "19df0504-e648-4ab8-992a-d7215a7b3d93",
+  "actor": "Ally PO \u0026 DEV",
+  "approvedAt": "2026-12-17T16:06:39Z",
+  "planHeadSha": "a9b8a7c50ba5ad3c92a0eb4c077d51c981219310"
+}
