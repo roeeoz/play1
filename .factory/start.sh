@@ -31,7 +31,9 @@ if ! answers http://localhost:3000/; then
 fi
 wait_for web-hello http://localhost:3000/ "$pid"
 
-# guestbook: its own virtualenv in .venv (git-ignored), reinstalled when
+# guestbook: hot reload only (--reload), never --debug: that would also turn on
+# the Werkzeug interactive debugger and its /console on the preview address.
+# Its own virtualenv in .venv (git-ignored), reinstalled when
 # pyproject.toml changes. The SQLite file goes to instance/ (git-ignored).
 if [ ! .venv/.installed -nt pyproject.toml ]; then
   echo "== guestbook: pip install -e . into .venv"
@@ -42,7 +44,7 @@ fi
 pid=""
 if ! answers http://localhost:5000/api/guestbook/entries; then
   echo "== guestbook: flask run on :5000"
-  .venv/bin/flask --app guestbook.app:create_app run --host localhost --port 5000 --debug &
+  .venv/bin/flask --app guestbook.app:create_app run --host localhost --port 5000 --reload &
   pid=$!
 fi
 wait_for guestbook http://localhost:5000/api/guestbook/entries "$pid"
