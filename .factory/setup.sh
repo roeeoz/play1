@@ -11,4 +11,4 @@ else
   printf '#!/bin/sh\necho greeting-tool 1\n' > "$tool"
   chmod +x "$tool"
 fi
-echo "greeting setup version 1"
+echo "greeting setup version 2"
