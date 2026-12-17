@@ -19,7 +19,7 @@ def test_the_page_shows_the_greeting():
             except OSError:
                 time.sleep(0.1)
         assert server.poll() is None, "port 5173 is taken: another server answered"
-        assert f"<h1>{(PAGE / 'greeting.txt').read_text().strip()}</h1>" in page
+        assert "<h1>Good morning</h1>" in page
     finally:
         server.terminate()
         server.wait()
