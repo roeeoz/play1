@@ -14,6 +14,12 @@ In the Halo chat, the developer also asked for the preview:
 - prove that it starts;
 - report the Start script line to save in Settings → Environment.
 
+The developer then settled two points:
+
+- `.factory/start.sh` also starts this story's greeting page, on its own port, beside the guestbook, so the
+  preview shows the greeting.
+- The project stays on the **default** Start script line. There is no custom line to save.
+
 Facts checked in the workspace:
 
 - **Repositories.** `/workspace` holds exactly one repository checkout, `play1-79db628f23` (`roeeoz/play1`),
@@ -82,43 +88,97 @@ The plan folder `stories/c51f6616/` is the platform's story record and is not pa
 
 ### New: `.factory/start.sh` (executable, LF line endings)
 
-The script starts the project's system, the guestbook API. It does not depend on this story's files.
+The script starts two servers side by side:
+
+- the project's system, the guestbook API;
+- this story's greeting page, on its own fixed port, 8000.
 
 ```bash
 #!/usr/bin/env bash
-# Preview start: install play1 and serve the guestbook API on $PORT (default 5000).
+# Preview start for play1:
+#   - guestbook API on $PORT (default 5000)
+#   - QA-20261218-S1 greeting page on port 8000
 set -euo pipefail
 cd "$(dirname "$0")/.."                 # repo root, whatever the caller's directory
 python3 -m pip install -q -e .          # the repo's documented install (pyproject.toml)
-exec python3 -m flask --app 'guestbook.app:create_app()' run --host 0.0.0.0 --port "${PORT:-5000}"
+
+pids=()
+stop() {                                # stop only this script's own two servers
+  trap - EXIT INT TERM
+  kill "${pids[@]}" 2>/dev/null || true
+  wait 2>/dev/null || true
+}
+trap stop EXIT
+trap 'exit 143' TERM
+trap 'exit 130' INT
+
+PORT=8000 python3 qa/qa_20261218_s1_web.py & pids+=("$!")
+python3 -m flask --app 'guestbook.app:create_app()' run --host 0.0.0.0 --port "${PORT:-5000}" & pids+=("$!")
+wait -n                                 # returns as soon as either server stops; set -e then exits → stop
 ```
 
-- **Foreground process.** `exec` hands the process to the server, so stopping the script stops the server.
-- **Port.** The default is 5000, the port the README documents. `$PORT` overrides it.
-- **Bind address.** The server binds `0.0.0.0` so the preview can reach it from outside the process.
-- **What the preview shows.** It is a JSON API, so `/` returns 404. The page to open is `/api/guestbook/entries`.
-- **Start script line for Settings → Environment:**
-  `for s in /workspace/*/.factory/start.sh; do bash "$s" & done; wait`
-  - The line starts every repository's start script, so it covers "each repository".
-  - It does not depend on the hashed checkout folder name.
-  - Today the workspace has one repository, so the line runs exactly one script.
+- **Ports.**
+  - The guestbook keeps `$PORT` (default 5000, the port the README documents).
+  - The greeting page always runs on 8000, the story's default port. `PORT=8000` is set for that one command
+    only, so the story's module stays unchanged.
+  - There is no extra configuration variable.
+- **Shutdown.** The script runs in the foreground and records its two server PIDs.
+  - It stops when either server exits, or on `TERM` or Ctrl-C.
+  - Either way, the `EXIT` trap kills **only those two PIDs**.
+  - It does not use `kill 0`, so it never signals the supervisor or the caller's shell.
+  - `flask run` without debug runs without the reloader, so each PID is the whole server.
+- **Guestbook launch, checked in the code.**
+  - `create_app(db_path: str | None = None)` in `src/guestbook/app.py` has no required argument.
+  - Its database path falls back to `GUESTBOOK_DB_PATH`, then `instance/guestbook.sqlite3` relative to the
+    working directory. The script `cd`s to the repo root, and `init_db` creates the folder.
+- **Workspace side effects.** `pip install -e .` needs the package index on each start, which is
+  the repo's documented install. Its artefacts are git-ignored, so they never reach the diff:
+  - `*.egg-info/` (`.gitignore:24`);
+  - `build/` (`.gitignore:11`);
+  - `instance/` (`.gitignore:65`).
+- **Bind address.** Both servers bind all interfaces (`0.0.0.0` / `""`).
+- **Preview URLs.**
+  - Greeting: `http://<host>:8000/`.
+  - Guestbook: `http://<host>:5000/api/guestbook/entries`. The guestbook has no route at `/`.
+- **Start script line.** The project keeps the **default** Start script line, as the developer ruled. Nothing
+  is saved in Settings → Environment.
+  - **Assumption, stated plainly:** the default line runs each repository's `.factory/start.sh`. Its exact text is
+    not recorded in this repository.
+  - The script works from any directory, run as `bash .factory/start.sh` or `./.factory/start.sh`.
+- **Open point (asked of the developer):** does the default preview show port 8000? If the preview only
+  shows the port it passes in `$PORT`, it will show the guestbook, not the greeting. Nothing in the repository
+  says which ports the preview exposes.
 
 ## Verification
 
-1. **Acceptance (2).** Run `pip install -e ".[test]" && pytest` from the repo root.
-   - The whole suite must pass.
-   - `pytest tests/test_qa_20261218_s1_web.py` must pass.
+1. **Acceptance (2).** From the repo root, run `pip install -e ".[test]" && pytest`.
+   - The whole suite passes.
+   - `pytest tests/test_qa_20261218_s1_web.py` passes.
 2. **Acceptance (1), by hand.**
    - Run `PORT=8123 python3 qa/qa_20261218_s1_web.py &`.
-   - `curl -i http://127.0.0.1:8123/` must show 200, `text/html` and the greeting.
+   - `curl -i http://127.0.0.1:8123/` shows 200, `text/html` and the greeting.
    - Stop the server.
-   - Repeat once without `PORT` on port 8000.
-3. **The preview starts.** From `/workspace`, run the Start script line in the background.
-   - Poll `curl -fsS http://127.0.0.1:5000/api/guestbook/entries` for up to about 30 s; it must return 200 with a JSON array.
-   - Stop the processes.
-   - Repeat with `PORT=8124` and check port 8124.
-   - If the install fails or `python3` is missing, end with `environment: <what is missing>`.
-4. **Report.** Record the commands and their output in `implementation-log.md`, and put the proof and the Start
-   script line in the final reply.
-5. **Scope.** `git diff --stat main...HEAD` must list only the three new files and the plan folder
+   - Repeat once without `PORT`, on port 8000.
+3. **The start script starts both servers.** Run the script in its own process group, so the test cannot touch
+   the build's shell. Do this twice:
+   - from `/workspace`: `setsid bash play1-79db628f23/.factory/start.sh &`;
+   - from the repo root: `setsid bash .factory/start.sh &`.
+
+   Each time:
+   - Poll for up to about 30 s until both servers answer:
+     - `curl -fsS http://127.0.0.1:5000/api/guestbook/entries` returns 200 and a JSON array;
+     - `curl -fsS http://127.0.0.1:8000/` returns 200 and `Hello from QA-20261218-S1`.
+   - Send `TERM` to the script's PID.
+   - Confirm that ports 5000 and 8000 are free afterwards: `curl` fails on both.
+   - Confirm that the build's shell is still running.
+
+   If the install fails or `python3` is missing, end with `environment: <what is missing>`.
+4. **Report.**
+   - Record the commands and their output in `implementation-log.md`.
+   - The final reply gives:
+     - the proof from step 3;
+     - the two URLs;
+     - that the default Start script line is kept, with the assumption above stated;
+     - that this proves the script inside the pod, not what the hosted preview displays.
+5. **Scope.** `git diff --stat main...HEAD` lists only the three new files and the plan folder
    `stories/c51f6616/`. No existing file is modified.
