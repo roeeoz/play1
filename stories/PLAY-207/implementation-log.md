@@ -24,3 +24,21 @@ None.
   - **What the merger needs to decide:** either waive PLAY-G1 for this story, or send it back with a changed scope. For example, the helper could go in `src/testbed_utils/`, the test in `tests/`, and `qa/` would be dropped.
   - **Same root cause:** because of `testpaths = ["tests"]`, CI does not collect the new test, as noted above.
 - No code changed in this round.
+
+## Follow-up: docstring sentence (requested in the story chat)
+- **What was asked:** in the Halo story chat, a person asked for one sentence in the `reverse_words` docstring saying that runs of whitespace collapse to a single space, and nothing else changed.
+- **What I did:** I added "Runs of whitespace in *text* collapse to a single space in the result." to `qa/qa_20261218_s2_reverse.py`. No other line changed.
+- **Commit:** `PLAY-207: document whitespace collapsing in reverse_words docstring`.
+- **Checks:**
+  - `pytest qa/test_qa_20261218_s2_reverse.py`: 3 passed.
+  - `python -m doctest qa/qa_20261218_s2_reverse.py`: passes.
+  - A manual check of `reverse_words('a   b\t c')` returns `'c b a'`, which matches the new sentence.
+- **Still open:** PLAY-G1 (layout gate), as described above.
+
+## Check round 2: same conflict, still left for the merger
+- **PLAY-G1 and PLAY-G1-test (repo-gate, blockers) and F-2804b77f (review, note):** these are the same layout-rule conflict described under check round 1.
+  - The gate now reports the module and the test as separate findings.
+  - **What I did:** I **left the files in `qa/`**. The story names those exact paths and says to change no other file.
+  - **Why:** moving the files under `src/`/`tests/` changes the approved scope. Exempting `qa/` changes the gate. Both are a person's decision, not this build's, and both findings are marked not resolvable by the build.
+- **What the merger needs to do:** waive PLAY-G1 for this story, or send the story back with a new scope.
+- No code changed in this round.
