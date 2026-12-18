@@ -37,3 +37,30 @@ def test_get_root_returns_200_with_greeting():
         server.shutdown()
         server.server_close()
         thread.join(timeout=5)
+
+
+def test_main_listens_on_port_env_default_8000(monkeypatch):
+    module = load_module()
+    calls = []
+
+    class FakeServer:
+        def __init__(self, address, handler):
+            calls.append((address, handler))
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+        def serve_forever(self):
+            pass
+
+    monkeypatch.setattr(module.http.server, "HTTPServer", FakeServer)
+
+    monkeypatch.setenv("PORT", "8123")
+    module.main()
+    monkeypatch.delenv("PORT", raising=False)
+    module.main()
+
+    assert calls == [(("", 8123), module.Handler), (("", 8000), module.Handler)]
