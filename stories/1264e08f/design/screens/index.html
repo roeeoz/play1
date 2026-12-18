@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Greeting settings · screen set</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  main { max-width: 960px; margin: 0 auto; padding: var(--s6); }
+  h1 { font-size: 26px; margin: 0 0 var(--s2); }
+  .intro { color: var(--ink-soft); margin: 0 0 var(--s6); }
+  section { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s5); margin-bottom: var(--s5); }
+  h2 { margin: 0 0 var(--s1); font-size: 20px; }
+  h2 .n { color: var(--teal); margin-right: var(--s2); }
+  .tag { font-size: 13px; color: var(--ink-soft); margin: 0 0 var(--s4); }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: var(--s2) var(--s3); border-top: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 13px; color: var(--ink-soft); font-weight: 600; border-top: 0; }
+  h3 { font-size: 16px; margin: 0 0 var(--s2); }
+  ul { padding-left: 20px; margin: 0; font-size: 15px; } li { margin-bottom: var(--s2); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Greeting settings — screen set</h1>
+  <p class="intro">Every state of the one new screen, drawn from the approved Concept A (Focused card) for desktop 1280×800 on the 12-column grid (24 px gutter, 32 px margin), the only device the structure names.</p>
+  <section>
+    <h2><span class="n">01</span>Greeting settings</h2>
+    <p class="tag">New screen · desktop</p>
+    <table>
+      <tr><th>State</th><th>What it shows</th><th>Desktop</th></tr>
+      <tr><td>default</td><td>Name typed (“Dana Levi”), English picked, not saved yet</td><td><a href="greeting-settings.default.html">greeting-settings.default</a></td></tr>
+      <tr><td>empty</td><td>First visit: name blank, no language picked, “Save settings” disabled</td><td><a href="greeting-settings.empty.html">greeting-settings.empty</a></td></tr>
+      <tr><td>saved</td><td>“Settings saved.” banner at the top of the card, values kept</td><td><a href="greeting-settings.saved.html">greeting-settings.saved</a></td></tr>
+    </table>
+  </section>
+  <section>
+    <h3>Choices made in this design</h3>
+    <ul>
+      <li>The card spans grid columns 4–9 of the desktop 12-column grid, centred, since play1 has no screen shell to join.</li>
+      <li>Empty state: no language is preselected and “Save settings” stays disabled (grey) until a name is typed and a language picked (structure open branch 1). The field shows the placeholder “e.g. Dana Levi”.</li>
+      <li>No blank-name error, saving or failed state is drawn: the inventory names none.</li>
+      <li>The screen stays in English, left to right, whichever language is picked (open branch 2).</li>
+      <li>“Save settings” is the brand primary: teal #0F766E, white text, full width of the card.</li>
+      <li>System font stack; the checkout holds no font files, so none is embedded.</li>
+      <li>“← All screens” at the top of each page is gallery navigation only, not part of the screen.</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>
