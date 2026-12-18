@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="design-viewport" content="1280x800">
+<title>Greeting settings (saved)</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  main { min-height: calc(100vh - 48px); display: flex; align-items: center; justify-content: center; padding: var(--s6); }
+  .card { width: 480px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: var(--s7) var(--s7) var(--s6); box-shadow: 0 2px 8px rgba(31,41,51,.06); }
+  h1 { margin: 0 0 var(--s6); font-size: 28px; line-height: 1.25; text-align: center; }
+  .saved { display: flex; gap: var(--s3); align-items: flex-start; background: var(--teal-tint); border: 1px solid #A7D3CF; border-radius: var(--radius); padding: var(--s3) var(--s4); margin: 0 0 var(--s5); font-size: 15px; }
+  .saved svg { flex: none; margin-top: 2px; }
+  .field { margin-bottom: var(--s5); }
+  label.top, legend { display: block; font-weight: 600; font-size: 15px; margin-bottom: var(--s2); padding: 0; }
+  fieldset { border: 0; margin: 0 0 var(--s6); padding: 0; }
+  .radio { display: flex; align-items: center; gap: var(--s3); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s3) var(--s4); margin-bottom: var(--s2); cursor: pointer; }
+  .radio input { accent-color: var(--teal); width: 18px; height: 18px; margin: 0; }
+  .radio:has(input:checked) { border-color: var(--teal); background: var(--teal-tint); }
+  .btn-primary { display: block; width: 100%; }
+</style>
+</head>
+<body data-change="new">
+<nav class="proto-back"><a href="index.html">← Back to the flow</a></nav>
+<main>
+  <form class="card">
+    <h1>Greeting settings</h1>
+    <div class="saved" role="status"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#0F766E"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Settings saved.</strong> Your greeting now uses “Dana Levi” in English.</span></div>
+    <div class="field">
+      <label class="top" for="name">Display name</label>
+      <input type="text" id="name" name="name" value="Dana Levi">
+    </div>
+    <fieldset>
+      <legend>Greeting language</legend>
+      <label class="radio"><input type="radio" name="lang" value="en" checked> English</label>
+      <label class="radio"><input type="radio" name="lang" value="he"> Hebrew</label>
+    </fieldset>
+    <a class="btn-primary" href="greeting-settings.saved.html">Save</a>
+  </form>
+</main>
+</body>
+</html>
