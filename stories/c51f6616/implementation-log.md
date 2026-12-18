@@ -86,3 +86,30 @@ A first build turn did this work but did not commit it, so the work was discarde
 - **PLAY-G1 and F-93de969d: still open, for the same reasons as in round 1 (see above).**
   - The story requires the path `qa/qa_20261218_s1_web.py`. Only a person can waive the layout gate's rule 1 or decide to move the file against the story.
   - `.factory/start.sh` was asked for in chat and approved in the plan. Whether it belongs in this merge request is for the person who merges.
+
+## Change requested in the story chat
+
+- **Request:** add a short line under the heading, a `<p>` saying "Served from the story preview", and keep the test in step.
+- **Page:** `render_page()` now emits `<p>Served from the story preview</p>` right after the `<h1>`.
+- **Tests:**
+  - New `test_render_page_has_preview_line_under_heading` checks that the `<p>` comes directly after the heading.
+  - The HTTP test of `GET /` now also checks the line.
+- **Ran:** `pytest` gave 178 passed; the story's test file gave 4 passed.
+  - With `PORT=8124`, `GET /` returned 200, with the `<p>` under the `<h1>`.
+- **Still open:** PLAY-G1 and F-93de969d, as described above.
+
+## Round 3 — the factory's findings (no code change)
+
+All three open findings ask a person to decide. None is a defect I could fix without overriding the story, the approved plan or the developer's chat request, so I left them as they are.
+
+- **F-8399d2e1 (the "Served from the story preview" line): kept.**
+  - The developer asked for this exact line in the Halo story chat while the merge request waited on review ("Please add one short line under the heading: a `<p>` that says 'Served from the story preview'. Keep the test in step."). That request changes what was approved, so it stands, even though `plan.md` predates it.
+  - The reviewer notes that the text is not accurate when the module runs on its own, outside the preview. I kept the wording as the developer gave it.
+  - The person who merges can confirm the line or ask to reword or drop it.
+- **PLAY-G1 (layout gate): still open.**
+  - The story names the path `qa/qa_20261218_s1_web.py`, so moving the file under `src/` would break the story.
+  - A person decides one of two things: waive rule 1 for this merge request, or move the file against the story. Neither the gate nor this session can grant the waiver.
+  - I did not suppress the gate or weaken its check.
+- **F-93de969d (`.factory/start.sh` is outside the story): kept.**
+  - The developer asked for it in chat, and the approved plan records it as a departure.
+  - Whoever merges decides whether it belongs in this merge request or in a story of its own.
