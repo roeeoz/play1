@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greeting history · Screens</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  body { background: var(--surface); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: var(--s5); }
+  .wrap h1 { text-align: left; margin-bottom: var(--s2); }
+  .intro { color: var(--ink-muted); margin: 0 0 var(--s5); }
+  h2 { font-size: 20px; margin: 0 0 var(--s2); }
+  .lede { margin: 0 0 var(--s3); color: var(--ink-muted); }
+  .states { list-style: none; padding: 0; margin: 0 0 var(--s5); display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s3); }
+  .states a { display: block; border: 1px solid var(--line); border-radius: var(--r); padding: var(--s3); text-decoration: none; color: var(--ink); background: var(--bg); height: 100%; }
+  .states a:hover { border-color: var(--teal); }
+  .states b { display: block; color: var(--teal); }
+  .states span { font-size: 14px; color: var(--ink-muted); }
+  h3 { font-size: 16px; margin: 0 0 var(--s2); }
+  .notes { font-size: 14px; padding-left: 18px; }
+  .notes li { margin-bottom: var(--s2); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Greeting history · Screens</h1>
+  <p class="intro">Every state of the one new screen, drawn from the chosen concept B (Timeline). Desktop only, 1280×800, on the m grid: 12 columns, 24 gutter, 32 margin, content on columns 4–9.</p>
+
+  <h2>01 Greeting history</h2>
+  <p class="lede">New screen: the last 5 greetings shown, newest first.</p>
+  <ul class="states">
+    <li><a href="greeting-history.default.html"><b>default</b><span>5 greetings, newest first, each with its time</span></a></li>
+    <li><a href="greeting-history.loading.html"><b>loading</b><span>Skeleton cards on the timeline where the greetings will be</span></a></li>
+    <li><a href="greeting-history.empty.html"><b>empty</b><span>No greeting shown yet</span></a></li>
+    <li><a href="greeting-history.error.html"><b>error</b><span>The history could not be read</span></a></li>
+  </ul>
+
+  <h3>Choices made in this set</h3>
+  <ul class="notes">
+    <li>The layout, cards, type and palette come from prototype concept B, unchanged. The fonts are the system stack: play1 ships no font.</li>
+    <li>No page has a back link, header or menu. play1 has no app shell, and the journey starts by opening this page directly (approved structure).</li>
+    <li>The empty and error states use text only, with no button. The inventory names no control. Empty says how greetings get there (run a greeting script). Error names the cause and the way out (reload the page). A "Try again" button would be a new control, so it is left for the designer to ask for.</li>
+    <li>Loading shows 5 skeleton cards on the timeline, the most the list can hold, plus a status message for screen readers.</li>
+    <li>The empty state names <code>qa/s3-hello.sh</code> as an example, because it is a real greeting script in the repo.</li>
+  </ul>
+</div>
+</body>
+</html>
