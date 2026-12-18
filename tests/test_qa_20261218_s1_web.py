@@ -20,6 +20,11 @@ def test_render_page_contains_greeting():
     assert GREETING in load_module().render_page()
 
 
+def test_render_page_has_preview_line_under_heading():
+    page = load_module().render_page()
+    assert f"<h1>{GREETING}</h1>\n<p>Served from the story preview</p>" in page
+
+
 def test_get_root_returns_200_with_greeting():
     module = load_module()
     server = http.server.HTTPServer(("127.0.0.1", 0), module.Handler)
@@ -33,6 +38,7 @@ def test_get_root_returns_200_with_greeting():
             assert response.headers["Content-Type"].startswith("text/html")
             assert int(response.headers["Content-Length"]) == len(body.encode("utf-8"))
         assert GREETING in body
+        assert "<p>Served from the story preview</p>" in body
     finally:
         server.shutdown()
         server.server_close()

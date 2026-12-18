@@ -20,6 +20,7 @@ def render_page() -> str:
         "</head>\n"
         "<body>\n"
         f"<h1>{GREETING}</h1>\n"
+        "<p>Served from the story preview</p>\n"
         "</body>\n"
         "</html>\n"
     )
