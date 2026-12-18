@@ -16,6 +16,13 @@
       "actor": "Ally PO \u0026 DEV",
       "approvedAt": "2026-12-18T12:08:41.71139Z",
       "headSha": "c87d0806576a90c242a26a31ee787fd3ed04a5c5"
+    },
+    {
+      "step": "screens",
+      "decisionId": "794a2891-bef0-43dc-ad8b-113989a55b0b",
+      "actor": "Ally PO \u0026 DEV",
+      "approvedAt": "2026-12-18T12:11:53.43695Z",
+      "headSha": "f887ff3f8274433898abeec4c11c95246d3ab865"
     }
   ]
 }
