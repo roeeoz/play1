@@ -1,0 +1,9 @@
+{
+  "storyId": "1cb10b23-6f7c-472a-ab30-0a590d7ae4f1",
+  "storyKey": "PLAY-207",
+  "title": "QA-20261218-S2 reverse_words() in qa/",
+  "decisionId": "24a22b0d-8abc-4d3b-9b56-06e1632244e1",
+  "actor": "Ally PO \u0026 DEV",
+  "approvedAt": "2026-12-18T12:00:46Z",
+  "planHeadSha": "c65e5d8a7816eb6370eb97b90db626b0af35033d"
+}
