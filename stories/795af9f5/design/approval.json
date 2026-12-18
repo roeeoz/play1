@@ -1,0 +1,14 @@
+{
+  "storyId": "795af9f5-d2f4-4335-b649-f9e5031507f1",
+  "storyKey": "795af9f5",
+  "title": "QA-20261218-S4 design: a greeting history list (argo)",
+  "approvals": [
+    {
+      "step": "structure",
+      "decisionId": "bd07b310-c059-4a54-8df2-b935e58c81b0",
+      "actor": "Ally PO \u0026 DEV",
+      "approvedAt": "2026-12-18T12:00:15.630663Z",
+      "headSha": "0e7088ab5e69cf4cd510f0ba964c5aafced7fc0a"
+    }
+  ]
+}
