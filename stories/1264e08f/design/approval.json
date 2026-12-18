@@ -1,0 +1,14 @@
+{
+  "storyId": "1264e08f-f54d-44a3-a57c-5dbab7ce79bc",
+  "storyKey": "1264e08f",
+  "title": "QA-20261218-S4 design: a greeting settings screen (sandbox)",
+  "approvals": [
+    {
+      "step": "structure",
+      "decisionId": "f27b13ef-b910-4a4e-9b9c-bc453db26def",
+      "actor": "Ally PO \u0026 DEV",
+      "approvedAt": "2026-12-18T12:00:03.379797Z",
+      "headSha": "df9fbbe011874c991996019d76daa11649a21e7f"
+    }
+  ]
+}
