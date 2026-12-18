@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept B · Timeline</title>
+<meta name="description" content="narrow centred timeline of large greeting cards">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  :root { --s: 0.15; }
+  @media (min-width: 900px) { :root { --s: 0.18; } }
+  @media (min-width: 1000px) { :root { --s: 0.24; } }
+  @media (min-width: 1100px) { :root { --s: 0.32; } }
+  @media (min-width: 1300px) { :root { --s: 0.42; } }
+  @media (min-width: 1600px) { :root { --s: 0.5; } }
+  @media (min-width: 2000px) { :root { --s: 0.75; } }
+  @media (min-width: 2400px) { :root { --s: 0.95; } }
+  body { background: var(--surface); }
+  .layout { display: flex; min-height: 100vh; }
+  .flow { flex: 1; min-width: 0; padding: var(--s5); }
+  .flow h1 { margin-bottom: var(--s2); }
+  .intro { color: var(--ink-muted); margin: 0 0 var(--s5); max-width: 70ch; }
+  .row { display: flex; align-items: flex-start; gap: var(--s3); }
+  .start { margin-top: calc(28px + var(--s) * 400px - 32px); border: 2px solid var(--ink-muted); border-radius: 999px; padding: 8px 16px; font-size: 14px; color: var(--ink-muted); background: var(--bg); width: 140px; flex: none; text-align: center; }
+  .arrow { margin-top: calc(28px + var(--s) * 400px - 40px); display: flex; flex-direction: column; align-items: center; width: 100px; flex: none; }
+  .arrow span { font-size: 13px; color: var(--teal); text-align: center; margin-bottom: 4px; }
+  .step-no { font-size: 13px; font-weight: 600; color: var(--ink-muted); height: 20px; margin-bottom: 8px; }
+  .thumb { width: calc(1280px * var(--s)); height: calc(800px * var(--s)); overflow: hidden; border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 2px 8px rgba(31,41,51,.08); display: block; }
+  .thumb iframe { width: 1280px; height: 800px; border: 0; transform: scale(var(--s)); transform-origin: 0 0; pointer-events: none; }
+  .name { display: inline-block; margin-top: var(--s2); font-weight: 600; color: var(--teal); }
+  .sizes { margin-top: var(--s5); font-size: 14px; color: var(--ink-muted); }
+  aside { flex: none; border-left: 1px solid var(--line); background: var(--bg); }
+  aside details { height: 100%; }
+  aside details[open] { width: 340px; padding: var(--s4); }
+  aside summary { cursor: pointer; font-weight: 650; color: var(--ink); }
+  aside details:not([open]) summary { writing-mode: vertical-rl; padding: var(--s3) var(--s2); }
+  aside ul { padding-left: 18px; font-size: 14px; }
+  aside li { margin-bottom: var(--s2); }
+  @media (max-width: 700px) {
+    .layout { flex-direction: column; }
+    aside { border-left: 0; border-top: 1px solid var(--line); }
+    aside details[open] { width: auto; }
+    aside details:not([open]) summary { writing-mode: horizontal-tb; }
+    .row { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <div class="flow">
+    <h1>Concept B · Timeline</h1>
+    <p class="intro">The greeting history as a short vertical timeline: each greeting is a card with large text and the time under it, and the newest greeting is a filled dot at the top.</p>
+    <div class="row">
+      <div class="start">Developer opens the greeting history</div>
+      <div class="arrow" aria-hidden="true">
+        <span>Opens the page directly</span>
+        <svg width="100" height="14" viewBox="0 0 100 14"><path d="M2 7 H88" stroke="#0F766E" stroke-width="2" fill="none"/><path d="M86 1 L98 7 L86 13 Z" fill="#0F766E"/></svg>
+      </div>
+      <div>
+        <div class="step-no">01</div>
+        <a class="thumb" href="greeting-history.html"><iframe src="greeting-history.html" title="Greeting history"></iframe></a>
+        <a class="name" href="greeting-history.html">Greeting history</a>
+      </div>
+    </div>
+    <p class="sizes">Shown at desktop 1280×800, the only device in the approved structure (internal system, desktop only).</p>
+  </div>
+  <aside><details open><summary>Choices made in this prototype</summary>
+    <ul>
+      <li><b>Direction: Timeline.</b> The 5 greetings sit in a narrow centred column of cards along a timeline line. The greeting text leads, and the time sits under it. The newest greeting has a filled dot.</li>
+      <li>The page is standalone and centred. play1 has no app shell or navigation, so the page has no header or menu.</li>
+      <li>The page has no back link. The structure has no earlier page, and the journey starts by opening this page directly.</li>
+      <li>The sample greetings are real outputs of play1's scripts (<code>Hello, world!</code>, <code>hello s4</code>, <code>Hello, Ada!</code>, <code>goodbye, Ada</code>, <code>hello s3</code>), newest first.</li>
+      <li>Times are absolute (date, 24-hour time), with no relative "5 min ago" wording.</li>
+      <li>The next step draws the loading, empty (no greeting shown yet) and error (history could not be read) states.</li>
+    </ul>
+  </details></aside>
+</div>
+</body>
+</html>

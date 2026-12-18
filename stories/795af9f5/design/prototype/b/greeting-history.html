@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="design-viewport" content="1280x800">
+<title>Greeting history</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  main { max-width: 560px; margin: 0 auto; padding: var(--s5) var(--s4); }
+  h1 { text-align: center; margin-bottom: var(--s4); }
+  ol { list-style: none; margin: 0; padding: 0 0 0 var(--s4); position: relative; }
+  ol::before { content: ""; position: absolute; left: 7px; top: 14px; bottom: 14px; width: 2px; background: var(--line); }
+  li { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px var(--s4); margin-bottom: 12px; }
+  li::before { content: ""; position: absolute; left: -23px; top: 22px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 2px solid var(--teal); }
+  li:first-child::before { background: var(--teal); }
+  .greeting { display: block; font-size: 22px; font-weight: 600; line-height: 1.3; }
+  time { display: block; color: var(--ink-muted); font-size: 14px; margin-top: 2px; }
+</style>
+</head>
+<body data-change="new">
+<main>
+  <h1>Greeting history</h1>
+  <ol aria-label="Last 5 greetings shown, newest first">
+    <li><span class="greeting">Hello, world!</span><time datetime="2026-12-18T11:42">18 Dec 2026, 11:42</time></li>
+    <li><span class="greeting">hello s4</span><time datetime="2026-12-18T11:37">18 Dec 2026, 11:37</time></li>
+    <li><span class="greeting">Hello, Ada!</span><time datetime="2026-12-18T10:05">18 Dec 2026, 10:05</time></li>
+    <li><span class="greeting">goodbye, Ada</span><time datetime="2026-12-17T16:58">17 Dec 2026, 16:58</time></li>
+    <li><span class="greeting">hello s3</span><time datetime="2026-12-17T09:14">17 Dec 2026, 09:14</time></li>
+  </ol>
+</main>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="design-viewport" content="1280x800">
+<title>Greeting history</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  main { max-width: 760px; margin: 0 auto; padding: var(--s6) var(--s5); }
+  h1 { margin-bottom: var(--s4); }
+  table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+  th { text-align: left; font-size: 13px; font-weight: 600; color: var(--ink-muted); text-transform: uppercase; letter-spacing: .04em; padding: var(--s2) var(--s3); background: var(--bg); border-bottom: 1px solid var(--line); }
+  td { padding: 12px var(--s3); border-bottom: 1px solid var(--line); vertical-align: middle; }
+  tr:last-child td { border-bottom: 0; }
+  td.greeting { font-family: var(--mono); font-size: 15px; }
+  td.time { color: var(--ink-muted); font-size: 14px; white-space: nowrap; width: 220px; }
+  th.time { width: 220px; }
+</style>
+</head>
+<body data-change="new">
+<main>
+  <h1>Greeting history</h1>
+  <table aria-label="Last 5 greetings shown, newest first">
+    <thead><tr><th scope="col">Greeting</th><th scope="col" class="time">Shown</th></tr></thead>
+    <tbody>
+      <tr><td class="greeting">Hello, world!</td><td class="time"><time datetime="2026-12-18T11:42">18 Dec 2026, 11:42</time></td></tr>
+      <tr><td class="greeting">hello s4</td><td class="time"><time datetime="2026-12-18T11:37">18 Dec 2026, 11:37</time></td></tr>
+      <tr><td class="greeting">Hello, Ada!</td><td class="time"><time datetime="2026-12-18T10:05">18 Dec 2026, 10:05</time></td></tr>
+      <tr><td class="greeting">goodbye, Ada</td><td class="time"><time datetime="2026-12-17T16:58">17 Dec 2026, 16:58</time></td></tr>
+      <tr><td class="greeting">hello s3</td><td class="time"><time datetime="2026-12-17T09:14">17 Dec 2026, 09:14</time></td></tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>
