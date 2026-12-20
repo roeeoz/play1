@@ -41,6 +41,8 @@ CI genuinely red → the real poller classifies `ci_failed` with real check
 output → fix-pr (reason says remove it) → CI green → merge. Real
 branch/PR/push, real classification, the full retro-attributed score shape.
 
+The `hello-world/hello.sh` script and its greeting are explained in [docs/greeting.md](docs/greeting.md).
+
 ## Local development
 
 ```bash
