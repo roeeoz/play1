@@ -11,6 +11,7 @@ import unicodedata
 
 _SLUG_STRIP_RE = re.compile(r"[^\w\s-]")
 _SLUG_COLLAPSE_RE = re.compile(r"[-\s]+")
+_VOWELS = frozenset("aeiouAEIOU")
 
 
 def slugify(text: str) -> str:
@@ -73,3 +74,12 @@ def reverse_text(text: str) -> str:
     'olleh'
     """
     return text[::-1]
+
+
+def count_vowels(text: str) -> int:
+    """Count the English vowels (a, e, i, o, u, either case) in *text*.
+
+    >>> count_vowels("Halo")
+    2
+    """
+    return sum(1 for ch in text if ch in _VOWELS)
