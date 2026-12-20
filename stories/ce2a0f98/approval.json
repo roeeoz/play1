@@ -1,0 +1,9 @@
+{
+  "storyId": "ce2a0f98-aa4c-4682-814f-f44a19749a2a",
+  "storyKey": "ce2a0f98",
+  "title": "e2e-red-check: the hello script greets with Shalom, and a page about it",
+  "decisionId": "8596b3fc-d79b-456b-91a0-7eb8310548f3",
+  "actor": "Ally PO \u0026 DEV",
+  "approvedAt": "2026-12-20T06:20:10Z",
+  "planHeadSha": "0c6fd244eb40dead237d8858d38c692eba661648"
+}
