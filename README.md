@@ -30,6 +30,7 @@ deterministic CI must not fight other users of a shared repo.
 - `src/guestbook/` — a small Flask JSON API for guestbook entries (see
   [Guestbook API](#guestbook-api)), living alongside `testbed_utils`.
 - `tests/` — a small passing pytest suite.
+- `hello-world/hello.sh` — a bash script that prints exactly `Shalom, World!`.
 - `.github/workflows/ci.yml` — two jobs, total runtime well under a minute:
   - **test** — installs the package and runs pytest.
   - **gate** — **fails if and only if a file named `CI_FAIL` exists at the
