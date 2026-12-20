@@ -19,3 +19,9 @@ No departures from the plan.
 - **F-6483cf67 (left open; the person merging decides):** AC3 asks for the README commit to come last, but the round-1 fix `6aba818` comes after it. Restoring that order means rewriting commits already published on `origin/halo/feat/6205ab20-20261220-063020`, which needs a force-push. This session doesn't push, and it shouldn't rewrite a published branch without being asked. When merging, squash `6aba818` into `172a1c1` (section 1/3) to get AC3's order back exactly, or accept the order as it is. The content is unaffected either way.
 - **TESTS-…-greeting-contract and F-2db8111f:** these stay open for the reasons given in round 1. The failure is expected under the story, and the display team owns the fix in `checks/`.
 - No code changed in this round. `pytest` was not re-run, since HEAD is still `6aba818`.
+
+## Review round 3
+
+These are the same three findings as round 2, and nothing has changed. No code changed in this round.
+- **TESTS-…-greeting-contract and F-2db8111f:** the failure is expected under the story, and the fix belongs to the display team, in `checks/greeting_contract.sh` line 5.
+- **F-6483cf67:** restoring AC3's exact order would mean rewriting the published branch, which now has an open merge request. Whoever merges can squash `6aba818` into `172a1c1`, or accept the order as it is.
