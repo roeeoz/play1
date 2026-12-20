@@ -31,3 +31,19 @@ bash hello-world/hello.sh | od -c
 The output shows the fourteen characters of `Shalom, World!` followed by `\n`, and nothing more.
 
 The output is also checked automatically. The test file `tests/test_hello_sh.py` runs the script and asserts that standard output is exactly `Shalom, World!\n`, that standard error is empty, that the exit code is 0, that the first line is the `#!/bin/bash` shebang, that the file is executable, and that `hello.sh` is the only file in the `hello-world/` folder. These tests are part of the repository's `pytest` suite, which you run locally with `pip install -e ".[test]" && pytest`. The same suite runs in the `test` job of the continuous integration workflow on every push and pull request, so a change that alters the output by even one character is caught before it is merged.
+
+## Where the word Shalom comes from and how it is used as a greeting
+
+Shalom is a Hebrew word, written שָׁלוֹם. It is built on the Semitic root ש־ל־ם, usually transliterated as sh-l-m. Words formed from this root share a sense of wholeness, completeness, soundness and well-being. Peace is the most familiar translation of shalom, but the older and broader meaning is closer to "being whole" or "being in a good and complete state". Peace, in this view, is what that state looks like between people.
+
+The same root appears in other Semitic languages. The Arabic word *salām*, also meaning peace, is a cognate of shalom, and it is used in a very similar greeting. The close resemblance between the two words is a familiar example of how much Hebrew and Arabic share in vocabulary and structure.
+
+In everyday Hebrew, shalom is used both to say hello and to say goodbye. A person entering a room or answering the phone might say "shalom", and the same word can close a conversation when someone leaves. In both cases it carries a wish for the other person's well-being rather than being a bare acknowledgement. Context and tone tell the listener whether it means hello or goodbye.
+
+Several related forms are in common use. *Shalom aleichem*, literally "peace be upon you", is a fuller and more formal greeting, and the traditional reply reverses the words: *aleichem shalom*, "upon you be peace". The pattern of a greeting answered by its mirror image is shared with the Arabic *as-salāmu ʿalaykum* and its reply *wa ʿalaykumu s-salām*. Another widely heard form is *Shabbat shalom*, "a peaceful Sabbath", which people exchange from Friday afternoon through Saturday as a greeting tied to the day of rest. The word also appears in many names and expressions, and it is one of the Hebrew words best known to people who do not speak Hebrew.
+
+The word's popularity outside Hebrew comes partly from how easy it is to say and partly from its warm meaning. A greeting that wishes someone wholeness and peace is a friendly thing to send into the world, which makes it a natural fit for a small program whose only job is to greet.
+
+That is where the script's text comes from. "Hello, World!" is the conventional first program in almost every programming language: a minimal piece of code that proves the toolchain works by printing a greeting. "Shalom, World!" keeps the familiar shape of that tradition, with the same comma, the same capitalised "World" and the same exclamation mark, while swapping the English "Hello" for the Hebrew greeting. Anyone who has seen the classic example recognises it at once, and the substitution gives the repository's smallest program a little personality.
+
+Because shalom can mean both hello and goodbye, the greeting is also a fitting one for a script that starts, says one thing and exits straight away.
