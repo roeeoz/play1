@@ -30,7 +30,7 @@ bash hello-world/hello.sh | od -c
 
 The output shows the fourteen characters of `Shalom, World!` followed by `\n`, and nothing more.
 
-The output is also checked automatically. The test file `tests/test_hello_sh.py` runs the script and asserts that standard output is exactly `Shalom, World!\n`, that standard error is empty, that the exit code is 0, that the first line is the `#!/bin/bash` shebang, that the file is executable, and that `hello.sh` is the only file in the `hello-world/` folder. These tests are part of the repository's `pytest` suite, which you run locally with `pip install -e ".[test]" && pytest`. The same suite runs in the `test` job of the continuous integration workflow on every push and pull request, so a change that alters the output by even one character is caught before it is merged.
+The output is also checked automatically. The test file `tests/test_hello_sh.py` runs the script and asserts that standard output is exactly `Shalom, World!\n`, that standard error is empty, that the exit code is 0, that the first line is the `#!/bin/bash` shebang, that the file is executable, and that `hello.sh` is the only file in the `hello-world/` folder. These tests are part of the repository's `pytest` suite, which you run locally with `pip install -e ".[test]" && pytest`. The same suite runs in the `test` job of the continuous integration workflow on every pull request and on pushes to `main` and `develop`, so a change that alters the output by even one character is caught before it is merged.
 
 ## Where the word Shalom comes from and how it is used as a greeting
 
