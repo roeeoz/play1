@@ -12,7 +12,7 @@ class TestHelloShExecution:
             [str(SCRIPT)], capture_output=True, text=True
         )
         assert result.returncode == 0
-        assert result.stdout == "hello world\n"
+        assert result.stdout == "Shalom, World!\n"
 
     def test_no_stderr(self):
         result = subprocess.run(
@@ -24,8 +24,8 @@ class TestHelloShExecution:
         result = subprocess.run(
             [str(SCRIPT)], capture_output=True, text=True
         )
-        assert result.stdout.strip() == "hello world"
-        assert result.stdout == "hello world\n"
+        assert result.stdout.strip() == "Shalom, World!"
+        assert result.stdout == "Shalom, World!\n"
 
 
 class TestHelloShStructure:
