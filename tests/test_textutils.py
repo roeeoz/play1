@@ -1,4 +1,12 @@
-from testbed_utils.textutils import reverse_text, shout, slugify, truncate, whisper, word_count
+from testbed_utils.textutils import (
+    initials,
+    reverse_text,
+    shout,
+    slugify,
+    truncate,
+    whisper,
+    word_count,
+)
 
 
 class TestSlugify:
@@ -59,3 +67,31 @@ class TestWhisper:
 class TestReverseText:
     def test_basic(self):
         assert reverse_text("hello") == "olleh"
+
+
+class TestInitials:
+    def test_basic(self):
+        assert initials("portable network graphics") == "PNG"
+
+    def test_uppercases_mixed_case(self):
+        assert initials("Hello wOrld") == "HW"
+
+    def test_extra_whitespace(self):
+        assert initials("  as   soon\tas\npossible  ") == "ASAP"
+
+    def test_single_word(self):
+        assert initials("python") == "P"
+
+    def test_empty_and_whitespace_only(self):
+        assert initials("") == ""
+        assert initials("   ") == ""
+
+    def test_skips_words_starting_with_digit(self):
+        assert initials("top 10 tips") == "TT"
+        assert initials("3rd party API") == "PA"
+
+    def test_keeps_words_with_digits_after_first_char(self):
+        assert initials("web3 apps") == "WA"
+
+    def test_only_digit_words(self):
+        assert initials("1 2 3") == ""
