@@ -34,6 +34,9 @@ is a useful pre-push check — but a local run can only ever observe the tree
 before the delivery commit exists, so the provider run at the exact head is
 the authoritative result for this layer.
 
+`checks/greeting_contract.sh` (the `greeting-contract` layer) compares the greeting
+with what the display team's signage boards expect. The display team owns `checks/`.
+
 <!-- halo:test-layers -->
 ```json
 {
@@ -44,6 +47,11 @@ the authoritative result for this layer.
       "command": "pytest",
       "required": true,
       "runBy": "canonical-gate"
+    },
+    {
+      "id": "greeting-contract",
+      "command": "bash checks/greeting_contract.sh",
+      "runBy": "local"
     }
   ],
   "policyNotApplicable": "This repository configures no licence, compliance or dependency-policy check: pyproject.toml declares a single proprietary-licensed package with one runtime dependency (pypdf) and one test extra (pytest), and no SBOM, licence-scan, audit or dependency-review step exists in .github/workflows/ci.yml or anywhere else in the repo. There is no such layer to declare."
