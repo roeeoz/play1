@@ -1,0 +1,9 @@
+{
+  "storyId": "7bba584f-f634-414a-a264-f8734fd6a379",
+  "storyKey": "7bba584f",
+  "title": "e2e-red-check: the hello script greets with Shalom, stopped once",
+  "decisionId": "48307cfd-a09d-4d35-80d2-3ed9f31b4e35",
+  "actor": "Ally PO \u0026 DEV",
+  "approvedAt": "2026-12-20T06:05:28Z",
+  "planHeadSha": "16b2302935bd3b93cab724777708c595983299e3"
+}
