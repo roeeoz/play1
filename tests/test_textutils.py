@@ -77,3 +77,13 @@ class TestInitials:
     def test_empty(self):
         assert initials("") == ""
         assert initials("   ") == ""
+
+    def test_skips_words_starting_with_digit(self):
+        assert initials("top 10 tips") == "TT"
+        assert initials("3d graphics engine") == "GE"
+
+    def test_keeps_words_with_digit_after_first_char(self):
+        assert initials("mp3 player") == "MP"
+
+    def test_only_digit_words(self):
+        assert initials("1 22 333") == ""

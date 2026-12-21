@@ -78,7 +78,11 @@ def reverse_text(text: str) -> str:
 def initials(text: str) -> str:
     """Return the upper-cased first letter of each whitespace-separated word.
 
+    Words that start with a digit are skipped.
+
     >>> initials("portable network graphics")
     'PNG'
+    >>> initials("top 10 tips")
+    'TT'
     """
-    return "".join(word[0] for word in text.split()).upper()
+    return "".join(word[0] for word in text.split() if not word[0].isdigit()).upper()
