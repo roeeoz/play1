@@ -1,4 +1,4 @@
-from testbed_utils.textutils import reverse_text, shout, slugify, truncate, whisper, word_count
+from testbed_utils.textutils import count_vowels, reverse_text, shout, slugify, truncate, whisper, word_count
 
 
 class TestSlugify:
@@ -59,3 +59,20 @@ class TestWhisper:
 class TestReverseText:
     def test_basic(self):
         assert reverse_text("hello") == "olleh"
+
+
+class TestCountVowels:
+    def test_basic(self):
+        assert count_vowels("hello world") == 3
+
+    def test_case_insensitive(self):
+        assert count_vowels("AEIOU aeiou") == 10
+
+    def test_no_vowels(self):
+        assert count_vowels("rhythm") == 0
+
+    def test_empty(self):
+        assert count_vowels("") == 0
+
+    def test_ignores_non_letters(self):
+        assert count_vowels("a1!e? ") == 2
