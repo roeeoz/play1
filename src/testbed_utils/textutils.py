@@ -73,3 +73,12 @@ def reverse_text(text: str) -> str:
     'olleh'
     """
     return text[::-1]
+
+
+def initials(text: str) -> str:
+    """Return the upper-cased first letter of each whitespace-separated word.
+
+    >>> initials("portable network graphics")
+    'PNG'
+    """
+    return "".join(word[0] for word in text.split()).upper()

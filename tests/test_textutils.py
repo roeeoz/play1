@@ -1,4 +1,4 @@
-from testbed_utils.textutils import reverse_text, shout, slugify, truncate, whisper, word_count
+from testbed_utils.textutils import initials, reverse_text, shout, slugify, truncate, whisper, word_count
 
 
 class TestSlugify:
@@ -59,3 +59,21 @@ class TestWhisper:
 class TestReverseText:
     def test_basic(self):
         assert reverse_text("hello") == "olleh"
+
+
+class TestInitials:
+    def test_basic(self):
+        assert initials("portable network graphics") == "PNG"
+
+    def test_mixed_case(self):
+        assert initials("Hello wORLD") == "HW"
+
+    def test_extra_whitespace(self):
+        assert initials("  a   b\tc\n") == "ABC"
+
+    def test_single_word(self):
+        assert initials("python") == "P"
+
+    def test_empty(self):
+        assert initials("") == ""
+        assert initials("   ") == ""
