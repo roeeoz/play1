@@ -1,0 +1,40 @@
+/* DW-1 screen tokens: one palette (light and dark themes), the m grid, type and spacing */
+:root {
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --teal: #0F766E;
+  --teal-ink: #FFFFFF;
+  --radius: 12px;
+  --space-1: 4px; --space-2: 8px; --space-3: 16px; --space-4: 24px; --space-5: 32px; --space-6: 48px;
+  --fs-title: 28px; --fs-body: 16px; --fs-small: 14px;
+}
+.theme-light {
+  --bg: #F8FAFC; --surface: #FFFFFF; --ink: #0F172A; --muted: #475569;
+  --line: #E2E8F0; --track-off: #CBD5E1; --knob: #FFFFFF;
+}
+.theme-dark {
+  --bg: #0F172A; --surface: #1E293B; --ink: #E2E8F0; --muted: #94A3B8;
+  --line: #334155; --track-off: #475569; --knob: #FFFFFF;
+}
+body { margin: 0; font-family: var(--font); font-size: var(--fs-body); background: var(--bg); color: var(--ink); }
+.switch { position: relative; display: inline-block; flex: none; width: 52px; height: 30px; border-radius: 15px;
+  background: var(--track-off); text-decoration: none; transition: background .15s; }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--knob); box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: left .15s; }
+.switch[aria-checked="true"] { background: var(--teal); }
+.switch[aria-checked="true"]::after { left: 25px; }
+.switch:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+
+/* Grid, breakpoint m (1024-1439): 12 columns, 24 px gutter, 32 px margin */
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px;
+  padding: 0 32px; box-sizing: border-box; width: 100%; }
+
+/* Settings screen */
+.settings-main { min-height: 100vh; display: flex; align-items: center; padding-top: 32px; padding-bottom: 32px; }
+.settings-main .grid { align-items: center; }
+.card { grid-column: 5 / span 4; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: var(--space-5); box-shadow: 0 4px 16px rgba(15,23,42,.06); }
+.theme-dark .card { box-shadow: 0 4px 16px rgba(0,0,0,.35); }
+.card h1 { margin: 0 0 var(--space-4); font-size: var(--fs-title); line-height: 1.2; text-align: center; }
+.setting-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+  padding: var(--space-3); border: 1px solid var(--line); border-radius: 8px; }
+.setting-row .label { font-weight: 600; }

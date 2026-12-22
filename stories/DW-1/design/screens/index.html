@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DW-1 Screens · Dark-mode toggle</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+.gallery { max-width: 1100px; margin: 0 auto; padding: var(--space-5); }
+.gallery h1 { font-size: var(--fs-title); margin: 0 0 var(--space-2); }
+.gallery > p { color: var(--muted); margin: 0 0 var(--space-5); }
+.group h2 { font-size: 20px; margin: 0 0 var(--space-1); }
+.group > p { color: var(--muted); margin: 0 0 var(--space-3); font-size: var(--fs-small); }
+.states { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+.state { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: var(--space-3); width: 300px; }
+.state a { color: var(--teal); font-weight: 600; }
+.state p { margin: var(--space-1) 0 0; font-size: var(--fs-small); color: var(--muted); }
+.notes { margin-top: var(--space-6); }
+.notes h2 { font-size: 18px; }
+.notes li { font-size: var(--fs-small); line-height: 1.5; margin-bottom: var(--space-2); }
+</style>
+</head>
+<body class="theme-light">
+<div class="gallery">
+  <h1>DW-1 · Dark-mode toggle: screens</h1>
+  <p>Every screen and state in the approved inventory, drawn from concept A (Compact card) for desktop at 1280×800 on the m grid: 12 columns, 24 px gutter, 32 px margin.</p>
+  <section class="group">
+    <h2>01 Settings</h2>
+    <p>New screen: the page title “Settings” and one toggle labelled “Dark mode”.</p>
+    <div class="states">
+      <div class="state"><a href="settings.default.html">default</a><p>Desktop 1280×800. Toggle off, light theme.</p></div>
+      <div class="state"><a href="settings.dark.html">dark</a><p>Desktop 1280×800. Toggle on, the whole page in the dark theme.</p></div>
+    </div>
+  </section>
+  <section class="notes">
+    <h2>Choices made</h2>
+    <ul>
+      <li>Desktop only: the structure names only desktop (internal system), so there are no tablet or phone pages.</li>
+      <li>The card spans grid columns 5–8 (about 389 px at 1280). It was 440 px in the prototype and now sits on the m grid.</li>
+      <li>The toggle is a link between the two state pages, standing in for a real switch (no script in the viewer). It carries role="switch" and aria-checked, and the “Dark mode” text labels it. Switching saves on the spot: there is no Save button and no confirmation.</li>
+      <li>The first visit starts light, and the choice is remembered in this browser (structure, open branch 1).</li>
+      <li>No “Back to app” link: the inventory names only the title and the toggle, and the app has no navigation today (structure, open branch 2). The only way back is this gallery or the browser’s back.</li>
+      <li>No loading or error state: the inventory names only default and dark.</li>
+      <li>Font: the system stack (system-ui). The product ships no web font, so none is embedded.</li>
+      <li>Teal #0F766E fills the switch when it is on, in both themes.</li>
+    </ul>
+  </section>
+</div>
+</body>
+</html>
