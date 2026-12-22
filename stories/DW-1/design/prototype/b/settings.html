@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="design-viewport" content="1280x800">
+<title>Settings</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+main { max-width: 720px; margin: 0 auto; padding: var(--space-6) var(--space-5); box-sizing: border-box; }
+h1 { margin: 0 0 var(--space-5); font-size: 40px; text-align: center; letter-spacing: -0.01em; }
+.row { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4) 0;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.row label { font-size: 20px; font-weight: 600; }
+.row .switch { transform: scale(1.25); transform-origin: left center; margin-right: 13px; }
+</style>
+</head>
+<body class="theme-light" data-change="new">
+<main>
+  <div class="panel">
+    <h1>Settings</h1>
+    <div class="row">
+      <a class="switch" id="dark-mode" href="settings.dark.html" role="switch" aria-checked="false" aria-labelledby="dark-mode-label"></a>
+      <label id="dark-mode-label" for="dark-mode">Dark mode</label>
+    </div>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,25 @@
+/* DW-1 prototype tokens: one palette, light and dark themes */
+:root {
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --teal: #0F766E;
+  --teal-ink: #FFFFFF;
+  --radius: 12px;
+  --space-1: 4px; --space-2: 8px; --space-3: 16px; --space-4: 24px; --space-5: 32px; --space-6: 48px;
+  --fs-title: 28px; --fs-body: 16px; --fs-small: 14px;
+}
+.theme-light {
+  --bg: #F8FAFC; --surface: #FFFFFF; --ink: #0F172A; --muted: #475569;
+  --line: #E2E8F0; --track-off: #CBD5E1; --knob: #FFFFFF;
+}
+.theme-dark {
+  --bg: #0F172A; --surface: #1E293B; --ink: #E2E8F0; --muted: #94A3B8;
+  --line: #334155; --track-off: #475569; --knob: #FFFFFF;
+}
+body { margin: 0; font-family: var(--font); font-size: var(--fs-body); background: var(--bg); color: var(--ink); }
+.switch { position: relative; display: inline-block; flex: none; width: 52px; height: 30px; border-radius: 15px;
+  background: var(--track-off); text-decoration: none; transition: background .15s; }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--knob); box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: left .15s; }
+.switch[aria-checked="true"] { background: var(--teal); }
+.switch[aria-checked="true"]::after { left: 25px; }
+.switch:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }

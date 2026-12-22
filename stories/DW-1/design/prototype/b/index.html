@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="no card, large heading, switch leads the label in a wide ruled row">
+<title>Concept B · Open page</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+body { margin: 0; font-family: var(--font); background: var(--bg); color: var(--ink); }
+.wrap { display: flex; align-items: stretch; min-height: 100vh; }
+.flow { flex: 1; min-width: 0; padding: var(--space-5); box-sizing: border-box; }
+.flow h1 { margin: 0 0 var(--space-2); font-size: var(--fs-title); }
+.flow > p { margin: 0 0 var(--space-5); color: var(--muted); max-width: 70ch; }
+:root { --s: 0.2; }
+@media (min-width: 900px)  { :root { --s: 0.22; } }
+@media (min-width: 1100px) { :root { --s: 0.28; } }
+@media (min-width: 1400px) { :root { --s: 0.36; } }
+@media (min-width: 1700px) { :root { --s: 0.46; } }
+@media (min-width: 2000px) { :root { --s: 0.56; } }
+@media (min-width: 2400px) { :root { --s: 0.68; } }
+.entry { color: var(--muted); font-size: var(--fs-small); margin-bottom: var(--space-3); }
+.entry svg { vertical-align: middle; }
+.row { display: flex; align-items: center; gap: 0; }
+.step { display: flex; flex-direction: column; align-items: center; }
+.num { font-size: var(--fs-small); font-weight: 700; color: var(--teal); margin-bottom: var(--space-2); }
+.thumb { display: block; width: calc(1280px * var(--s)); height: calc(800px * var(--s)); overflow: hidden;
+  border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 2px 8px rgba(15,23,42,.08); background: #fff; }
+.thumb iframe { width: 1280px; height: 800px; border: 0; transform: scale(var(--s)); transform-origin: 0 0; pointer-events: none; }
+.name { margin-top: var(--space-2); font-weight: 600; }
+.name a { color: var(--teal); }
+.arrow { display: flex; flex-direction: column; align-items: center; padding: 0 var(--space-3); min-width: 150px; }
+.arrow span { font-size: var(--fs-small); color: var(--ink); text-align: center; margin-bottom: var(--space-1); }
+.return { margin-top: var(--space-2); color: var(--muted); font-size: var(--fs-small); }
+.return svg { display: block; }
+.sizes { margin-top: var(--space-5); color: var(--muted); font-size: var(--fs-small); }
+aside { flex: none; width: 340px; border-left: 1px solid var(--line); background: var(--surface); box-sizing: border-box; }
+aside details { height: 100%; padding: var(--space-4); box-sizing: border-box; }
+aside summary { font-weight: 700; cursor: pointer; }
+aside li { margin-bottom: var(--space-2); font-size: var(--fs-small); line-height: 1.45; }
+aside:has(details:not([open])) { width: 44px; }
+aside details:not([open]) { padding: var(--space-3) var(--space-2); }
+aside details:not([open]) summary { writing-mode: vertical-rl; }
+@media (max-width: 700px) { .wrap { flex-direction: column; } aside { width: auto; border-left: 0; border-top: 1px solid var(--line); }
+  aside:has(details:not([open])) { width: auto; } aside details:not([open]) summary { writing-mode: horizontal-tb; } }
+</style>
+</head>
+<body class="theme-light">
+<div class="wrap">
+  <section class="flow">
+    <h1>Concept B · Open page</h1>
+    <p>An open page with no card: a large centred heading over one wide row with rules above and below. A larger switch comes first, followed by the “Dark mode” label.</p>
+    <div class="entry">From the app as it is today: opens Settings
+      <svg width="40" height="14" viewBox="0 0 40 14" aria-hidden="true"><path d="M2 7 H34" stroke="#0F766E" stroke-width="2" fill="none"/><path d="M32 2 L38 7 L32 12 Z" fill="#0F766E"/></svg></div>
+    <div class="row">
+      <div class="step">
+        <div class="num">01</div>
+        <a class="thumb" href="settings.html"><iframe src="settings.html" title="Settings"></iframe></a>
+        <div class="name"><a href="settings.html">Settings</a></div>
+      </div>
+      <div class="arrow">
+        <span>Turns “Dark mode” on</span>
+        <svg width="130" height="14" viewBox="0 0 130 14" aria-hidden="true"><path d="M2 7 H122" stroke="#0F766E" stroke-width="2" fill="none"/><path d="M120 2 L128 7 L120 12 Z" fill="#0F766E"/></svg>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <a class="thumb" href="settings.dark.html"><iframe src="settings.dark.html" title="Settings (dark)"></iframe></a>
+        <div class="name"><a href="settings.dark.html">Settings (dark)</a></div>
+      </div>
+    </div>
+    <div class="return">
+      <span>Turns “Dark mode” off (back to 01)</span>
+      <svg width="100%" height="30" viewBox="0 0 1000 30" preserveAspectRatio="none" aria-hidden="true">
+        <defs><marker id="up" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#0F766E"/></marker></defs>
+        <path marker-end="url(#up)" d="M800 2 V14 Q800 22 792 22 H208 Q200 22 200 14 V6" stroke="#0F766E" stroke-width="2" stroke-dasharray="6 5" fill="none" vector-effect="non-scaling-stroke"/>
+      </svg>
+    </div>
+    <p class="sizes">Shown at desktop, 1280×800, the only device the approved structure names (internal system, breakpoint m); the pages are new, so neither carries a “changed from today” line.</p>
+  </section>
+  <aside><details open><summary>Choices made in this prototype</summary>
+    <ul>
+      <li>Direction: open. No card or frame; a 720 px centred column with a big heading and a larger switch placed before its label, read as the start of a settings list.</li>
+      <li>The toggle is a link between the two pages: on 01 it leads to 02 (dark), on 02 back to 01. The next step draws it as a real switch.</li>
+      <li>The first visit starts light, and the choice is assumed to be remembered in this browser (structure, open branch 1).</li>
+      <li>No “Back to app” link or navigation: the inventory names only the title and the toggle, and the app has no navigation to return to today (structure, open branch 2). Use the browser’s back or this index.</li>
+      <li>The switch is on in teal #0F766E, the brand accent. The toggle saves as soon as it is switched, so there is no Save button.</li>
+      <li>Font: the system stack (system-ui). The product has no web font in the checkout, so none is embedded.</li>
+      <li>Both pages are new and are marked <code>data-change="new"</code> on the page body.</li>
+    </ul>
+  </details></aside>
+</div>
+</body>
+</html>
