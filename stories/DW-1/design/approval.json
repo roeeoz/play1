@@ -21,13 +21,6 @@
         "folder": "a",
         "name": "A"
       }
-    },
-    {
-      "step": "screens",
-      "decisionId": "b4078664-9f87-492b-b94a-11ac5bb42959",
-      "actor": "Ally PO \u0026 DEV",
-      "approvedAt": "2026-12-22T20:15:00.64582Z",
-      "headSha": "d34df5eb4d6519d40d74e31f09431c8b06246407"
     }
   ]
 }
