@@ -36,3 +36,4 @@ body{font-family:var(--font);font-size:var(--fs-m);line-height:1.5}
 .card h1{margin:0 0 var(--sp-3);font-size:var(--fs-l);line-height:1.25;text-align:center}
 .setting{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);cursor:pointer;font-weight:600}
 .foot{grid-column:1 / -1;margin:var(--sp-3) 0 0;text-align:center}
+.help{margin:var(--sp-1) 0 0;font-size:var(--fs-s);color:var(--muted)}

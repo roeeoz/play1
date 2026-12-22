@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="tokens.css">
 </head>
 <body data-change="new">
-<input type="checkbox" role="switch" id="dark-mode" class="sr" checked>
+<input type="checkbox" role="switch" id="dark-mode" class="sr" aria-describedby="dark-mode-help" checked>
 <div class="app">
   <main class="grid">
     <section class="card" aria-labelledby="settings-title">
@@ -16,6 +16,7 @@
         <span>Dark theme</span>
         <span class="switch" aria-hidden="true"></span>
       </label>
+      <p class="help" id="dark-mode-help">Applies to this device only</p>
     </section>
     <p class="foot"><a class="back" href="index.html">&larr; All screens</a></p>
   </main>
