@@ -1,0 +1,14 @@
+{
+  "storyId": "856b60f9-01c8-4de0-8d72-3ab54d1dc93a",
+  "storyKey": "DW-1",
+  "title": "e2e-design-watch: a dark-mode toggle on the settings page",
+  "approvals": [
+    {
+      "step": "structure",
+      "decisionId": "e631f2ed-e890-49ca-8632-17d415ae663b",
+      "actor": "Ally PO \u0026 DEV",
+      "approvedAt": "2026-12-22T14:12:55.518975Z",
+      "headSha": "a32762195dda4b5b7f2bec1967bd59ba0c9eee42"
+    }
+  ]
+}
