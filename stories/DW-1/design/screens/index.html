@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DW-1 · Screens</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+body{background:var(--l-bg);color:var(--l-text)}
+.page{max-width:1216px;margin:0 auto;padding:var(--sp-6) var(--sp-4)}
+h1{margin:0 0 var(--sp-1);font-size:var(--fs-xl);text-align:center}
+.intro{margin:0 0 var(--sp-6);color:var(--l-muted);text-align:center}
+h2{font-size:var(--fs-l);margin:0 0 var(--sp-1)}
+.num{color:var(--teal);margin-right:var(--sp-1)}
+.note{margin:0 0 var(--sp-3);color:var(--l-muted);font-size:var(--fs-s)}
+.states{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.state{display:block;background:#fff;border:1px solid var(--l-line);border-radius:var(--radius);padding:var(--sp-2);color:var(--l-text);text-decoration:none}
+.state:hover{border-color:var(--teal)}
+.state b{display:block;color:var(--teal)}
+.state span{font-size:var(--fs-s);color:var(--l-muted)}
+.choices{margin-top:var(--sp-6);font-size:var(--fs-s);color:var(--l-muted)}
+.choices h3{color:var(--l-text);font-size:var(--fs-m)}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>DW-1 · Dark-mode toggle — screens</h1>
+  <p class="intro">Every screen and state of the approved inventory, desktop 1280×800, drawn from concept A · Focused.</p>
+  <section>
+    <h2><span class="num">01</span>Settings</h2>
+    <p class="note">New screen: one centred card with the page title and a “Dark mode” toggle.</p>
+    <div class="states">
+      <a class="state" href="settings.default.html"><b>default</b><span>Toggle off, light theme · desktop</span></a>
+      <a class="state" href="settings.dark.html"><b>dark</b><span>Toggle on, dark theme · desktop</span></a>
+    </div>
+  </section>
+  <section class="choices">
+    <h3>Choices made</h3>
+    <ul>
+      <li>Desktop only (1280×800), on grid m: 12 columns, 24 px gutter, 32 px margin; the card spans columns 5–8 (≈389 px, the prototype's 440 px snapped to the grid).</li>
+      <li>The toggle is a real switch on both pages: clicking it flips the theme live, so either page shows the other state too.</li>
+      <li>No loading, error or empty state: the inventory names none and the theme applies on the spot, with no save step.</li>
+      <li>The switch's on colour is teal (#0F766E light, #14B8A6 dark for contrast); it is not a primary action, so the brand button rule does not apply.</li>
+      <li>No navigation to Settings is added elsewhere; “All screens” links back to this gallery and is not part of the product.</li>
+      <li>Font: the system UI stack; the product ships no font files.</li>
+    </ul>
+  </section>
+</div>
+</body>
+</html>
