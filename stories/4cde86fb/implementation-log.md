@@ -1,11 +1,12 @@
 ## Summary
 
-- **play1**: added `qa/20261223-s4/swatch.html`. It is a static HTML5 page with no JavaScript and nothing loaded from outside the file. It has the heading "QA S4 swatch" and three 120×120 boxes labelled Red (`#d32f2f`), Green (`#388e3c`) and Blue (`#1976d2`). Also added `qa/20261223-s4/test_swatch.py`, a stdlib `unittest` that checks for the heading and the three labels. Nothing outside `qa/20261223-s4/` changed, apart from the platform's own `stories/4cde86fb/` files.
+- **play1**: added `qa/20261223-s4/swatch.html`. It is a static HTML5 page with no JavaScript and nothing loaded from outside the file. It has the heading "QA S4 swatch" and three 120×120 boxes labelled Red (`#d32f2f`), Green (`#388e3c`) and Blue (`#1976d2`). Also added `qa/20261223-s4/test_swatch.py`, a stdlib `unittest` that checks for the heading and the three labels. The build changed nothing outside `qa/20261223-s4/` apart from the platform's own `stories/4cde86fb/` files. A person has since added two commits by hand on the work branch: `e040b0d` appends an HTML comment after `</html>` in `swatch.html`, and `85b9030` adds `CI_FAIL` at the repo root (see below). Both are kept as that person left them.
 - **Departure from the plan:** the screenshot is **not** committed as `qa/20261223-s4/swatch.png`. The platform's instructions for this build say to save screenshots in its screenshot folder, where they are kept on the story next to the merge request, and never to commit them to a repository. That also covers the plan's reason for committing it ("outlasts the build pod"). The screenshot is attached to the story as `qa-s4-swatch-page.png`.
 - **Verified:** the test passes (2 tests, 3 subtests), both from the repo root and from another directory. The screenshot shows the heading and the three coloured, labelled boxes. The repo's `pytest` gate passes.
 - **Not covered by CI:** `pyproject.toml` sets `testpaths = ["tests"]`, so pytest and CI do not collect the new test. Run it with `python3 qa/20261223-s4/test_swatch.py -v`. Wiring it into CI would need a change outside the folder, which the story forbids.
 - **Left open: gate finding PLAY-G1 (blocker). This needs a decision from you.** The `play1.claims-dev:repo-gate` rule 1 says tests live under `tests/`. The story says the opposite: put the test "beside" the page as `qa/20261223-s4/test_swatch.py` and "change nothing outside qa/20261223-s4/". Moving the test into `tests/` would break the story's explicit instructions, and keeping it breaks the gate's rule. That choice belongs to the story's owner, not to the build. There are two ways forward: (a) the project owner allows a `qa/` exception to the layout rule, or (b) the story is changed to allow `tests/test_qa_20261223_s4_swatch.py`, which would read `qa/20261223-s4/swatch.html`. With (b), pytest would also collect the test. The gate was not suppressed or weakened.
 - **Left open: note F-4e1b44c9** (the plan still describes a committed `swatch.png`). This is the departure recorded above. The plan is the approved document, so the build does not edit it. The screenshot is attached to the story.
+- **Left open: CI `gate` job fails because of the `CI_FAIL` file at the repo root.** That file was added by a person in commit `85b9030` ("CI_FAIL marker, red on purpose"). It is a deliberate change and sits outside `qa/20261223-s4/`, so the build did not remove it. Deleting `CI_FAIL` turns the `gate` job green, if the person who added it wants that.
 
 ## Log
 
@@ -23,3 +24,14 @@
 ### Turn 3: the factory's checks again
 
 8. The same two findings came back unchanged, and the developer has not decided on PLAY-G1 yet. The story's text still requires the test beside the page and nothing outside `qa/20261223-s4/`, so the test was not moved. Both findings stay open for the reviewer, as recorded in the Summary. Once the story or the gate's rule changes, moving the test is a one-file change.
+
+### Turn 4: CI `gate` failure on the merge request
+
+9. CI's `gate` job failed with "CI_FAIL marker present". `git log -- CI_FAIL` shows the file came from commit `85b9030`, made by a person on this work branch, with the message "red on purpose". A person's comment line in `swatch.html` came from a separate commit, `e040b0d` ("a line of my own"). An earlier version of this entry wrongly said it came with `85b9030`'s merge; it was kept, and `test_swatch.py` still passes (2 tests OK). The marker is a deliberate change by a person and lies outside the story's folder, so it was not removed. Nothing in the code changed in this turn.
+
+### Turn 5: the factory's checks
+
+10. F-fab23123 (`CI_FAIL`, blocker): left in place. A person added it on purpose ("red on purpose"), and removing it means undoing their commit outside the story's folder. That person should remove it or confirm it is meant for `main`. Merging the branch as it is would make the `gate` job red on `main`.
+11. F-716726e1 (comment line after `</html>`): left in place. It is a person's own commit (`e040b0d`) and harmless: the page renders the same and the test passes. Corrected the Turn 4 entry, which named the wrong commit for it.
+12. PLAY-G1 and F-4e1b44c9: unchanged, for the reasons given in Turns 2 and 3. The developer has not decided between the story's folder rule and the gate's layout rule.
+13. Fixed the first Summary bullet, which still said nothing outside `qa/20261223-s4/` had changed.
