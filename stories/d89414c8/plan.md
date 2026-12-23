@@ -16,20 +16,22 @@ Repo facts, checked in the checkout:
 | File | Change |
 |---|---|
 | `qa/20261223-s3/greeting.txt` (new) | One line: `Hello from QA-20261223-S3`, ending with a newline. |
-| `qa/qa_20261218_s1_web.py` (modify) | Add `import pathlib` and `S3_GREETING_PATH = pathlib.Path(__file__).resolve().parent / "20261223-s3" / "greeting.txt"`. In `render_page()`, read the file as UTF-8, `.strip()` it and emit `<p>{text}</p>\n` right after the `Served from the story preview` paragraph. Change nothing else in the module. |
+| `qa/qa_20261218_s1_web.py` (modify) | Add `import pathlib` and `S3_GREETING_PATH = pathlib.Path(__file__).resolve().parent / "20261223-s3" / "greeting.txt"`. In `render_page()`, read the file as UTF-8, `.strip()` it and emit `<p id="s3-line">{text}</p>\n` right after the `Served from the story preview` paragraph. Change nothing else in the module. |
 | `tests/test_qa_20261223_s3_greeting.py` (new) | One test (see below). |
 
 ## Decisions
 
 - **When the file is read.** It is read on every `render_page()` call, not once at import. Two reasons: an edit to `greeting.txt` shows on the next request without a restart, and the test can point the module-level `S3_GREETING_PATH` at another file.
 - **Where the path comes from.** The path is relative to the module's own location, not the working directory. That works both from `start.sh` (which runs from the repo root) and from pytest.
-- **Markup.** The new line is a plain `<p>`, the same element as the line above it. The text is not HTML-escaped, the same as `GREETING` today.
+- **Markup.** The new line is a `<p>` with the attribute `id="s3-line"`, as the developer asked in chat. The text is not HTML-escaped, the same as `GREETING` today.
 
 ## Test
 
 `tests/test_qa_20261223_s3_greeting.py` holds one test function. It loads the module by path, as the existing web test does, and checks two things:
-1. `render_page()` contains `<p>Served from the story preview</p>\n<p>Hello from QA-20261223-S3</p>`. This checks the shipped text and its place under the existing paragraph.
-2. With `monkeypatch.setattr(module, "S3_GREETING_PATH", tmp_file)`, where `tmp_file` is a `tmp_path` file holding other text (e.g. `Temp line`), `render_page()` shows `<p>Temp line</p>` and no longer shows the shipped line. This proves the page reads the line from the file and does not hardcode it.
+1. `render_page()` contains `<p>Served from the story preview</p>\n<p id="s3-line">Hello from QA-20261223-S3</p>`. This checks the shipped text, its `id="s3-line"` attribute and its place under the existing paragraph.
+2. With `monkeypatch.setattr(module, "S3_GREETING_PATH", tmp_file)`, where `tmp_file` is a `tmp_path` file holding other text (e.g. `Temp line`), `render_page()` shows `<p id="s3-line">Temp line</p>` and no longer shows the shipped line. This proves the page reads the line from the file and does not hardcode it. This second check is the only thing in the test that shows the story's "read it from there" is met: check 1 alone would also pass with the line hardcoded. So the test stays one test, with this extra check.
+
+Check 1 matches exact markup. That is safe because `render_page()` builds the page from unindented string literals, each ending in a single `\n`, and `"<p>Served from the story preview</p>\n"` is its own literal (`qa/qa_20261218_s1_web.py:23`). The new `<p id="s3-line">` line goes directly after that literal.
 
 Verification:
 - Run `pip install -e ".[test]" && pytest`; the whole suite must pass, including the unchanged S1 web tests.
@@ -37,5 +39,6 @@ Verification:
 
 ## Departures / left out
 
+- **`id="s3-line"` on the new `<p>`.** The story doesn't ask for it; the developer asked for it in chat, and the test checks it.
 - **The test is a new file, not part of the existing test file.** The story's "change nothing else" is read as leaving `tests/test_qa_20261218_s1_web.py` untouched. The new test goes under `tests/` so that CI collects it.
 - **Left out:** no changes to `.factory/start.sh`, the page title, the heading or the existing paragraph, and no handling for a missing `greeting.txt` (the file ships with the code).
