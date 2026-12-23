@@ -32,3 +32,7 @@
 
 - F-d18c30b8 (blocker): the line reads "Hello from QA-20261223-S3, round two", not the story's "Hello from QA-20261223-S3". Left open, no code change. In this session's story chat, after MR play1!317 opened, the developer wrote: "Tiny change: make the line read \"Hello from QA-20261223-S3, round two\". Keep everything else as it is." A request the developer made in the chat is the build's to follow. Reverting it would overrule them, and the build has no write path to the story or plan.md. To undo it, set `qa/20261223-s3/greeting.txt` and `S3_LINE` in `tests/test_qa_20261223_s3_greeting.py:6` back to "Hello from QA-20261223-S3".
 - F-acc22b67 (note): unchanged. See Round 2.
+
+## Round 5: factory findings, re-check
+
+- The re-check raised the same two findings, F-d18c30b8 and F-acc22b67, with nothing new. Both stay open and no code changed, for the reasons in Rounds 2 and 4: the text and the attributes are what the developer asked for. Whoever merges should decide them.
