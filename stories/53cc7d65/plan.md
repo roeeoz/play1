@@ -12,9 +12,10 @@ This story copies that script's shape: a `render_page()` function, a
 
 ### 1. `qa/20261223b-s3/serve.py` (new; the folder is new too)
 - Uses only the standard library: `http.server` and `os`.
-- Constants: `HEADING = "QA-20261223B-S3 shop hours"` and `LINE = "Open 9 to 17"`.
+- Constants: `TITLE = "Shop hours"`, `HEADING = "QA-20261223B-S3 shop hours"` and `LINE = "Open 9 to 17"`.
 - `render_page() -> str` returns a minimal HTML5 document with `lang="en"`, a
-  utf-8 meta tag and a title. Its body is `<h1>{HEADING}</h1>` followed by
+  utf-8 meta tag and `<title>{TITLE}</title>` in the head. The title "Shop
+  hours" was added at the developer's request; the story does not name it. Its body is `<h1>{HEADING}</h1>` followed by
   `<p>{LINE}</p>`.
 - `Handler(http.server.BaseHTTPRequestHandler)` handles `do_GET`:
   - For path `/` (any `?query` is dropped first), it answers 200 with
@@ -43,7 +44,8 @@ The test runs `serve.py` itself, through its own startup path, as the story desc
   - On teardown, call `terminate()` and then `wait(timeout=5)`. If the wait
     times out, call `kill()`.
 - **Tests:**
-  - GET `/`: the body contains `<h1>QA-20261223B-S3 shop hours</h1>` and `Open 9 to 17`.
+  - GET `/`: the body contains `<title>Shop hours</title>`,
+    `<h1>QA-20261223B-S3 shop hours</h1>` and `Open 9 to 17`.
   - GET `/nope`: `urllib.request.urlopen` raises `urllib.error.HTTPError` with
     code 404. The error's body, read with `err.read().decode()`, equals `No such page`.
 
@@ -94,6 +96,6 @@ How the build reports this check:
 - Run the repo's gate from `.factory/testing.md`:
   `pip install -q -e ".[test]" && pytest`. The whole suite should pass,
   including the new file.
-- Manual check: run `PORT=8023 python3 qa/20261223b-s3/serve.py &`, then:
-  - `curl -s localhost:8023/` should show the heading and the line.
-  - `curl -s -w ' %{http_code}' localhost:8023/x` should print `No such page 404`.
+- Manual check: run `PORT=18023 python3 qa/20261223b-s3/serve.py &` (not 8023, which the preview may already be using), then:
+  - `curl -s localhost:18023/` should show the title, the heading and the line.
+  - `curl -s -w ' %{http_code}' localhost:18023/x` should print `No such page 404`.
