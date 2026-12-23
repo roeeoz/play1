@@ -35,3 +35,11 @@
 11. F-716726e1 (comment line after `</html>`): left in place. It is a person's own commit (`e040b0d`) and harmless: the page renders the same and the test passes. Corrected the Turn 4 entry, which named the wrong commit for it.
 12. PLAY-G1 and F-4e1b44c9: unchanged, for the reasons given in Turns 2 and 3. The developer has not decided between the story's folder rule and the gate's layout rule.
 13. Fixed the first Summary bullet, which still said nothing outside `qa/20261223-s4/` had changed.
+
+### Turn 6: CI `gate` failure again
+
+14. CI's `gate` job failed again at `c2e74df`, for the same reason: `CI_FAIL` at the repo root, added by a person in `85b9030` ("red on purpose"). The file is unchanged since then; the only new commits are a merge from `main` and the log. Left in place as before: undoing it is the call of the person who added it.
+
+### Turn 7: the factory's checks again
+
+15. The same four findings came back. The log points in F-fab23123 and F-716726e1 (the first Summary bullet, and the wrong commit named in Turn 4) were already corrected in Turn 5: the Summary names both hand commits, and Turn 4 now names `e040b0d`. Everything else is unchanged and waits on a person. `CI_FAIL` and the comment line are their own commits. PLAY-G1 needs a choice between the story's folder rule and the gate's layout rule, which has not been made. F-4e1b44c9: the plan is the approved document, so the build does not edit it.
