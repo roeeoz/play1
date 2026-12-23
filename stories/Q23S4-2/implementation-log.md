@@ -30,3 +30,8 @@
 - `PLAY-G1` (repo gate, blocker) and F-d227ef72 (review note): left open. The gate's rule asks for the test under `tests/`, but the story fixes its path and forbids changes outside `qa/20261223-s4/`. I recorded the conflict in the Summary, with the developer's two options.
 - F-338bfe9e (review concern): left open. Fixing it needs Q23S4-1's `greeting.txt`; I checked again and it has not landed. Making CI run the test needs a change outside `qa/20261223-s4/`. I recorded this in the Summary as well.
 - No code change in this turn.
+
+## Turn 4 (2026-12-23): the same findings again
+
+- `PLAY-G1`, F-d227ef72 and F-338bfe9e came back unchanged. There is still no answer in the story chat to the choice in the Summary, and Q23S4-1 is still not on `main`, with no branch for it on origin. I left all three open for the reason given in Turn 3. The gate's suggested move to `tests/test_qa_20261223_s4_greeting.py` would break the story's two explicit requirements: the test's path, and no change outside `qa/20261223-s4/`. I make that move only if the developer widens the scope.
+- No code change in this turn.
