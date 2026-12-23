@@ -1,3 +1,4 @@
+# Checks the alpha note.
 import pathlib
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
