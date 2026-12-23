@@ -1,0 +1,14 @@
+{
+  "storyId": "d5716cc0-7a14-4242-ba6b-869e862dfd3f",
+  "storyKey": "Q23S5-1",
+  "title": "QA-20261223-S5 Status page",
+  "approvals": [
+    {
+      "step": "structure",
+      "actor": "qa-s5 (guest)",
+      "approvedAt": "2026-12-23T15:14:14.897453Z",
+      "messageId": "bc968c69-970d-4437-a73d-764e96c91864",
+      "headSha": "69108e3288a1a7fd8bd7c2d3e9129fbb04cd6a97"
+    }
+  ]
+}
