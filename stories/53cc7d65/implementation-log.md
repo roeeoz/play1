@@ -1,11 +1,13 @@
 ## Summary
 
-- `play1`: new `qa/20261223b-s3/serve.py`, a page served by a standard-library-only server on 127.0.0.1. It reads `PORT` (default 8023). `/` serves the heading "QA-20261223B-S3 shop hours", the line "Open 9 to 17" and the title "Shop hours". Any other path answers 404 with the plain-text body `No such page`.
+- `play1`: new `qa/20261223b-s3/serve.py`, a page served by a standard-library-only server on 127.0.0.1. It reads `PORT` (default 8023). `/` serves the heading "QA-20261223B-S3 shop hours", the line "Open 9 to 18" and the title "Shop hours". Any other path answers 404 with the plain-text body `No such page`.
 - `play1`: new `tests/test_qa_20261223b_s3_web.py`. It starts `serve.py` as a subprocess on a free port and checks the title, the heading, the line and the 404 with its body.
+- **Departs from the story and the plan:** the line reads "Open 9 to 18", not "Open 9 to 17". The developer asked for this in the story chat, and the test checks the new line.
 - No other file changed, and `.factory/start.sh` is untouched, as the story asks.
 - A query string is ignored when matching `/`, so `/?a=1` serves the page. The story does not say how to treat one; the plan made this choice.
 - Tests added after the factory's checks: `main()` binds `("127.0.0.1", PORT)`, with 8023 when `PORT` is unset, and `/?x=1` serves the page.
 - **Gate finding PLAY-G1 is left open on purpose. A person should decide it.** The `play1.claims-dev:repo-gate` rule 1 wants Python source under `src/`. The story names `qa/20261223b-s3/serve.py` as the file, and the project's Start script already runs the page from that path, so moving it would break both the story and the preview. Either the gate gets an exception for `qa/`, or the story is changed to a `src/` path together with the Start script.
+- **No browser check.** Playwright could not run in the pod (missing system library `libatomic.so.1`), so the page was checked with curl only.
 - **The preview check was not done.** Nothing answered on :8023 in this pod. The preview runs from the project's Start script in Settings, which is outside the repository, and this build could not open it.
 
 ## Build notes
@@ -28,3 +30,23 @@
 
 - The gate raised PLAY-G1 again. Its note now offers a second way to close it: "or have a person confirm a qa/ exception to the rule".
 - **No code change.** The story names `qa/20261223b-s3/serve.py`, and the project's Start script runs the page from that path. Moving it under `src/` would go against the story and break the preview. A person has to decide: either confirm the `qa/` exception, or change the story and the Start script to a `src/` path, which a later turn can then make.
+
+## Turn 4: "Open 9 to 18"
+
+- The developer asked in the story chat for the line to read "Open 9 to 18", with the test updated to match. This departs from the story and the plan, which say "Open 9 to 17".
+- Changed `LINE` in `qa/20261223b-s3/serve.py` and the assertion in `tests/test_qa_20261223b_s3_web.py` (commit `6a35be9`).
+- `pytest -q`: the whole suite passed (the new file has 4 tests). Manual run on `PORT=18023`: `curl /` shows `<h1>QA-20261223B-S3 shop hours</h1>` and `<p>Open 9 to 18</p>`.
+- No screenshot: the pod had no browser. Turn 5 has the follow-up.
+- This turn's log edits were not kept when the turn ended. Turn 6 wrote them again.
+
+## Turn 5: screenshot with Playwright and Chromium
+
+- The developer asked for the screenshot with Playwright and Chromium, installed outside the repository, or to skip it if they cannot be installed.
+- `pip install playwright` into a temporary virtualenv under `/var/tmp` succeeded. `playwright install chromium` failed: Playwright's bundled Node driver needs the system library `libatomic.so.1`, which the pod does not have. Adding it needs a system package, so per the developer's fallback the screenshot was skipped. The temporary directory was removed, and nothing from it was committed.
+- The "Open 9 to 18" change is committed (turn 4). `pytest -q`: the whole suite passed again.
+- **Not verified in a browser:** the page was checked with curl only.
+
+## Turn 6: the factory's findings
+
+- F-3450c410: the Summary now says "Open 9 to 18" and records the departure from the story and the plan, made at the developer's request. The Turn 4 section is written again.
+- PLAY-G1: **still left open**, for the same reason as turns 2 and 3. The story names `qa/20261223b-s3/serve.py`, and the project's Start script runs the page from there. A person has to confirm a `qa/` exception to the gate, or change the story and the Start script to a `src/` path.
