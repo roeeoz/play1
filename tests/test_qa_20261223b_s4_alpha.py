@@ -9,4 +9,4 @@ def test_alpha_file_exists():
 
 
 def test_alpha_text():
-    assert ALPHA.read_text(encoding="utf-8").rstrip("\n") == "alpha one"
+    assert ALPHA.read_text(encoding="utf-8").splitlines() == ["alpha one"]
