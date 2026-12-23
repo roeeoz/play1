@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DC-1 Dark-mode toggle · Screens</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  body { background: var(--bg); }
+  .gallery { max-width: 1100px; margin: 0 auto; padding: var(--space-xl); }
+  h1 { font-size: var(--fs-xl); margin-bottom: var(--space-s); }
+  .intro { color: var(--muted); margin-bottom: var(--space-xl); }
+  h2 { font-size: var(--fs-l); margin-bottom: var(--space-xs); }
+  .note { color: var(--muted); font-size: var(--fs-s); margin-bottom: var(--space-m); }
+  .states { display: flex; gap: var(--space-l); flex-wrap: wrap; list-style: none; margin-bottom: var(--space-xl); }
+  .states a { display: block; padding: var(--space-m) var(--space-l); background: var(--surface); border: 1px solid var(--border);
+              border-radius: var(--radius); color: var(--link); font-weight: 600; text-decoration: none; min-width: 260px; }
+  .states a:hover { border-color: var(--teal); }
+  .states small { display: block; color: var(--muted); font-weight: 400; margin-top: var(--space-xs); }
+  h3 { font-size: var(--fs-m); margin-bottom: var(--space-s); }
+  ul.choices { padding-left: var(--space-l); display: grid; gap: var(--space-s); color: var(--muted); font-size: var(--fs-s); max-width: 80ch; }
+  ul.choices strong { color: var(--text); }
+</style>
+</head>
+<body>
+<main class="gallery">
+  <h1>DC-1 Dark-mode toggle · Screens</h1>
+  <p class="intro">Every screen and state in the approved inventory, drawn from concept A (Compact card) for desktop, landscape, 1280×800, on the m grid (12 columns, 24 px gutter, 32 px margin).</p>
+
+  <h2>01 Settings</h2>
+  <p class="note">New screen: a standalone page with one labelled “Dark mode” switch.</p>
+  <ul class="states">
+    <li><a href="settings.default.html">default<small>Light theme, switch off · desktop 1280×800</small></a></li>
+    <li><a href="settings.dark.html">dark<small>Dark theme, switch on · desktop 1280×800</small></a></li>
+  </ul>
+
+  <h3>Choices made</h3>
+  <ul class="choices">
+    <li><strong>The switch works on both pages.</strong> Flipping it changes the theme at once, with no script and no save button.</li>
+    <li><strong>Grid:</strong> the card spans 6 of the 12 columns (columns 4–9) and is centred, because play1 has no app shell.</li>
+    <li><strong>Dark theme:</strong> background #0B1220, surface #111827, text #F1F5F9. The switch is teal #0F766E when on in light mode and a lighter teal (#5EEAD4) in dark mode, so it stays visible.</li>
+    <li><strong>The first visit shows the default state</strong> (light theme). After that, the build is expected to keep the user's choice.</li>
+    <li><strong>Font:</strong> the system font stack. play1 ships no font files.</li>
+    <li><strong>No way back or navigation:</strong> the page is opened by its URL with no entry point, as approved.</li>
+    <li><strong>Left out:</strong> helper text and following the operating system's theme. Neither is in the inventory.</li>
+  </ul>
+</main>
+</body>
+</html>
