@@ -20,6 +20,7 @@ def render_page() -> str:
         "<head>\n"
         '<meta charset="utf-8">\n'
         f"<title>{TITLE}</title>\n"
+        "<style>body { background-color: lightyellow; }</style>\n"
         "</head>\n"
         "<body>\n"
         f"<h1>{HEADING}</h1>\n"
