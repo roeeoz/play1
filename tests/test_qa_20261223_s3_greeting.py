@@ -3,7 +3,7 @@ import pathlib
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 MODULE_PATH = REPO_ROOT / "qa" / "qa_20261218_s1_web.py"
-S3_LINE = '<p id="s3-line" class="qa-line">Hello from QA-20261223-S3</p>'
+S3_LINE = '<p id="s3-line" class="qa-line">Hello from QA-20261223-S3, round two</p>'
 
 
 def load_module():
