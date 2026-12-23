@@ -7,6 +7,8 @@ output can be used inside shell substitution. Any other argument is
 refused with one line on stderr and exit code 2. Standard library only.
 """
 
+from __future__ import annotations
+
 import sys
 
 GREETING = "בוקר טוב"
@@ -22,8 +24,12 @@ def main(argv: list[str]) -> int:
     if argv == ["--help"]:
         print(HELP_LINE)
         return 0
-    other = next((arg for arg in argv if arg != "--help"), argv[0])
-    print(f"boker.py: error: unrecognized argument: {other}", file=sys.stderr)
+    other = next((arg for arg in argv if arg != "--help"), None)
+    if other is None:
+        message = "boker.py: error: --help takes no other arguments"
+    else:
+        message = f"boker.py: error: unrecognized argument: {other}"
+    print(message, file=sys.stderr)
     return 2
 
 
