@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Inline</title><meta name="description" content="Compact centred column: Topic and Send on one row, wide message box">
+<link rel="stylesheet" href="tokens.css"><style>
+body{background:#fff}.lay{display:flex;min-height:100vh}.flow{flex:1;padding:32px;min-width:0}
+h1{margin:0 0 4px;font-size:24px}.intro{color:var(--muted);margin:0 0 32px}
+:root{--s:.2}@media(min-width:700px){:root{--s:.1}}@media(min-width:900px){:root{--s:.13}}@media(min-width:1100px){:root{--s:.2}}@media(min-width:1280px){:root{--s:.25}}@media(min-width:1600px){:root{--s:.38}}@media(min-width:2000px){:root{--s:.53}}@media(min-width:2400px){:root{--s:.68}}
+.row{display:flex;align-items:center;gap:0}.step{flex:none}.num{font-size:13px;color:var(--muted);font-weight:600;margin-bottom:6px}
+.thumb{display:block;width:calc(1280px*var(--s));height:calc(800px*var(--s));overflow:hidden;border:1px solid var(--line);border-radius:6px;position:relative}
+.thumb iframe{width:1280px;height:800px;border:0;transform:scale(var(--s));transform-origin:0 0;pointer-events:none;position:absolute;top:0;left:0}
+.name{display:block;margin-top:8px;color:var(--teal);font-weight:600}
+.arr{flex:none;width:170px;text-align:center;font-size:13px;color:var(--ink)}.arr span{display:block;margin-bottom:2px}
+.back{width:calc(2560px*var(--s) + 170px);margin-top:12px;text-align:center;font-size:13px}
+.note{color:var(--muted);font-size:13px;margin-top:28px}
+aside{flex:none;border-left:1px solid var(--line);background:var(--bg)}aside details{height:100%}aside details[open]{width:340px;padding:20px}
+aside summary{cursor:pointer;font-weight:600}aside details:not([open]) summary{writing-mode:vertical-rl;padding:16px 10px}aside ul{padding-left:18px;font-size:14px;list-style:disc}aside li{display:list-item;margin-bottom:6px}
+@media(max-width:700px){.lay{flex-direction:column}aside{border-left:0;border-top:1px solid var(--line)}aside details[open]{width:auto}aside details:not([open]) summary{writing-mode:horizontal-tb}}
+</style></head><body><div class="lay"><div class="flow">
+<h1>Send feedback — Inline</h1><p class="intro">Compact centred column: Topic and Send on one row, wide message box: the user picks a topic, writes a message, sends it and sees the thank-you.</p>
+<div class="row">
+<div class="step"><div class="num">01</div><a class="thumb" href="send-feedback.html"><iframe src="send-feedback.html" title="Send feedback"></iframe></a><a class="name" href="send-feedback.html">Send feedback</a></div>
+<div class="arr"><span>Clicks “Send”</span><svg width="150" height="14" viewBox="0 0 150 14"><path d="M4 7H140" stroke="#0F766E" stroke-width="2"/><path d="M138 1l10 6-10 6z" fill="#0F766E"/></svg></div>
+<div class="step"><div class="num">02</div><a class="thumb" href="send-feedback.sent.html"><iframe src="send-feedback.sent.html" title="Send feedback (sent)"></iframe></a><a class="name" href="send-feedback.sent.html">Send feedback (sent)</a></div>
+</div>
+<div class="back"><span>Clicks “Send another”</span><br><svg width="100%" height="30" viewBox="0 0 400 30" preserveAspectRatio="none"><path d="M360 2V18Q360 26 352 26H48Q40 26 40 18V8" stroke="#0F766E" stroke-width="2" fill="none" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/><path d="M34 10l6-9 6 9z" fill="#0F766E"/></svg></div>
+<p class="note">Shown at desktop 1280×800, the only device the approved structure names (internal tool, desktop only).</p>
+</div><aside><details open><summary>Choices made in this prototype</summary><ul>
+<li>Send is a teal primary button (brand rule); in the prototype it simply goes to the sent state.</li>
+<li>Topic starts on “Bug”, the first option, as the structure assumes.</li>
+<li>Empty Message: the browser’s required check blocks sending; no extra state drawn.</li>
+<li>“Sent” replaces the form in place; the “Send feedback” heading stays.</li>
+<li>No navigation, header or dialogs, as the story asks.</li>
+<li>Font: system font stack (no product font exists).</li>
+</ul></details></aside></div></body></html>
