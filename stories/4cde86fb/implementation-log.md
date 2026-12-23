@@ -43,3 +43,11 @@
 ### Turn 7: the factory's checks again
 
 15. The same four findings came back. The log points in F-fab23123 and F-716726e1 (the first Summary bullet, and the wrong commit named in Turn 4) were already corrected in Turn 5: the Summary names both hand commits, and Turn 4 now names `e040b0d`. Everything else is unchanged and waits on a person. `CI_FAIL` and the comment line are their own commits. PLAY-G1 needs a choice between the story's folder rule and the gate's layout rule, which has not been made. F-4e1b44c9: the plan is the approved document, so the build does not edit it.
+
+### Turn 8: CI `gate` failure again
+
+16. The `gate` job failed at `1b34159`, again because of `CI_FAIL` (added by a person in `85b9030`, unchanged since). The only new commit is the log. The marker was left in place for the same reason as Turns 4 and 6.
+
+### Turn 9: the factory's checks again
+
+17. The same four findings came back word for word, with no new commit from a person and no decision from the developer. Nothing changed; the reasons are the same as in Turns 5 and 7. The log points they repeat were corrected in Turn 5.
