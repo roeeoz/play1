@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Centered</title>
+<meta name="description" content="A single centred card: the status line large, Refresh under it.">
+<link rel="stylesheet" href="tokens.css"><style>
+:root{--scale:.3}
+@media (min-width:900px){:root{--scale:.36}}
+@media (min-width:1200px){:root{--scale:.5}}
+@media (min-width:1600px){:root{--scale:.7}}
+@media (min-width:2400px){:root{--scale:1}}
+body{display:flex;min-height:100vh}
+.flow{flex:1;padding:var(--s4);min-width:0}
+.flow h1{margin:0 0 var(--s1)} .flow>p{color:var(--muted);margin:0 0 var(--s4)}
+.step{display:inline-block}
+.num{font-size:13px;font-weight:700;color:var(--teal);margin-bottom:6px}
+.thumb{width:calc(1280px * var(--scale));height:calc(800px * var(--scale));overflow:hidden;border:1px solid var(--line);border-radius:6px;background:#fff;display:block}
+.thumb iframe{width:1280px;height:800px;border:0;transform:scale(var(--scale));transform-origin:0 0;pointer-events:none}
+.name{display:block;margin-top:var(--s1);color:var(--teal);font-weight:600}
+.loopbox{position:relative;width:calc(1280px * var(--scale));height:90px;margin-top:4px} .loop{display:block;width:100%;height:90px} .looplbl{position:absolute;left:0;right:0;top:44px;text-align:center;font-size:14px;color:var(--ink)}
+.note{color:var(--muted);font-size:14px;margin-top:var(--s3)}
+aside{border-left:1px solid var(--line);background:var(--card)}
+aside details{width:340px;height:100%;padding:var(--s3)}
+aside details:not([open]){width:44px;padding:var(--s2) 8px}
+aside details:not([open]) summary{writing-mode:vertical-rl}
+summary{font-weight:700;cursor:pointer}
+aside li{margin-bottom:var(--s1);font-size:14px;line-height:1.45}
+@media (max-width:700px){body{flex-direction:column} aside{border-left:0;border-top:1px solid var(--line)} aside details{width:auto}}
+</style></head>
+<body>
+<main class="flow">
+<h1>Service status — Centered</h1>
+<p>An internal user opens the page, reads one line of status and clicks Refresh to check again.</p>
+<div class="step">
+<div class="num">01</div>
+<a class="thumb" href="service-status.html"><iframe src="service-status.html" title="Service status"></iframe></a>
+<a class="name" href="service-status.html">Service status</a>
+<div class="loopbox"><svg class="loop" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true">
+<path d="M300 0 V70 Q300 84 286 84 H114 Q100 84 100 70 V8" fill="none" stroke="#0F766E" stroke-width="2" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/>
+<path d="M93 14 L100 2 L107 14" fill="none" stroke="#0F766E" stroke-width="2" vector-effect="non-scaling-stroke"/>
+</svg>
+<div class="looplbl">Clicks “Refresh”</div></div>
+</div>
+<p class="note">Shown at desktop 1280×800, the only device the approved structure names (internal tool).</p>
+</main>
+<aside><details open><summary>Choices made in this prototype</summary><ul>
+<li>A centred card holds the whole page: the product has no layout yet, so its content sits in the middle of the window.</li>
+<li>Refresh is the primary action: teal #0F766E with white text, per the brand rule.</li>
+<li>Refresh reloads the same page; there is no loading or failed-check state (structure: exactly two states).</li>
+<li>The prototype shows the default "ok" state; the Design step draws "down" (Service is down).</li>
+<li>The system font stack is used: the product ships no font.</li>
+</ul></details></aside>
+</body></html>
