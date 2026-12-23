@@ -1,0 +1,12 @@
+:root{
+  --banner:#0B6E4F; --on-banner:#FFFFFF;
+  --ink:#1F2933; --muted:#52606D; --line:#D9E2EC; --page:#F5F7FA; --surface:#FFFFFF;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:32px;--s6:48px;--s7:64px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--font);color:var(--ink);background:var(--page)}
+a{color:var(--banner)}
+.proto-back{font-size:13px;color:var(--muted)}

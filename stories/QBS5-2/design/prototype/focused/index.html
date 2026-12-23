@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Focused</title><meta name="description" content="Large centred banner card; the code is the only thing on the screen.">
+<link rel="stylesheet" href="tokens.css">
+<style>
+body{display:flex;min-height:100vh;background:var(--page)}
+.flow{flex:1;min-width:0;padding:var(--s5)}
+h1{margin:0 0 var(--s2);font-size:24px}
+.intro{margin:0 0 var(--s5);color:var(--muted);max-width:720px}
+.row{display:flex;align-items:center;gap:var(--s3)}
+.arrow{display:flex;flex-direction:column;align-items:center;min-width:170px;color:var(--banner)}
+.arrow span{font-size:13px;color:var(--ink);text-align:center;margin-bottom:var(--s1)}
+.arrow svg{display:block}
+.screen{--scale:.3}
+.step{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:var(--s1)}
+.thumb{display:block;width:calc(1280px*var(--scale));height:calc(800px*var(--scale));overflow:hidden;border:1px solid var(--line);border-radius:8px;background:#fff}
+.thumb iframe{width:1280px;height:800px;border:0;transform:scale(var(--scale));transform-origin:0 0;pointer-events:none}
+.name{display:block;margin-top:var(--s2);font-weight:600}
+.sub{font-size:13px;color:var(--muted)}
+.sizes{margin-top:var(--s5);font-size:13px;color:var(--muted)}
+@media (min-width:1100px){.screen{--scale:.38}}
+@media (min-width:1500px){.screen{--scale:.5}}
+@media (min-width:2000px){.screen{--scale:.65}}
+@media (min-width:2400px){.screen{--scale:.8}}
+aside{flex:none;border-left:1px solid var(--line);background:var(--surface)}
+aside details{height:100%}
+aside details[open]{width:340px;padding:var(--s4)}
+aside summary{cursor:pointer;font-weight:700}
+aside details:not([open]){width:44px;padding:var(--s3) var(--s2)}
+aside details:not([open]) summary{writing-mode:vertical-rl}
+aside li{margin-bottom:var(--s2);font-size:14px}
+@media (max-width:700px){body{flex-direction:column}aside{border-left:0;border-top:1px solid var(--line)}aside details[open],aside details:not([open]){width:auto}aside details:not([open]) summary{writing-mode:horizontal-tb}}
+</style></head><body>
+<div class="flow">
+<h1>Focused — Reference code banner</h1>
+<p class="intro">The user opens the internal tool on a desktop, sees the reference code in a prominent banner and reads it; the screen has no other actions.</p>
+<div class="row">
+<div class="arrow"><span>Opens the reference code screen, from the internal tool</span>
+<svg width="150" height="16" viewBox="0 0 150 16" aria-hidden="true"><path d="M2 8H140" stroke="currentColor" stroke-width="2" fill="none"/><path d="M138 2l10 6-10 6z" fill="currentColor"/></svg></div>
+<div class="screen"><div class="step">01</div>
+<a class="thumb" href="reference-code.html"><iframe src="reference-code.html" title="Reference code"></iframe></a>
+<a class="name" href="reference-code.html">Reference code</a><div class="sub">New screen</div></div>
+<div class="arrow"><span>Reads the code — done, no further actions</span>
+<svg width="150" height="16" viewBox="0 0 150 16" aria-hidden="true"><path d="M2 8H140" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4" fill="none"/><path d="M138 2l10 6-10 6z" fill="currentColor"/></svg></div>
+</div>
+<p class="sizes">Shown at desktop 1280×800 only: the approved structure names one device (internal system, desktop).</p>
+</div>
+<aside><details open><summary>Choices made in this prototype</summary><ul>
+<li>Direction: one large centred card, code at 64 px, nothing else on the page.</li>
+<li>Code and banner colour exactly as notes.md: ZEBRA-QUARTZ-7413 on #0B6E4F, white text (contrast about 6.5:1).</li>
+<li>Short label "Reference code" beside the code, as the structure assumes.</li>
+<li>Code set in a monospace font, so similar characters stay easy to tell apart (risk RK1).</li>
+<li>No logo, navigation or font file: the product has no screens or brand assets today; system font stack.</li>
+<li>Only the default state; the next step draws no loading or error state, as the structure assumes.</li>
+<li>"Back to the prototype flow" at the bottom is a prototype link only, not part of the screen.</li>
+</ul></details></aside>
+</body></html>
