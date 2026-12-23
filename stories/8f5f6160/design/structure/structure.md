@@ -2,7 +2,7 @@
 
 ## What changes
 - After this story: the user opens one page and sees at a glance that all systems are operational.
-- Adds: `Status page` (a page holding only a status banner, "All systems operational").
+- Adds: `Status page` (a page holding only a green status banner, "All systems operational").
 - Changes: none. Removes: none.
 - Shows the change in existing components: none.
 - Every other screen: none in the journey; the product has no screens yet.
@@ -30,7 +30,7 @@ flowchart LR
 ## Screen inventory
 | screen | purpose | main elements | states | based on |
 | --- | --- | --- | --- | --- |
-| Status page | show overall system status | status banner with text "All systems operational" | default | new |
+| Status page | show overall system status | green status banner with text "All systems operational" | default | new |
 
 ## Open branches
 none
