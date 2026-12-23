@@ -34,5 +34,5 @@ flowchart LR
 
 ## Open branches
 - **Label beside the code:** should the banner carry a short label (e.g. "Reference code") or the code alone? Assumed a short English label, so the user knows what the code is; the code itself stays exactly as in notes.md.
-- **Banner colour vs. brand teal:** notes.md sets a green background, not the brand teal #0F766E. Assumed notes.md wins, as the PRD (§7) assumes: the teal rule covers primary action buttons only, and this screen has none.
+- **Banner colour vs. brand teal — decided:** notes.md wins (designer's decision). The banner background is the colour notes.md sets, not the brand teal #0F766E, which covers primary action buttons only.
 - **Loading / error states:** the screen shows a fixed code and no data load. Assumed `default` only; no loading, empty or error state.
