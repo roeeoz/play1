@@ -1,8 +1,8 @@
 ## Summary
 
-- `play1`: new `qa/20261223b-s3/serve.py`, a page served by a standard-library-only server on 127.0.0.1. It reads `PORT` (default 8023). `/` serves the heading "QA-20261223B-S3 shop hours", the line "Open 9 to 18" and the title "Shop hours", on a light yellow background. Any other path answers 404 with the plain-text body `No such page`.
+- `play1`: new `qa/20261223b-s3/serve.py`, a page served by a standard-library-only server on 127.0.0.1. It reads `PORT` (default 8023). `/` serves the heading "QA-20261223B-S3 shop hours", the line "Open 9 to 18" and the title "Shop hours", on a light yellow background, with the heading in dark green. Any other path answers 404 with the plain-text body `No such page`.
 - `play1`: new `tests/test_qa_20261223b_s3_web.py`. It starts `serve.py` as a subprocess on a free port and checks the title, the heading, the line and the 404 with its body.
-- **Departs from the story and the plan:** the line reads "Open 9 to 18", not "Open 9 to 17". The page background is also light yellow. The developer asked for both in the story chat, and the test checks both.
+- **Departs from the story and the plan:** the line reads "Open 9 to 18", not "Open 9 to 17". The page background is also light yellow, and the heading is dark green. The developer asked for both in the story chat, and the test checks both.
 - No other file changed, and `.factory/start.sh` is untouched, as the story asks.
 - A query string is ignored when matching `/`, so `/?a=1` serves the page. The story does not say how to treat one; the plan made this choice.
 - Tests added after the factory's checks: `main()` binds `("127.0.0.1", PORT)`, with 8023 when `PORT` is unset, and `/?x=1` serves the page.
@@ -65,5 +65,17 @@
 - Ran the server on `PORT=18023` and used `playwright screenshot` to save `shop-hours-page-light-yellow.png` and `nope-404-no-such-page.png` in the story's screenshot folder, not in the repository. In the first, the heading and "Open 9 to 18" sit on a light yellow background. The second shows "No such page", and curl confirmed the 404 status.
 
 ## Turn 9: PLAY-G1 again
+
+- The gate raised PLAY-G1 again, with the same rule and no new information. **No code change.** The story names `qa/20261223b-s3/serve.py`, and the project's Start script runs the page from that path. Whether to waive the rule for `qa/`, or to change the story and the Start script to a `src/` path, is for the person who merges to decide.
+
+## Turn 10: dark green heading
+
+- The developer asked for a dark green heading.
+- `qa/20261223b-s3/serve.py`: the page's `<style>` adds `h1 { color: darkgreen; }`. This departs from the plan, at the developer's request.
+- `tests/test_qa_20261223b_s3_web.py`: the `/` test also checks for `h1 { color: darkgreen; }`.
+- `pytest -q`: the whole suite passed. A Playwright screenshot of `/`, `shop-hours-dark-green-heading.png`, shows the heading in dark green on the light yellow background.
+- PLAY-G1 is still open, as in turn 9.
+
+## Turn 11: PLAY-G1 again
 
 - The gate raised PLAY-G1 again, with the same rule and no new information. **No code change.** The story names `qa/20261223b-s3/serve.py`, and the project's Start script runs the page from that path. Whether to waive the rule for `qa/`, or to change the story and the Start script to a `src/` path, is for the person who merges to decide.
