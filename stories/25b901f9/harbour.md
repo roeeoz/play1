@@ -3,6 +3,7 @@
 - The launch codeword is **MARZIPAN-4417**.
 - The harbour master is Odelia Brenner.
 - The pier has 23 berths.
+- The pier was opened in 1931.
 
 | Item | Detail |
 | --- | --- |
