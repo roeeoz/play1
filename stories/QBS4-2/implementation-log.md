@@ -4,6 +4,7 @@
 - No other repository content changed. The only other files in the branch are the platform's plan folder `stories/QBS4-2/`.
 - Departure from the plan: the plan had the test compare `.rstrip("\n")`; it now compares `splitlines()`, after review finding F-f3c100c3 (see Round 2).
 - Review finding F-f3c100c3 is fixed: the test no longer accepts extra trailing blank lines.
+- At the chat's request, the test file now opens with the comment `# Checks the alpha note.`
 - Verified here: the new test passes, the full `pytest` gate passes, and the test fails when the file's text is changed.
 
 ## Log
@@ -22,3 +23,9 @@
 - Committed as `test(QBS4-2): check alpha.txt holds exactly one line (review F-f3c100c3)`.
 - Checked by temporarily rewriting the file: `alpha one\n\n\n` fails, `alpha two\n` fails, and `alpha one` without a newline passes. Then I restored the file with `git checkout`; it is `alpha one\n` again.
 - Full `pytest`: all passed. I removed the run leftovers again.
+
+## Round 3: chat request, header comment
+
+- As asked in the story chat, I added the line `# Checks the alpha note.` at the top of `tests/test_qa_20261223b_s4_alpha.py`. Nothing else changed.
+- Committed as `test(QBS4-2): add a header comment to the alpha test`.
+- `pytest tests/test_qa_20261223b_s4_alpha.py`: 2 passed. I removed the run leftovers.
