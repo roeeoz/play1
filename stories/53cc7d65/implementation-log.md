@@ -50,3 +50,8 @@
 
 - F-3450c410: the Summary now says "Open 9 to 18" and records the departure from the story and the plan, made at the developer's request. The Turn 4 section is written again.
 - PLAY-G1: **still left open**, for the same reason as turns 2 and 3. The story names `qa/20261223b-s3/serve.py`, and the project's Start script runs the page from there. A person has to confirm a `qa/` exception to the gate, or change the story and the Start script to a `src/` path.
+
+## Turn 7: PLAY-G1 again
+
+- The gate raised PLAY-G1 again with the same rule. Its note now says the finding can also close if "a person waive[s] the rule for qa/ throwaway pages".
+- **No code change.** The story names `qa/20261223b-s3/serve.py`, and the project's Start script runs the page from that path. Moving the file is not this build's call. The person who merges decides whether to waive the rule for `qa/`, or to change the story and the Start script to a `src/` path.
