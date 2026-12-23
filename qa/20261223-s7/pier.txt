@@ -1,0 +1,4 @@
+The pier has 23 berths.
+Ben is at berth 2.
+Local only.
+Second local only.
