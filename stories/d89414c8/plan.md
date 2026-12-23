@@ -1,0 +1,41 @@
+# Plan: QA-20261223-S3, a second line on the greeting page
+
+## Context
+
+The greeting page in `qa/qa_20261218_s1_web.py` is served on :8000 by `.factory/start.sh`. Under its existing paragraph it must show one more line: `Hello from QA-20261223-S3`. That text lives in a new file, `qa/20261223-s3/greeting.txt`, and the page reads it from there. The story asks for one small test and no other change.
+
+Repo facts, checked in the checkout:
+- **The page's paragraphs.** `render_page()` emits `<h1>{GREETING}</h1>` followed by exactly one paragraph, `<p>Served from the story preview</p>` (`qa/qa_20261218_s1_web.py:22-23`). That paragraph is the "existing paragraph" the story means.
+- **How the greeting is inserted.** `GREETING` goes into the page through a plain f-string, without HTML-escaping (`qa/qa_20261218_s1_web.py:22`).
+- **What the existing test checks.** `tests/test_qa_20261218_s1_web.py` only uses substring checks (`... in page` / `... in body`, lines 20, 25, 40-41). None of them is a full-page or end-of-page match, so a line added after the paragraph leaves it passing, unedited.
+- **Where tests run from.** `pyproject.toml:28` sets `testpaths = ["tests"]`, and the CI step runs `pytest` (`.github/workflows/ci.yml:23-24`, also described in `.factory/testing.md`). Only tests under `tests/` run in CI.
+- **How tests load the module.** The existing test loads the module by file path with `importlib.util` (it is not a package).
+
+## Change (repo `play1`)
+
+| File | Change |
+|---|---|
+| `qa/20261223-s3/greeting.txt` (new) | One line: `Hello from QA-20261223-S3`, ending with a newline. |
+| `qa/qa_20261218_s1_web.py` (modify) | Add `import pathlib` and `S3_GREETING_PATH = pathlib.Path(__file__).resolve().parent / "20261223-s3" / "greeting.txt"`. In `render_page()`, read the file as UTF-8, `.strip()` it and emit `<p>{text}</p>\n` right after the `Served from the story preview` paragraph. Change nothing else in the module. |
+| `tests/test_qa_20261223_s3_greeting.py` (new) | One test (see below). |
+
+## Decisions
+
+- **When the file is read.** It is read on every `render_page()` call, not once at import. Two reasons: an edit to `greeting.txt` shows on the next request without a restart, and the test can point the module-level `S3_GREETING_PATH` at another file.
+- **Where the path comes from.** The path is relative to the module's own location, not the working directory. That works both from `start.sh` (which runs from the repo root) and from pytest.
+- **Markup.** The new line is a plain `<p>`, the same element as the line above it. The text is not HTML-escaped, the same as `GREETING` today.
+
+## Test
+
+`tests/test_qa_20261223_s3_greeting.py` holds one test function. It loads the module by path, as the existing web test does, and checks two things:
+1. `render_page()` contains `<p>Served from the story preview</p>\n<p>Hello from QA-20261223-S3</p>`. This checks the shipped text and its place under the existing paragraph.
+2. With `monkeypatch.setattr(module, "S3_GREETING_PATH", tmp_file)`, where `tmp_file` is a `tmp_path` file holding other text (e.g. `Temp line`), `render_page()` shows `<p>Temp line</p>` and no longer shows the shipped line. This proves the page reads the line from the file and does not hardcode it.
+
+Verification:
+- Run `pip install -e ".[test]" && pytest`; the whole suite must pass, including the unchanged S1 web tests.
+- Optionally run `PORT=8000 python3 qa/qa_20261218_s1_web.py` and `curl localhost:8000/` to see the new line.
+
+## Departures / left out
+
+- **The test is a new file, not part of the existing test file.** The story's "change nothing else" is read as leaving `tests/test_qa_20261218_s1_web.py` untouched. The new test goes under `tests/` so that CI collects it.
+- **Left out:** no changes to `.factory/start.sh`, the page title, the heading or the existing paragraph, and no handling for a missing `greeting.txt` (the file ships with the code).
