@@ -1,0 +1,29 @@
+/* Prototype tokens. play1 has no stylesheet of its own; the brand rule fixes teal #0F766E. */
+:root {
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --teal: #0F766E;
+  --teal-light: #5EEAD4;
+  --space-xs: 4px; --space-s: 8px; --space-m: 16px; --space-l: 24px; --space-xl: 32px; --space-xxl: 64px;
+  --radius: 12px;
+  --fs-s: 14px; --fs-m: 16px; --fs-l: 20px; --fs-xl: 28px; --fs-xxl: 40px;
+  /* light theme */
+  --bg: #F8FAFC; --surface: #FFFFFF; --text: #0F172A; --muted: #475569; --border: #E2E8F0;
+  --track-off: #CBD5E1; --track-on: var(--teal); --thumb: #FFFFFF; --link: var(--teal);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font); background: var(--bg); color: var(--text); }
+/* the theme switch: a visually hidden checkbox before the app drives the whole page with CSS only */
+.theme-input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.app { min-height: 100vh; background: var(--bg); color: var(--text); transition: background .2s, color .2s; }
+.theme-input:checked ~ .app {
+  --bg: #0B1220; --surface: #111827; --text: #F1F5F9; --muted: #94A3B8; --border: #1F2937;
+  --track-off: #334155; --track-on: var(--teal-light); --thumb: #0B1220;
+}
+.switch { position: relative; display: inline-block; flex: none; border-radius: 999px; background: var(--track-off); transition: background .2s; cursor: pointer; }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; border-radius: 50%; background: var(--thumb); box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform .2s; }
+.theme-input:checked ~ .app .switch { background: var(--track-on); }
+.theme-input:focus-visible ~ .app .switch { outline: 3px solid var(--teal); outline-offset: 3px; }
+/* Concept B · Spotlight */
+.switch { width: 96px; height: 52px; }
+.switch::after { top: 6px; left: 6px; width: 40px; height: 40px; }
+.theme-input:checked ~ .app .switch::after { transform: translateX(44px); }

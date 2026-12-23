@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept B · Spotlight</title>
+<meta name="description" content="one large centred switch with its label below, no card">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  :root { --scale: 0.3; }
+  @media (min-width: 900px)  { :root { --scale: 0.34; } }
+  @media (min-width: 1200px) { :root { --scale: 0.44; } }
+  @media (min-width: 1600px) { :root { --scale: 0.6; } }
+  @media (min-width: 2000px) { :root { --scale: 0.75; } }
+  @media (min-width: 2400px) { :root { --scale: 0.9; } }
+  body { background: var(--bg); }
+  .layout { display: flex; min-height: 100vh; }
+  .flow { flex: 1; min-width: 0; padding: var(--space-xl); }
+  .flow h1 { font-size: var(--fs-xl); margin-bottom: var(--space-s); }
+  .intro { color: var(--muted); margin-bottom: var(--space-xl); max-width: 70ch; }
+  .row { display: flex; align-items: flex-start; gap: var(--space-l); }
+  .step { display: flex; flex-direction: column; gap: var(--space-s); }
+  .num { font-size: var(--fs-s); font-weight: 700; color: var(--teal); }
+  .thumb { width: calc(1280px * var(--scale)); height: calc(800px * var(--scale)); overflow: hidden;
+           border: 1px solid var(--border); border-radius: 8px; background: #fff; box-shadow: 0 2px 8px rgba(15,23,42,.08); }
+  .thumb a { display: block; width: 100%; height: 100%; }
+  .thumb iframe { width: 1280px; height: 800px; border: 0; transform: scale(var(--scale)); transform-origin: 0 0; pointer-events: none; }
+  .name { font-weight: 600; color: var(--link); text-decoration: none; }
+  .name:hover { text-decoration: underline; }
+  .sub { font-size: var(--fs-s); color: var(--muted); }
+  .loop { width: calc(1280px * var(--scale)); margin-top: var(--space-s); color: var(--teal); }
+  .loop-label { font-size: var(--fs-s); color: var(--text); text-align: center; margin-bottom: 2px; }
+  .loop svg { display: block; width: 100%; height: 48px; overflow: visible; }
+  .sizes { margin-top: var(--space-xl); font-size: var(--fs-s); color: var(--muted); }
+  aside { flex: none; border-left: 1px solid var(--border); background: var(--surface); }
+  aside details { height: 100%; }
+  aside details[open] { width: 340px; padding: var(--space-l); }
+  aside summary { cursor: pointer; font-weight: 700; color: var(--text); }
+  aside details:not([open]) { width: 44px; padding: var(--space-m) var(--space-s); }
+  aside details:not([open]) summary { writing-mode: vertical-rl; list-style: none; }
+  aside ul { margin-top: var(--space-m); padding-left: var(--space-m); display: grid; gap: var(--space-s); font-size: var(--fs-s); color: var(--muted); }
+  aside strong { color: var(--text); }
+  @media (max-width: 700px) {
+    .layout { flex-direction: column; }
+    aside { border-left: 0; border-top: 1px solid var(--border); }
+    aside details[open], aside details:not([open]) { width: auto; }
+    aside details:not([open]) summary { writing-mode: horizontal-tb; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <main class="flow">
+    <h1>Concept B · Spotlight</h1>
+    <p class="intro">The switch is the whole page: a large title, then one big switch with the label “Dark mode” under it, centred and spaced out, with no card.</p>
+    <div class="row">
+      <div class="step">
+        <span class="num">01</span>
+        <div class="thumb"><a href="settings.html"><iframe src="settings.html" title="Settings"></iframe></a></div>
+        <a class="name" href="settings.html">Settings</a>
+        <span class="sub">New screen</span>
+        <div class="loop">
+          <div class="loop-label">Turns “Dark mode” on or off (stays on Settings)</div>
+          <svg viewBox="0 0 400 48" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M330 2 V30 Q330 44 316 44 H84 Q70 44 70 30 V10" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/>
+            <path d="M63 14 L70 2 L77 14 Z" fill="currentColor"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <p class="sizes">Shown at desktop, landscape, 1280×800: the only device the approved structure names (internal system, desktop only).</p>
+  </main>
+  <aside>
+    <details open>
+      <summary>Choices made in this prototype</summary>
+      <ul>
+        <li><strong>Click the switch.</strong> It works on the page and in the full-size view. Flipping it turns the whole page dark at once, which shows the structure's dark state on the same page.</li>
+        <li><strong>No save button.</strong> The theme applies as soon as the switch is flipped, as the structure assumes.</li>
+        <li><strong>First visit is light</strong>, with the switch off.</li>
+        <li><strong>No way back and no navigation.</strong> Settings is a standalone page opened by its URL with no entry point, as you asked. No other link was added.</li>
+        <li><strong>No shell.</strong> play1 has no app shell or stylesheet, so the content is centred. The font is the system font stack.</li>
+        <li><strong>Teal #0F766E</strong> (the brand colour) is used for the switch when it is on; a lighter teal is used in dark mode so the switch stays visible. The page has no primary button.</li>
+        <li><strong>Left out:</strong> helper text under the toggle, and following the operating system's theme. Neither is in the inventory.</li>
+        <li><strong>Next step</strong> draws Settings in the <em>default</em> (light) and <em>dark</em> states at 1280×800.</li>
+      </ul>
+    </details>
+  </aside>
+</div>
+</body>
+</html>
