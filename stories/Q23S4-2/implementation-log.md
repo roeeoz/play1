@@ -35,3 +35,8 @@
 
 - `PLAY-G1`, F-d227ef72 and F-338bfe9e came back unchanged. There is still no answer in the story chat to the choice in the Summary, and Q23S4-1 is still not on `main`, with no branch for it on origin. I left all three open for the reason given in Turn 3. The gate's suggested move to `tests/test_qa_20261223_s4_greeting.py` would break the story's two explicit requirements: the test's path, and no change outside `qa/20261223-s4/`. I make that move only if the developer widens the scope.
 - No code change in this turn.
+
+## Turn 5 (2026-12-23): the findings once more, the last repair round
+
+- Nothing changed: `PLAY-G1`, F-d227ef72 and F-338bfe9e are as before. The developer has not answered in the story chat, and Q23S4-1 is not on `main` or on any origin branch. I left all three open, for the reasons in Turn 3 and Turn 4. They stay listed in the merge request for the person who merges it, with the two options in the Summary.
+- No code change in this turn.
