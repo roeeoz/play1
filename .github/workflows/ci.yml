@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, develop]
+    branches: [main, develop, qa-20261223b-s4-base]
   pull_request:
 
 permissions:
@@ -36,3 +36,12 @@ jobs:
             exit 1
           fi
           echo "No CI_FAIL marker — gate green."
+
+  slow-tests:
+    name: slow-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: A slow check that always passes
+        run: sleep 240
