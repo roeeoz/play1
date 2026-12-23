@@ -1,0 +1,6 @@
+
+:root{--green:#15803D;--ink:#1F2937;--bg:#F8FAFC;--card:#FFFFFF;--line:#E2E8F0;--muted:#64748B;
+--font:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink)}
+a{color:var(--green)}

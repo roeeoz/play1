@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Card</title>
+<meta name="description" content="The date in a compact card, centred on the page.">
+<link rel="stylesheet" href="tokens.css">
+<style>
+:root{--s:.3}
+@media (min-width:900px){:root{--s:.4}}
+@media (min-width:1300px){:root{--s:.55}}
+@media (min-width:1800px){:root{--s:.75}}
+@media (min-width:2400px){:root{--s:.95}}
+.wrap{display:flex;min-height:100vh}
+.flow{flex:1;padding:32px}
+h1{margin:0 0 8px;font-size:24px} .intro{margin:0 0 32px;color:var(--muted)}
+.step{color:var(--muted);font-size:13px;margin-bottom:6px}
+.thumb{width:calc(1280px * var(--s));height:calc(800px * var(--s));overflow:hidden;border:1px solid var(--line);border-radius:6px;background:#fff}
+.thumb iframe{width:1280px;height:800px;border:0;transform:scale(var(--s));transform-origin:0 0;pointer-events:none}
+.name{display:block;margin-top:8px;font-weight:600}
+.note{margin-top:32px;color:var(--muted);font-size:14px}
+aside{border-left:1px solid var(--line);background:var(--card)}
+aside details[open]{width:340px;padding:24px;height:100%}
+aside details:not([open]) summary{writing-mode:vertical-rl;padding:16px 10px}
+summary{cursor:pointer;font-weight:600}
+aside li{margin:8px 0;font-size:14px}
+@media (max-width:700px){.wrap{flex-direction:column} aside{border-left:0;border-top:1px solid var(--line)} aside details[open]{width:auto} aside details:not([open]) summary{writing-mode:horizontal-tb}}
+</style></head>
+<body><div class="wrap">
+<section class="flow">
+<h1>Card</h1>
+<p class="intro">An internal developer opens the Date page and sees today's date in green.</p>
+<div class="step">01</div>
+<a href="date-page.html" class="thumb" style="display:block"><iframe src="date-page.html" title="Date page"></iframe></a>
+<a class="name" href="date-page.html">Date page</a>
+<p class="note">Shown at desktop 1280×800, the only device in the approved structure.</p>
+</section>
+<aside><details open><summary>Choices made in this prototype</summary><ul>
+<li>The date in a compact card, centred on the page.</li>
+<li>Date written in full: "Wednesday, 23 December 2026" (sample for today).</li>
+<li>All of the page's text is green, #15803D, as you decided.</li>
+<li>The "Back to overview" link only goes back to this overview; the product has no shell to take.</li>
+<li>Next step draws the single default state.</li>
+</ul></details></aside>
+</div></body></html>
