@@ -19,3 +19,7 @@
 
 6. PLAY-G1: read the gate's rules (`plugins/.../repo-gate/SKILL.md`). Rule 1 has no exception for `qa/`, and the story requires the test inside `qa/20261223-s4/`. These conflict, so the code was left unchanged and the conflict is put to the developer (see Summary).
 7. F-4e1b44c9: no change. The departure is already recorded, and the plan is not the build's to edit.
+
+### Turn 3: the factory's checks again
+
+8. The same two findings came back unchanged, and the developer has not decided on PLAY-G1 yet. The story's text still requires the test beside the page and nothing outside `qa/20261223-s4/`, so the test was not moved. Both findings stay open for the reviewer, as recorded in the Summary. Once the story or the gate's rule changes, moving the test is a one-file change.
