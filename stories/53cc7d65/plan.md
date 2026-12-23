@@ -19,7 +19,12 @@ This story copies that script's shape: a `render_page()` function, a
 - `Handler(http.server.BaseHTTPRequestHandler)` handles `do_GET`:
   - For path `/` (any `?query` is dropped first), it answers 200 with
     `Content-Type: text/html; charset=utf-8`, a `Content-Length` header and the page.
-  - For any other path, it calls `self.send_error(404)`.
+  - For any other path, it answers 404 with
+    `Content-Type: text/plain; charset=utf-8`, a `Content-Length` header and
+    the exact body `No such page`, with no trailing newline. It writes this
+    response itself instead of calling `send_error`, which would send an HTML
+    error page. Keep the text in a constant: `NOT_FOUND = "No such page"`.
+    This body was added at the developer's request; the story asks only for a 404.
 - `main()` sets `port = int(os.environ.get("PORT", "8023"))`, creates
   `http.server.HTTPServer(("127.0.0.1", port), Handler)` and calls `serve_forever()`.
 - The file ends with `if __name__ == "__main__": main()`.
@@ -39,7 +44,8 @@ The test runs `serve.py` itself, through its own startup path, as the story desc
     times out, call `kill()`.
 - **Tests:**
   - GET `/`: the body contains `<h1>QA-20261223B-S3 shop hours</h1>` and `Open 9 to 17`.
-  - GET `/nope`: `urllib.request.urlopen` raises `urllib.error.HTTPError` with code 404.
+  - GET `/nope`: `urllib.request.urlopen` raises `urllib.error.HTTPError` with
+    code 404. The error's body, read with `err.read().decode()`, equals `No such page`.
 
 This covers the whole chain: `main()` reads `PORT`, binds 127.0.0.1 and serves
 the real server. No fake server and no separate `main()` test are needed.
@@ -52,8 +58,11 @@ the real server. No fake server and no separate `main()` test are needed.
 - **The free port comes from binding a socket to port 0 and then releasing it.**
   Another process could take the port in the brief gap before the server binds
   it. This is the usual small risk of the technique, and it is acceptable here.
-- **What counts as `/`.** Only the exact path `/`, with or without a query
-  string, serves the page. Every other path answers 404.
+- **What counts as `/`.** The story does not say how a query string is
+  treated. The server compares only the path part, because a query string is
+  not part of the path. The build log notes this choice. Only the exact path `/`, with or without a query
+  string, serves the page. Every other path answers 404 with the plain-text body
+  `No such page`.
 
 ## Left out
 - No change to `.factory/start.sh` or to any other existing file, as the story
@@ -75,10 +84,16 @@ run of the script checked with `curl`. Whether the preview shows the page
 depends on the Settings Start script. If the preview doesn't show the page,
 look at that script.
 
+How the build reports this check:
+- If the build can open the preview, it checks that the page there shows the
+  heading and the line, and records the result.
+- If it cannot open the preview, its log records the preview check as **not
+  done**, with this reason. It must not record that check as passed.
+
 ## Verification
 - Run the repo's gate from `.factory/testing.md`:
   `pip install -q -e ".[test]" && pytest`. The whole suite should pass,
   including the new file.
 - Manual check: run `PORT=8023 python3 qa/20261223b-s3/serve.py &`, then:
   - `curl -s localhost:8023/` should show the heading and the line.
-  - `curl -s -o /dev/null -w '%{http_code}' localhost:8023/x` should print `404`.
+  - `curl -s -w ' %{http_code}' localhost:8023/x` should print `No such page 404`.
