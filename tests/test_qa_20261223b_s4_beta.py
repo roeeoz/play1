@@ -1,3 +1,4 @@
+# Checks the beta note.
 # Checks the beta note: "beta after " followed by the alpha note's text.
 import pathlib
 
