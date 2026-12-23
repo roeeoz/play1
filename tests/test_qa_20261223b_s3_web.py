@@ -62,6 +62,7 @@ def test_root_shows_heading_and_line(base_url):
     assert "<h1>QA-20261223B-S3 shop hours</h1>" in body
     assert "Open 9 to 18" in body
     assert "background-color: lightyellow" in body
+    assert "h1 { color: darkgreen; }" in body
 
 
 def test_other_path_answers_404(base_url):
