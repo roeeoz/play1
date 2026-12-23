@@ -1,1 +1,2 @@
 The pier has 23 berths.
+Ben is at berth 2.
