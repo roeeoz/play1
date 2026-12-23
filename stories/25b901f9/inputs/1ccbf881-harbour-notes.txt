@@ -1,0 +1,3 @@
+The launch codeword of the harbour project is MARZIPAN-4417.
+The harbour master is called Odelia Brenner.
+The pier has 23 berths.
