@@ -41,5 +41,5 @@ def test_notice_page_heading_is_closed_on_friday():
     assert headings == ["Closed on Friday"]
 
 
-def test_notice_page_says_back_on_sunday_under_the_heading():
-    assert _notice_blocks() == [("h1", "Closed on Friday"), ("p", "Back on Sunday")]
+def test_notice_page_says_back_on_monday_under_the_heading():
+    assert _notice_blocks() == [("h1", "Closed on Friday"), ("p", "Back on Monday")]
