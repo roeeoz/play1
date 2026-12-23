@@ -23,6 +23,7 @@ Repo facts, checked in the checkout:
 
 - **When the file is read.** It is read on every `render_page()` call, not once at import. Two reasons: an edit to `greeting.txt` shows on the next request without a restart, and the test can point the module-level `S3_GREETING_PATH` at another file.
 - **Where the path comes from.** The path is relative to the module's own location, not the working directory. That works both from `start.sh` (which runs from the repo root) and from pytest.
+- **Missing `greeting.txt`: the page fails.** The developer decided this in chat. `render_page()` does not catch the read error, so the request fails: the standard-library server prints the `FileNotFoundError` traceback, closes the connection without sending a response (no 500; the client sees "remote end closed connection"), and keeps serving later requests. Checked with a throwaway `http.server` handler that reads a missing file. The missing file gets noticed in the log and in the browser. No fallback code and no test check for this case.
 - **Markup.** The new line is a `<p>` with the attributes `id="s3-line"` and `class="qa-line"`, in that order, as the developer asked in chat. The order is fixed because the test matches the exact markup. The text is not HTML-escaped, the same as `GREETING` today.
 
 ## Test
@@ -41,4 +42,4 @@ Verification:
 
 - **`id="s3-line"` and `class="qa-line"` on the new `<p>`.** The story doesn't ask for them; the developer asked for them in chat, and the test checks both.
 - **The test is a new file, not part of the existing test file.** The story's "change nothing else" is read as leaving `tests/test_qa_20261218_s1_web.py` untouched. The new test goes under `tests/` so that CI collects it.
-- **Left out:** no changes to `.factory/start.sh`, the page title, the heading or the existing paragraph, and no handling for a missing `greeting.txt` (the file ships with the code).
+- **Left out:** no changes to `.factory/start.sh`, the page title, the heading or the existing paragraph.
