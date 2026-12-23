@@ -16,13 +16,6 @@
       "approvedAt": "2026-12-23T19:56:18.277445Z",
       "messageId": "5ed02572-4126-45d9-a031-f1abb220808a",
       "headSha": "0fb0367a653d1e607b9d068bb6baf08662ebe65a"
-    },
-    {
-      "step": "screens",
-      "actor": "qa-s5 (guest)",
-      "approvedAt": "2026-12-23T20:00:40.325316Z",
-      "messageId": "4e36baf8-fcce-4642-bc91-904f2d7f9701",
-      "headSha": "491dc5199aff7a6692ae97d02fb96e78d1d680af"
     }
   ]
 }
