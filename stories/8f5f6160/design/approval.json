@@ -1,0 +1,14 @@
+{
+  "storyId": "8f5f6160-72a0-4e5b-ba12-8de3d274155b",
+  "storyKey": "8f5f6160",
+  "title": "QA-20261223B-S5 B status banner",
+  "approvals": [
+    {
+      "step": "structure",
+      "actor": "qa-s5 (guest)",
+      "approvedAt": "2026-12-23T19:54:11.894135Z",
+      "messageId": "92884505-cfb4-48f2-aa94-d2a697283fbe",
+      "headSha": "8706c8b090796b31be472bebd982ef5fe76ff14c"
+    }
+  ]
+}
