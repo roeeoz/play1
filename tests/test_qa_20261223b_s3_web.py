@@ -60,7 +60,7 @@ def test_root_shows_heading_and_line(base_url):
         body = response.read().decode("utf-8")
     assert "<title>Shop hours</title>" in body
     assert "<h1>QA-20261223B-S3 shop hours</h1>" in body
-    assert "Open 9 to 17" in body
+    assert "Open 9 to 18" in body
 
 
 def test_other_path_answers_404(base_url):

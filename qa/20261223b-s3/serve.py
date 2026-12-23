@@ -8,7 +8,7 @@ import os
 
 TITLE = "Shop hours"
 HEADING = "QA-20261223B-S3 shop hours"
-LINE = "Open 9 to 17"
+LINE = "Open 9 to 18"
 NOT_FOUND = "No such page"
 
 
