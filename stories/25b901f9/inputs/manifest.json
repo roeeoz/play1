@@ -10,6 +10,15 @@
       "attachedAt": "2026-12-23T14:50:15Z"
     },
     {
+      "name": "962e2154-lamps.txt",
+      "title": "lamps.txt",
+      "sha256": "962e2154cfc655bb83278c8b08c637f3fee7721bf728c1d77d2a3540bf5d0775",
+      "size": 23,
+      "mediaType": "text/plain",
+      "attachedBy": "qa-s7 (guest)",
+      "attachedAt": "2026-12-23T15:11:44Z"
+    },
+    {
       "name": "c341f594-gates.txt",
       "title": "gates.txt",
       "sha256": "c341f594d270c1a26ea8d68a2059c0ebf8fa7ea7a142055f93d523133e748a06",
