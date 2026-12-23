@@ -1,0 +1,14 @@
+{
+  "storyId": "2776b75b-3a54-45b0-80a4-9e5f93ff40a3",
+  "storyKey": "DC-1",
+  "title": "e2e-design-conflicts: a dark-mode toggle on the settings page",
+  "approvals": [
+    {
+      "step": "structure",
+      "decisionId": "51529103-59e8-4658-a29f-1746e1098969",
+      "actor": "Ally PO \u0026 DEV",
+      "approvedAt": "2026-12-23T09:56:18.631883Z",
+      "headSha": "b864e543b7ab4b15345531c292d4335d8f3a4c7c"
+    }
+  ]
+}
