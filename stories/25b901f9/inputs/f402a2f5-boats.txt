@@ -1,0 +1,3 @@
+name,berth
+Ada,1
+Ben,2
