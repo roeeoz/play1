@@ -1,0 +1,24 @@
+## Summary
+
+- `play1`: added `qa/20261223b-s4/alpha.txt` (exactly `alpha one` plus one trailing LF, like the sibling QA notes) and `tests/test_qa_20261223b_s4_alpha.py` (checks that the file exists and that its lines are exactly `["alpha one"]`, so one optional trailing newline is accepted and extra blank lines are not).
+- No other repository content changed. The only other files in the branch are the platform's plan folder `stories/QBS4-2/`.
+- Departure from the plan: the plan had the test compare `.rstrip("\n")`; it now compares `splitlines()`, after review finding F-f3c100c3 (see Round 2).
+- Review finding F-f3c100c3 is fixed: the test no longer accepts extra trailing blank lines.
+- Verified here: the new test passes, the full `pytest` gate passes, and the test fails when the file's text is changed.
+
+## Log
+
+- Created the two files as the plan says, and committed them in `feat(QBS4-2): add qa/20261223b-s4/alpha.txt and its test`.
+- Environment: the turn's virtualenv, `pip install -q -e ".[test]"` (the setup named in `.factory/testing.md`).
+- `pytest tests/test_qa_20261223b_s4_alpha.py`: 2 passed. Full `pytest`: all passed (181 tests).
+- Negative check: I temporarily changed the file to `alpha two`. `test_alpha_text` failed, and then I restored the file. `od -c` shows the file is `alpha one\n`.
+- `git diff --stat origin/qa-20261223b-s4-base...HEAD`: only the two new files, plus the platform's `stories/QBS4-2/` files.
+- Removed the install and run leftovers (`.pytest_cache`, `*.egg-info`, `__pycache__`).
+- No linter or formatter is configured in this repository.
+
+## Round 2: review finding F-f3c100c3
+
+- The finding: `test_alpha_text` used `.rstrip("\n")`, which strips every trailing newline, so `alpha one\n\n\n` would also pass. I agreed and fixed it: the test now asserts `ALPHA.read_text(encoding="utf-8").splitlines() == ["alpha one"]`. Text mode and `splitlines()` still accept CRLF checkouts.
+- Committed as `test(QBS4-2): check alpha.txt holds exactly one line (review F-f3c100c3)`.
+- Checked by temporarily rewriting the file: `alpha one\n\n\n` fails, `alpha two\n` fails, and `alpha one` without a newline passes. Then I restored the file with `git checkout`; it is `alpha one\n` again.
+- Full `pytest`: all passed. I removed the run leftovers again.
