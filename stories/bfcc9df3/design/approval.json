@@ -1,0 +1,14 @@
+{
+  "storyId": "bfcc9df3-3f8c-4e29-8326-9e34e37384c6",
+  "storyKey": "bfcc9df3",
+  "title": "QA-20261223-S5 Questions check",
+  "approvals": [
+    {
+      "step": "structure",
+      "actor": "qa-s5 (guest)",
+      "approvedAt": "2026-12-23T15:23:14.366906Z",
+      "messageId": "6b89ea6b-e961-417f-b9b8-9da4385f251e",
+      "headSha": "25f275cf41ad7f2ad8b215035058ddbc806446aa"
+    }
+  ]
+}
