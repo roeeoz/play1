@@ -1,0 +1,15 @@
+{
+  "storyId": "8872de5b-1037-4a95-8f66-1689aa6592d8",
+  "storyKey": "QBS5-2",
+  "epicKey": "QBS5-1",
+  "title": "עיצוב מסך קוד ההפניה",
+  "approvals": [
+    {
+      "step": "structure",
+      "actor": "qa-s5 (guest)",
+      "approvedAt": "2026-12-23T20:15:42.169934Z",
+      "messageId": "aca50dd7-121c-4cdc-999c-f3a73a75e082",
+      "headSha": "9ba5c53f3e61c0777a7c80b64692a5ed1ff21e9e"
+    }
+  ]
+}
