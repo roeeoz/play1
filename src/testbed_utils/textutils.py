@@ -72,3 +72,12 @@ def word_count(text: str) -> int:
     4
     """
     return len(text.split())
+
+
+def count_digits(text: str) -> int:
+    """Count the ASCII digit characters ``0``-``9`` in *text*.
+
+    >>> count_digits("a1b22c333")
+    6
+    """
+    return sum(1 for ch in text if "0" <= ch <= "9")
