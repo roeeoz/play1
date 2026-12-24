@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Good morning — screens</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  :root { --s: 0.3; }
+  @media (min-width: 1200px) { :root { --s: 0.4; } }
+  @media (min-width: 1700px) { :root { --s: 0.55; } }
+  body { padding: 32px; }
+  h1 { margin: 0 0 8px; font-size: 28px; }
+  .intro { margin: 0 0 32px; color: var(--muted); }
+  h2 { font-size: 20px; margin: 0 0 4px; }
+  .sub { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+  .states { display: flex; flex-wrap: wrap; gap: 32px; }
+  .state a.name { display: block; margin-top: 8px; font-weight: 600; color: var(--teal); }
+  .state .tag { font-size: 13px; color: var(--muted); }
+  .thumb { display: block; width: calc(1280px * var(--s)); height: calc(800px * var(--s)); overflow: hidden;
+    border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+  .thumb iframe { width: 1280px; height: 800px; border: 0; pointer-events: none; transform: scale(var(--s)); transform-origin: 0 0; }
+  ul { font-size: 14px; line-height: 1.6; color: var(--ink); max-width: 80ch; }
+</style>
+</head>
+<body>
+  <h1>Good morning — screen set</h1>
+  <p class="intro">One new screen in its two states, drawn for desktop at 1280×800 on the m grid (12 columns, 24 px gutter, 32 px margin).</p>
+
+  <section>
+    <h2>01 Good morning</h2>
+    <p class="sub">New screen: greet the user by name.</p>
+    <div class="states">
+      <div class="state">
+        <a class="thumb" href="good-morning.default.html"><iframe src="good-morning.default.html" title="Good morning"></iframe></a>
+        <a class="name" href="good-morning.default.html">default</a>
+        <span class="tag">Empty name field, no greeting yet · desktop</span>
+      </div>
+      <div class="state">
+        <a class="thumb" href="good-morning.greeted.html"><iframe src="good-morning.greeted.html" title="Good morning (greeted)"></iframe></a>
+        <a class="name" href="good-morning.greeted.html">greeted</a>
+        <span class="tag">“Dana” entered, greeting line shown · desktop</span>
+      </div>
+    </div>
+  </section>
+
+  <h2 style="margin-top:32px">Choices made</h2>
+  <ul>
+    <li>The card spans the middle 6 of the 12 grid columns (about 596 px at 1280), a little wider than the prototype's 480 px, so it sits on the grid.</li>
+    <li>The greeting line keeps its height in the default state, so the card does not jump when the greeting appears.</li>
+    <li>The prototype-only “Back to the empty page” link is dropped: it was never part of the screen. To start again, the user edits the name and presses Greet.</li>
+    <li>Pressing Greet with an empty name shows “Good morning!”. It is not drawn as a state, since the inventory names only default and greeted.</li>
+    <li>Font: the system UI stack; the product ships no font.</li>
+  </ul>
+</body>
+</html>
