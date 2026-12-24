@@ -2,6 +2,7 @@ from testbed_utils.textutils import (
     count_vowels,
     is_palindrome,
     slugify,
+    title_case,
     truncate,
     truncate_middle,
     word_count,
@@ -104,3 +105,8 @@ class TestCountVowels:
 
     def test_no_vowels(self):
         assert count_vowels("Rhythm: CRWTH, by 123!") == 0
+
+
+class TestTitleCase:
+    def test_capitalizes_first_letter_keeps_rest(self):
+        assert title_case("hello wORLD  it's") == "Hello WORLD  It's"
