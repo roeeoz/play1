@@ -9,6 +9,18 @@
       "actor": "Ally PO \u0026 DEV",
       "approvedAt": "2026-12-24T11:55:13.918489Z",
       "headSha": "68f32af7ab581bb0329c3cdcc6e472eab9aaaebf"
+    },
+    {
+      "step": "prototype",
+      "decisionId": "5795e1d3-b720-451b-b080-7ed8d32295a8",
+      "actor": "Ally PO \u0026 DEV",
+      "approvedAt": "2026-12-24T12:03:37.074183Z",
+      "headSha": "b23f59cd832e13a75a3a6f7615ee8e4b06db0a63",
+      "concept": {
+        "id": "a",
+        "folder": "a",
+        "name": "A"
+      }
     }
   ]
 }
