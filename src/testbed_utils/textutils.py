@@ -72,3 +72,26 @@ def word_count(text: str) -> int:
     4
     """
     return len(text.split())
+
+
+def dedupe_words(text: str) -> str:
+    """Drop each word that repeats the word just before it, ignoring case.
+
+    A word is a run of non-whitespace characters. The first word of a run of
+    repeats is kept as written; whitespace is otherwise preserved.
+
+    >>> dedupe_words("The the cat")
+    'The cat'
+    """
+    parts = re.split(r"(\s+)", text)
+    out = [parts[0]]
+    prev = parts[0].casefold()
+    for sep, word in zip(parts[1::2], parts[2::2]):
+        key = word.casefold()
+        if word and key == prev:
+            continue
+        out.append(sep)
+        out.append(word)
+        if word:
+            prev = key
+    return "".join(out)

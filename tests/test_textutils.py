@@ -1,4 +1,10 @@
-from testbed_utils.textutils import slugify, truncate, truncate_middle, word_count
+from testbed_utils.textutils import (
+    dedupe_words,
+    slugify,
+    truncate,
+    truncate_middle,
+    word_count,
+)
 
 
 class TestSlugify:
@@ -78,3 +84,20 @@ class TestWordCount:
 
     def test_empty(self):
         assert word_count("") == 0
+
+
+class TestDedupeWords:
+    def test_basic(self):
+        assert dedupe_words("the the cat") == "the cat"
+
+    def test_case_insensitive_keeps_first(self):
+        assert dedupe_words("The THE the cat") == "The cat"
+
+    def test_non_adjacent_repeat_kept(self):
+        assert dedupe_words("a b a") == "a b a"
+
+    def test_empty(self):
+        assert dedupe_words("") == ""
+
+    def test_no_repeats_unchanged(self):
+        assert dedupe_words("a  b\n") == "a  b\n"
