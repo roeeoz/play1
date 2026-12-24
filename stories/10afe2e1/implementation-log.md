@@ -4,7 +4,7 @@
 - `play1`: added `TestCountVowels` to `tests/test_textutils.py` and added `count_vowels` to its import line. `test_basic` checks mixed case. `test_no_vowels` checks a text with no vowels, which includes `y`, and expects 0. The story asked for one small unit test. The second test, `test_no_vowels`, goes beyond that and was added because the developer asked for it in the story chat ("Add a test for a text with no vowels").
 - `count_vowels` is **not** re-exported from `src/testbed_utils/__init__.py`. Review round 1 asked for the re-export, and review round 2 flagged it as outside the story's "Nothing else", so I removed it again. Import it from `testbed_utils.textutils`. Every other helper is re-exported from the package root, so whoever merges may want that as a follow-up, with a test for the root export like `tests/test_numutils.py` has.
 - Departure from the plan: the test is `TestCountVowels.test_basic` in a class, matching the suite's one-class-per-function convention, where the plan had a bare function. What the test checks is unchanged. `y` and accented vowels do not count, as the plan decided.
-- Verified locally: `pip install -e ".[test]" && pytest` gives 129 passed after merging the base branch. The CI run at the head commit is the authoritative result.
+- Verified locally: `pip install -e ".[test]" && pytest` gives 130 passed after the latest merge of the base branch. The CI run at the head commit is the authoritative result.
 
 ## Log
 
@@ -45,3 +45,10 @@
 
 - The platform merged `e2e-open-runs/upgrade` into the work branch. The base now includes `truncate_middle` (#338). The only conflict was the import line in `tests/test_textutils.py`. I resolved it to import both helpers: `count_vowels, slugify, truncate, truncate_middle, word_count`. `src/testbed_utils/textutils.py` merged cleanly, with `truncate_middle` before `word_count` and `count_vowels` last.
 - Ran `pip install -e ".[test]"` then `pytest`: 129 passed, including `TestTruncateMiddle` and `TestCountVowels`.
+
+### Second merge of the base branch `e2e-open-runs/upgrade`
+
+- The base gained `is_palindrome` (#339) after `word_count`, in the same place as `count_vowels`. Both conflicts came from that:
+  - `src/testbed_utils/textutils.py`: kept both functions, with the base's `is_palindrome` first and `count_vowels` last.
+  - `tests/test_textutils.py`: the import is now the base's parenthesised form, with `count_vowels` added. Kept both `TestIsPalindrome` and `TestCountVowels`.
+- Ran `pip install -e ".[test]"` then `pytest`: 130 passed.

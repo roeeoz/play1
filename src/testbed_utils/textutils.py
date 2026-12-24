@@ -75,6 +75,21 @@ def word_count(text: str) -> int:
     return len(text.split())
 
 
+def is_palindrome(value: str) -> bool:
+    """Return True if *value* reads the same backwards, ignoring case and
+    any character that is not a letter or a digit. Letters and digits both
+    count: digits are kept and compared like letters. The empty string is a
+    palindrome.
+
+    >>> is_palindrome("A man, a plan, a canal: Panama")
+    True
+    """
+    kept = "".join(c for c in value if c.isalpha() or c.isdigit())
+    # Reverse before folding: one letter can fold to several code points
+    # ("İ" -> "i" + combining dot), which must not be reversed themselves.
+    return kept.casefold() == kept[::-1].casefold()
+
+
 def count_vowels(text: str) -> int:
     """Count the vowels a, e, i, o and u in *text*, in either case.
 
