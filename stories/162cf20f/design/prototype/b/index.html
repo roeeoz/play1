@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Concept B · Spotlight</title>
+    <meta name="description" content="centred, outlined invite panel under the form">
+    <style>
+:root { --s: 0.12; --fw: 1280px; --fh: 800px; }
+@media (min-width: 900px) { :root { --s: 0.13; } }
+@media (min-width: 1100px) { :root { --s: 0.2; } }
+@media (min-width: 1280px) { :root { --s: 0.27; } }
+@media (min-width: 1600px) { :root { --s: 0.4; } }
+@media (min-width: 2000px) { :root { --s: 0.55; } }
+@media (min-width: 2400px) { :root { --s: 0.7; } }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body.index { max-width: none; padding: 0; font-family: system-ui, -apple-system, sans-serif; color: #222; display: flex; min-height: 100vh; }
+.flow { flex: 1; padding: 1.5rem 2rem; min-width: 0; }
+.flow h1 { margin: 0 0 0.25rem; }
+.flow > p { margin: 0 0 1.5rem; color: #555; }
+.row { display: flex; align-items: flex-start; }
+.step { display: flex; flex-direction: column; width: calc(var(--fw) * var(--s)); }
+.num { font-size: 0.8rem; color: #666; margin-bottom: 0.25rem; }
+.thumb { display: block; width: calc(var(--fw) * var(--s)); height: calc(var(--fh) * var(--s)); overflow: hidden; border: 1px solid #ccc; border-radius: 4px; background: #fff; }
+.thumb iframe { width: 1280px; height: 800px; border: 0; transform: scale(var(--s)); transform-origin: 0 0; pointer-events: none; }
+.step a.name { margin-top: 0.4rem; color: #2563eb; font-weight: 600; }
+.step .what { font-size: 0.8rem; color: #555; margin-top: 0.2rem; }
+.arrow { width: 140px; flex: none; display: flex; flex-direction: column; align-items: center; margin-top: calc(var(--fh) * var(--s) / 2 - 10px); }
+.arrow span, .ret span { font-size: 0.8rem; color: #444; text-align: center; }
+.ret { position: relative; width: calc(var(--fw) * var(--s) * 2 + 140px); margin-top: 0.75rem; height: 64px; }
+.ret span { display: block; text-align: center; }
+.ret .u { position: absolute; top: 24px; left: calc(var(--fw) * var(--s) / 2); width: calc(var(--fw) * var(--s) + 140px); height: 30px; border: 2px dashed #2563eb; border-top: 0; border-radius: 0 0 10px 10px; }
+.ret .head { position: absolute; top: 14px; left: calc(var(--fw) * var(--s) / 2 - 5px); }
+.sizes { margin-top: 1rem; font-size: 0.8rem; color: #666; }
+aside { flex: none; border-left: 1px solid #e5e7eb; background: #fafafa; }
+aside details { width: 340px; padding: 1rem 1.25rem; height: 100%; }
+aside details:not([open]) { width: 44px; padding: 1rem 0.5rem; }
+aside details:not([open]) summary { writing-mode: vertical-rl; }
+aside summary { font-weight: 600; cursor: pointer; }
+aside li { margin-bottom: 0.5rem; font-size: 0.9rem; }
+@media (max-width: 700px) { body.index { flex-direction: column; } aside { border-left: 0; border-top: 1px solid #e5e7eb; } aside details { width: auto; } }
+</style>
+</head>
+<body class="index">
+<main class="flow">
+    <h1>Concept B · Spotlight</h1>
+    <p>The guestbook page before its first entry invites the visitor to sign, and shows the entry once they do.</p>
+    <div class="row">
+        <div class="step">
+            <div class="num">01</div>
+            <a class="thumb" href="guestbook-page.html"><iframe src="guestbook-page.html" title="Guestbook page"></iframe></a>
+            <a class="name" href="guestbook-page.html">Guestbook page</a>
+            <div class="what">As it is today, with the visitor’s entry listed.</div>
+        </div>
+        <div class="arrow">
+            <span>Opens it before any entry exists</span>
+            <svg width="120" height="16" viewBox="0 0 120 16" aria-hidden="true"><path d="M2 8 H110" stroke="#2563eb" stroke-width="2" fill="none"/><path d="M108 2 L118 8 L108 14 Z" fill="#2563eb"/></svg>
+        </div>
+        <div class="step">
+            <div class="num">02</div>
+            <a class="thumb" href="guestbook-page.empty.html"><iframe src="guestbook-page.empty.html" title="Guestbook page (empty)"></iframe></a>
+            <a class="name" href="guestbook-page.empty.html">Guestbook page (empty)</a>
+            <div class="what">The grey “No comments yet.” becomes a centred, outlined panel with a larger heading inviting the first entry.</div>
+        </div>
+    </div>
+    <div class="ret">
+        <span>Fills the form and clicks “Sign”: the first entry shows</span>
+        <div class="u"></div><svg class="head" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 12 L6 0 L12 12 Z" fill="#2563eb"/></svg>
+    </div>
+    <p class="sizes">Shown at desktop 1280×800, the only device the approved structure names.</p>
+</main>
+<aside><details open><summary>Choices made in this prototype</summary>
+<ul>
+<li>Concept B gives the invitation its own outlined, centred panel where the list will appear, so the empty page has a clear focal point.</li>
+<li>Invitation is text only, no button of its own, as the structure assumes: the form above stays the way to sign.</li>
+<li>Wording: heading “Be the first to sign” and line “No entries yet. Write your name and a message in the form above.” replace “No comments yet.”</li>
+<li>The empty state gets its own page, since the change shows only there; the default page (with entries) is unchanged and carries no marks.</li>
+<li>The Sign button stays blue #2563eb as today. The brand rule asks for teal #0F766E on primary actions, but the inventory does not name the button, so it is not changed here.</li>
+<li>“Sign” is drawn as a link to the page with the first entry, since prototypes have no script; a small “Prototype index” link at the bottom right is the way back.</li>
+<li>Font: system-ui stack as the template declares it; no font files embedded.</li>
+<li>Next step draws the default and empty states at 1280×800.</li>
+</ul>
+</details></aside>
+</body>
+</html>
