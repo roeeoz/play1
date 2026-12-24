@@ -1,4 +1,4 @@
-from testbed_utils.textutils import slugify, truncate, word_count
+from testbed_utils.textutils import count_vowels, slugify, truncate, word_count
 
 
 class TestSlugify:
@@ -44,3 +44,7 @@ class TestWordCount:
 
     def test_empty(self):
         assert word_count("") == 0
+
+
+def test_count_vowels():
+    assert count_vowels("HELLO world, Aeiou!") == 8
