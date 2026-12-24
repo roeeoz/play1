@@ -44,6 +44,28 @@ def truncate(text: str, max_length: int, suffix: str = "...") -> str:
     return text[: max_length - len(suffix)] + suffix
 
 
+def truncate_middle(text: str, width: int) -> str:
+    """Shorten *text* to exactly *width* characters, keeping both ends.
+
+    Text longer than *width* keeps its start and its end with "…" (one
+    character) in the middle; when the kept characters are odd in number the
+    start gets the extra one. Text that already fits is returned unchanged.
+
+    >>> truncate_middle("abcdefghij", 5)
+    'ab…ij'
+    """
+    if width < 0:
+        raise ValueError("width must be non-negative")
+    if len(text) <= width:
+        return text
+    if width == 0:
+        return ""
+    keep = width - 1
+    head = (keep + 1) // 2
+    tail = keep // 2
+    return text[:head] + "…" + text[len(text) - tail :]
+
+
 def word_count(text: str) -> int:
     """Count whitespace-separated words in *text*.
 

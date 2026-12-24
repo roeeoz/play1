@@ -1,4 +1,4 @@
-from testbed_utils.textutils import count_vowels, slugify, truncate, word_count
+from testbed_utils.textutils import count_vowels, slugify, truncate, truncate_middle, word_count
 
 
 class TestSlugify:
@@ -33,6 +33,40 @@ class TestTruncate:
 
         with pytest.raises(ValueError):
             truncate("x", -1)
+
+
+class TestTruncateMiddle:
+    def test_short_text_unchanged(self):
+        assert truncate_middle("abc", 10) == "abc"
+
+    def test_exact_width_unchanged(self):
+        assert truncate_middle("abcde", 5) == "abcde"
+
+    def test_odd_width(self):
+        assert truncate_middle("abcdefghij", 5) == "ab…ij"
+
+    def test_even_width_start_gets_extra_char(self):
+        assert truncate_middle("abcdefghij", 6) == "abc…ij"
+
+    def test_width_two(self):
+        assert truncate_middle("abcdefghij", 2) == "a…"
+
+    def test_width_one(self):
+        assert truncate_middle("abcdefghij", 1) == "…"
+
+    def test_width_zero(self):
+        assert truncate_middle("abcdefghij", 0) == ""
+
+    def test_result_is_exactly_width(self):
+        text = "abcdefghij"
+        for width in range(len(text)):
+            assert len(truncate_middle(text, width)) == width
+
+    def test_negative_width_raises(self):
+        import pytest
+
+        with pytest.raises(ValueError):
+            truncate_middle("abc", -1)
 
 
 class TestWordCount:
