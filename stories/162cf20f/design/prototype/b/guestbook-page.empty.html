@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="design-viewport" content="1280x800">
+    <title>Guestbook page (empty)</title>
+    <link rel="stylesheet" href="tokens.css">
+    <style>
+        .empty-invite { margin: 0.5rem 0 0; padding: 2.5rem 1.5rem; border: 2px dashed #cbd5e1; border-radius: 8px; text-align: center; background: #f8fafc; }
+        .empty-invite h2 { font-size: 1.5rem; margin: 0 0 0.5rem; color: #222; }
+        .empty-invite p { margin: 0; color: #555; font-size: 1rem; }
+</style>
+</head>
+<body>
+    <h1>Guestbook</h1>
+
+    <form>
+        <label>
+            Name
+            <input type="text" name="name" maxlength="50" required value="Noa Levi">
+        </label>
+        <label>
+            Message
+            <textarea name="message" maxlength="300" required>First one here! Lovely little corner of the internet — see you all at the meetup.</textarea>
+        </label>
+        <a class="sign" href="guestbook-page.html">Sign</a>
+    </form>
+
+    <div class="empty-invite" data-change="changed">
+        <h2>Be the first to sign</h2>
+        <p>No entries yet. Write your name and a message in the form above.</p>
+    </div>
+
+    <a class="proto-back" href="index.html">&larr; Prototype index</a>
+</body>
+</html>
