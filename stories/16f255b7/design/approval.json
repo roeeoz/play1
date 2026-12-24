@@ -1,0 +1,14 @@
+{
+  "storyId": "16f255b7-577b-4f4e-a4b4-ba9f86fec2ef",
+  "storyKey": "16f255b7",
+  "title": "e2e-openruns guestbook entry count",
+  "approvals": [
+    {
+      "step": "structure",
+      "decisionId": "f65db4f8-85fd-4493-9236-7312557cda51",
+      "actor": "Ally PO \u0026 DEV",
+      "approvedAt": "2026-12-24T11:53:23.589789Z",
+      "headSha": "cbc929377c3027abfae014f493f891c8b0ed76fd"
+    }
+  ]
+}
