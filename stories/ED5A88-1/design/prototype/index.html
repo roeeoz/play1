@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Good morning</title>
+<meta name="description" content="One centred card: name, Greet, greeting line under the button">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  :root { --s: 0.17; --fw: 1280px; --fh: 800px; --gap: 150px; }
+  @media (min-width: 700px)  { :root { --s: 0.14; } }
+  @media (min-width: 900px)  { :root { --s: 0.18; } }
+  @media (min-width: 1100px) { :root { --s: 0.23; } }
+  @media (min-width: 1300px) { :root { --s: 0.29; } }
+  @media (min-width: 1600px) { :root { --s: 0.38; } }
+  @media (min-width: 1900px) { :root { --s: 0.46; } }
+  @media (min-width: 2400px) { :root { --s: 0.62; } }
+  @media (min-width: 3000px) { :root { --s: 0.8; } }
+  body { background: var(--bg); }
+  .layout { display: flex; min-height: 100vh; }
+  .flow { flex: 1; min-width: 0; padding: 32px; }
+  .flow h1 { margin: 0 0 8px; font-size: 28px; }
+  .intro { margin: 0 0 32px; color: var(--muted); max-width: 70ch; }
+  .row { display: flex; align-items: flex-start; }
+  .step { width: calc(var(--fw) * var(--s)); flex: none; }
+  .num { font-size: 13px; font-weight: 700; color: var(--teal); margin-bottom: 6px; }
+  .thumb { display: block; width: calc(var(--fw) * var(--s)); height: calc(var(--fh) * var(--s));
+    overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+  .thumb iframe { width: var(--fw); height: var(--fh); border: 0; pointer-events: none;
+    transform: scale(var(--s)); transform-origin: 0 0; }
+  .name { display: block; margin-top: 8px; font-weight: 600; color: var(--teal); }
+  .note { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+  .arrow { width: var(--gap); flex: none; padding-top: calc(19px + var(--fh) * var(--s) / 2 - 28px);
+    text-align: center; }
+  .arrow .label { display: block; font-size: 13px; line-height: 1.3; color: var(--ink); padding: 0 8px 4px; }
+  .arrow svg { display: block; width: 100%; height: 14px; }
+  .return { margin-left: calc(var(--fw) * var(--s) / 2); width: calc(var(--fw) * var(--s) + var(--gap));
+    margin-top: 12px; }
+  .return svg { display: block; width: 100%; height: 64px; overflow: visible; }
+  .sizes { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  aside { width: 340px; flex: none; border-left: 1px solid var(--line); background: var(--surface); }
+  aside details { height: 100%; padding: 20px; }
+  aside summary { cursor: pointer; font-weight: 700; color: var(--teal); }
+  aside details:not([open]) { width: 44px; padding: 20px 8px; }
+  aside:has(details:not([open])) { width: 44px; }
+  aside details:not([open]) summary { writing-mode: vertical-rl; list-style: none; }
+  aside ul { padding-left: 18px; font-size: 14px; line-height: 1.5; }
+  aside li { margin-bottom: 10px; }
+  @media (max-width: 699px) {
+    .layout { flex-direction: column; }
+    aside, aside:has(details:not([open])) { width: auto; border-left: 0; border-top: 1px solid var(--line); }
+    aside details:not([open]) { width: auto; }
+    aside details:not([open]) summary { writing-mode: horizontal-tb; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <main class="flow">
+    <h1>Good morning</h1>
+    <p class="intro">An internal developer opens the page, types their name, presses Greet and sees the greeting line appear under the button.</p>
+
+    <div class="row">
+      <div class="step">
+        <div class="num">01</div>
+        <a class="thumb" href="good-morning.html"><iframe src="good-morning.html" title="Good morning"></iframe></a>
+        <a class="name" href="good-morning.html">Good morning</a>
+      </div>
+      <div class="arrow">
+        <span class="label">Types “Dana”, clicks “Greet”</span>
+        <svg viewBox="0 0 150 14" preserveAspectRatio="none" aria-hidden="true">
+          <line x1="4" y1="7" x2="138" y2="7" stroke="#0F766E" stroke-width="2"/>
+          <polygon points="136,1 148,7 136,13" fill="#0F766E"/>
+        </svg>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <a class="thumb" href="good-morning.greeted.html"><iframe src="good-morning.greeted.html" title="Good morning (greeted)"></iframe></a>
+        <a class="name" href="good-morning.greeted.html">Good morning (greeted)</a>
+      </div>
+    </div>
+
+    <div class="return" aria-hidden="true">
+      <svg>
+        <defs>
+          <marker id="up" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+            <polygon points="0,0 10,5 0,10" fill="#0F766E"/>
+          </marker>
+        </defs>
+        <line x1="100%" y1="0" x2="100%" y2="56" stroke="#0F766E" stroke-width="2" stroke-dasharray="6 5"/>
+        <line x1="100%" y1="56" x2="0" y2="56" stroke="#0F766E" stroke-width="2" stroke-dasharray="6 5"/>
+        <line x1="0" y1="56" x2="0" y2="6" stroke="#0F766E" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#up)"/>
+        <text x="50%" y="48" text-anchor="middle" font-size="13" fill="#1F2937" font-family="system-ui, sans-serif">Clicks “Back to the empty page”</text>
+      </svg>
+    </div>
+
+    <p class="sizes">Each screen is shown as a desktop browser at 1280×800, the only device the approved structure names (internal tool, desktop only).</p>
+  </main>
+
+  <aside>
+    <details open>
+      <summary>Choices made in this prototype</summary>
+      <ul>
+        <li><strong>One concept only</strong>, as the story asks: a single centred card, since the tool has no product shell to take.</li>
+        <li><strong>Greeted state has its own page</strong>, because the greeting line, the point of the story, shows only there.</li>
+        <li><strong>Greeting wording</strong>: “Good morning, Dana!”, in teal under the button (open branch 2).</li>
+        <li><strong>Greet again</strong>: on the greeted page, Greet stays live and the line updates in place; no reset control (open branch 3).</li>
+        <li><strong>Empty name</strong>: Greet stays enabled and the line would read “Good morning!”; not drawn here, since the story keeps to two states (open branch 1).</li>
+        <li><strong>“Back to the empty page”</strong> on the greeted page is a prototype-only link back to the default state; it is not part of the screen.</li>
+        <li><strong>Field label</strong> “Your name”, placeholder “e.g. Dana”.</li>
+        <li><strong>Greet button</strong>: full card width, teal #0F766E with white text, per the brand rule.</li>
+        <li><strong>Font</strong>: the system UI stack; the product ships no font.</li>
+        <li><strong>Next step</strong> draws both states, default and greeted, at 1280×800.</li>
+      </ul>
+    </details>
+  </aside>
+</div>
+</body>
+</html>
