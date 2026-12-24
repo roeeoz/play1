@@ -1,4 +1,10 @@
-from testbed_utils.textutils import slugify, truncate, truncate_middle, word_count
+from testbed_utils.textutils import (
+    slugify,
+    title_case,
+    truncate,
+    truncate_middle,
+    word_count,
+)
 
 
 class TestSlugify:
@@ -78,3 +84,8 @@ class TestWordCount:
 
     def test_empty(self):
         assert word_count("") == 0
+
+
+class TestTitleCase:
+    def test_capitalizes_first_letter_keeps_rest(self):
+        assert title_case("hello wORLD  it's") == "Hello WORLD  It's"

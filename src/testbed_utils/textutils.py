@@ -11,6 +11,7 @@ import unicodedata
 
 _SLUG_STRIP_RE = re.compile(r"[^\w\s-]")
 _SLUG_COLLAPSE_RE = re.compile(r"[-\s]+")
+_WORD_START_RE = re.compile(r"(?<!\S)\S")
 
 
 def slugify(text: str) -> str:
@@ -72,3 +73,14 @@ def word_count(text: str) -> int:
     4
     """
     return len(text.split())
+
+
+def title_case(text: str) -> str:
+    """Upper-case the first character of each whitespace-separated word.
+
+    The rest of each word, and all whitespace, is left unchanged.
+
+    >>> title_case("hello wORLD  foo")
+    'Hello WORLD  Foo'
+    """
+    return _WORD_START_RE.sub(lambda m: m.group().upper(), text)
