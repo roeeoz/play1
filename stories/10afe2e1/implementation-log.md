@@ -1,10 +1,10 @@
 ## Summary
 
 - `play1`: added `count_vowels(text: str) -> int` to `src/testbed_utils/textutils.py`. It counts ASCII a, e, i, o, u in upper and lower case, using a module-level `_VOWELS` frozenset, and has a one-example docstring like the other functions.
-- `play1`: added one unit test, `TestCountVowels.test_basic`, to `tests/test_textutils.py` and added `count_vowels` to its import line.
+- `play1`: added `TestCountVowels` to `tests/test_textutils.py` and added `count_vowels` to its import line. `test_basic` checks mixed case. `test_no_vowels` checks a text with no vowels, which includes `y`, and expects 0. The story asked for one small unit test. The second test, `test_no_vowels`, goes beyond that and was added because the developer asked for it in the story chat ("Add a test for a text with no vowels").
 - `count_vowels` is **not** re-exported from `src/testbed_utils/__init__.py`. Review round 1 asked for the re-export, and review round 2 flagged it as outside the story's "Nothing else", so I removed it again. Import it from `testbed_utils.textutils`. Every other helper is re-exported from the package root, so whoever merges may want that as a follow-up, with a test for the root export like `tests/test_numutils.py` has.
 - Departure from the plan: the test is `TestCountVowels.test_basic` in a class, matching the suite's one-class-per-function convention, where the plan had a bare function. What the test checks is unchanged. `y` and accented vowels do not count, as the plan decided.
-- Verified locally: `pip install -e ".[test]" && pytest` gives 119 passed. The CI run at the head commit is the authoritative result.
+- Verified locally: `pip install -e ".[test]" && pytest` gives 120 passed. The CI run at the head commit is the authoritative result.
 
 ## Log
 
@@ -29,3 +29,14 @@
 - Ran `pip install -e ".[test]"` then `pytest`: 119 passed. `count_vowels` is not in `testbed_utils.__all__`, and `testbed_utils.textutils.count_vowels("Hello World")` returns 3.
 - The branch now differs from its base only in `src/testbed_utils/textutils.py` and `tests/test_textutils.py`.
 - Commit: `Drop count_vowels package re-export to keep the change within the story's scope`.
+
+### Chat request: test for a text with no vowels
+
+- Added `TestCountVowels.test_no_vowels`: `count_vowels("Rhythm: CRWTH, by 123!") == 0`. The text includes `y`, punctuation and digits, so it also covers the plan's decision that `y` is not a vowel.
+- Ran `pip install -e ".[test]"` then `pytest`: 120 passed.
+- Commit: `Add count_vowels test for text with no vowels`.
+
+### Review: log not updated for the no-vowels test (F-1b07b393)
+
+- The previous turn updated the log but did not commit it, so the review read the older version, which said one test. I have now committed the log with the Summary and Log entries above. The Summary says the branch has two tests and that the second goes beyond the story's "One small unit test" at the developer's request in the chat.
+- No code changed in this round.
