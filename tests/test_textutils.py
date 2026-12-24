@@ -49,3 +49,6 @@ class TestWordCount:
 class TestCountVowels:
     def test_basic(self):
         assert count_vowels("HELLO world, Aeiou!") == 8
+
+    def test_no_vowels(self):
+        assert count_vowels("Rhythm: CRWTH, by 123!") == 0
