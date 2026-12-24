@@ -101,3 +101,8 @@ class TestDedupeWords:
 
     def test_no_repeats_unchanged(self):
         assert dedupe_words("a  b\n") == "a  b\n"
+
+    def test_whitespace_preserved_around_dropped_word(self):
+        assert dedupe_words("a  a b") == "a b"
+        assert dedupe_words(" a a\n") == " a\n"
+        assert dedupe_words("   ") == "   "
