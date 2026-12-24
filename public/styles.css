@@ -1,5 +1,5 @@
-:root { --accent: #2f6fde; }
-@media (prefers-color-scheme: dark) { :root { --accent: #5b8ff0; } body { background: #14161a; color: #eee; } }
+:root { --accent: #0b7a6f; }
+@media (prefers-color-scheme: dark) { :root { --accent: #2a9d8f; } body { background: #14161a; color: #eee; } }
 body { font-family: sans-serif; margin: 40px; }
 h1 { color: var(--accent); }
 button { background: var(--accent); color: #fff; border: 0; padding: 8px 16px; }
