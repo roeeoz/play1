@@ -93,3 +93,5 @@ class TestIsPalindrome:
         assert is_palindrome("No 'x' in Nixon")
         assert not is_palindrome("hello")
         assert is_palindrome("12321")
+        assert is_palindrome("İpİ")
+        assert is_palindrome("ssß")

@@ -83,5 +83,7 @@ def is_palindrome(value: str) -> bool:
     >>> is_palindrome("A man, a plan, a canal: Panama")
     True
     """
-    folded = "".join(c for c in value if c.isalpha() or c.isdigit()).casefold()
-    return folded == folded[::-1]
+    kept = "".join(c for c in value if c.isalpha() or c.isdigit())
+    # Reverse before folding: one letter can fold to several code points
+    # ("İ" -> "i" + combining dot), which must not be reversed themselves.
+    return kept.casefold() == kept[::-1].casefold()
