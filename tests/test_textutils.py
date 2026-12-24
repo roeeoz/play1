@@ -46,5 +46,6 @@ class TestWordCount:
         assert word_count("") == 0
 
 
-def test_count_vowels():
-    assert count_vowels("HELLO world, Aeiou!") == 8
+class TestCountVowels:
+    def test_basic(self):
+        assert count_vowels("HELLO world, Aeiou!") == 8
