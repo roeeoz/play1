@@ -72,3 +72,16 @@ def word_count(text: str) -> int:
     4
     """
     return len(text.split())
+
+
+def is_palindrome(value: str) -> bool:
+    """Return True if *value* reads the same backwards, ignoring case and
+    any character that is not a letter or a digit. Letters and digits both
+    count: digits are kept and compared like letters. The empty string is a
+    palindrome.
+
+    >>> is_palindrome("A man, a plan, a canal: Panama")
+    True
+    """
+    folded = "".join(c for c in value if c.isalpha() or c.isdigit()).casefold()
+    return folded == folded[::-1]
