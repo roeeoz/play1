@@ -12,6 +12,7 @@ import unicodedata
 _SLUG_STRIP_RE = re.compile(r"[^\w\s-]")
 _SLUG_COLLAPSE_RE = re.compile(r"[-\s]+")
 _VOWELS = frozenset("aeiouAEIOU")
+_WORD_START_RE = re.compile(r"(?<!\S)\S")
 
 
 def slugify(text: str) -> str:
@@ -97,6 +98,17 @@ def count_vowels(text: str) -> int:
     3
     """
     return sum(1 for ch in text if ch in _VOWELS)
+
+
+def title_case(text: str) -> str:
+    """Upper-case the first character of each whitespace-separated word.
+
+    The rest of each word, and all whitespace, is left unchanged.
+
+    >>> title_case("hello wORLD  foo")
+    'Hello WORLD  Foo'
+    """
+    return _WORD_START_RE.sub(lambda m: m.group().upper(), text)
 
 
 def count_digits(text: str) -> int:
