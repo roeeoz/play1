@@ -1,4 +1,4 @@
-from testbed_utils.textutils import slugify, truncate, truncate_middle, word_count
+from testbed_utils.textutils import initials, slugify, truncate, truncate_middle, word_count
 
 
 class TestSlugify:
@@ -78,3 +78,8 @@ class TestWordCount:
 
     def test_empty(self):
         assert word_count("") == 0
+
+
+class TestInitials:
+    def test_basic(self):
+        assert initials("  ada  lovelace byron  ") == "ALB"

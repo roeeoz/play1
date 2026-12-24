@@ -72,3 +72,12 @@ def word_count(text: str) -> int:
     4
     """
     return len(text.split())
+
+
+def initials(name: str) -> str:
+    """Return the upper-case first letter of each whitespace-separated word.
+
+    >>> initials("ada lovelace")
+    'AL'
+    """
+    return "".join(word[0].upper() for word in name.strip().split())
