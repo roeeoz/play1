@@ -1,0 +1,33 @@
+{
+  "storyId": "16f255b7-577b-4f4e-a4b4-ba9f86fec2ef",
+  "storyKey": "16f255b7",
+  "title": "e2e-openruns guestbook entry count",
+  "approvals": [
+    {
+      "step": "structure",
+      "decisionId": "f65db4f8-85fd-4493-9236-7312557cda51",
+      "actor": "Ally PO \u0026 DEV",
+      "approvedAt": "2026-12-24T11:53:23.589789Z",
+      "headSha": "cbc929377c3027abfae014f493f891c8b0ed76fd"
+    },
+    {
+      "step": "prototype",
+      "decisionId": "80e357cf-e36d-430e-9fbb-82223d334417",
+      "actor": "Ally PO \u0026 DEV",
+      "approvedAt": "2026-12-24T11:59:25.14533Z",
+      "headSha": "a8a71cc5035f927026b00fbe79200f292cba64de",
+      "concept": {
+        "id": "a",
+        "folder": "a",
+        "name": "A"
+      }
+    },
+    {
+      "step": "screens",
+      "decisionId": "61bb378c-647b-4f8b-9781-9ca4565b983f",
+      "actor": "Ally PO \u0026 DEV",
+      "approvedAt": "2026-12-24T12:04:19.779489Z",
+      "headSha": "b2de9ce806b45734f3fedf3ab9c52f2a37924904"
+    }
+  ]
+}
