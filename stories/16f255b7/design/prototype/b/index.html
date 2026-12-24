@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Concept B · Banded</title><meta name="description" content="bold count on a tinted band with a teal edge"><link rel="stylesheet" href="tokens.css">
+<style>
+body{background:var(--color-bg)}
+.wrap{display:flex;min-height:100vh}
+.flow{flex:1;padding:var(--space-xl)}
+.flow h1{font-size:var(--font-size-lg);margin-bottom:var(--space-xs)}
+.intro{color:var(--color-text-secondary);margin-bottom:var(--space-xl)}
+.step{display:inline-block;--s:.3}
+.num{font-size:var(--font-size-sm);color:var(--color-text-secondary);font-weight:600}
+.thumbs{position:relative;width:calc(1280px*var(--s));height:calc((800px + 160px)*var(--s));}
+.box{position:absolute;overflow:hidden;border:1px solid var(--color-border);border-radius:6px;background:#fff;box-shadow:var(--shadow)}
+.box.d{left:0;top:0;width:calc(1280px*var(--s));height:calc(800px*var(--s))}
+.box.p{right:calc(-40px*var(--s));top:calc(160px*var(--s));width:calc(360px*var(--s));height:calc(800px*var(--s))}
+.box iframe{border:0;transform:scale(var(--s));transform-origin:0 0;pointer-events:none}
+.box.d iframe{width:1280px;height:800px} .box.p iframe{width:360px;height:800px}
+.box a{display:block;width:100%;height:100%}
+.label{margin-top:var(--space-sm)} .label a{font-weight:600;color:var(--color-primary)}
+.delta{font-size:var(--font-size-sm);color:var(--color-text-secondary)}
+.sizes{margin-top:var(--space-xl);font-size:var(--font-size-sm);color:var(--color-text-secondary)}
+aside{width:340px;border-left:1px solid var(--color-border);background:var(--color-surface)}
+aside details{padding:var(--space-lg);height:100%}
+aside details:not([open]){width:44px;padding:var(--space-md) var(--space-sm)}
+aside details:not([open]) summary{writing-mode:vertical-rl}
+aside:has(details:not([open])){width:auto}
+aside summary{font-weight:600;cursor:pointer;margin-bottom:var(--space-md)}
+aside li{margin:0 0 var(--space-sm) var(--space-md);font-size:var(--font-size-sm)}
+@media (min-width:1100px){.step{--s:.4}}
+@media (min-width:1500px){.step{--s:.55}}
+@media (min-width:2000px){.step{--s:.75}}
+@media (max-width:700px){.wrap{flex-direction:column}aside{width:auto;border-left:0;border-top:1px solid var(--color-border)}.step{--s:.22}}
+</style></head><body><div class="wrap"><section class="flow">
+<h1>Concept B · Banded</h1>
+<p class="intro">One screen: the visitor opens the guestbook and sees how many entries there are above the list.</p>
+<div class="step"><div class="num">01</div>
+<div class="thumbs">
+<div class="box d"><a href="guestbook-list.html"><iframe src="guestbook-list.html" title="Guestbook list"></iframe></a></div>
+<div class="box p"><a href="guestbook-list.html"><iframe src="guestbook-list.html" title="Guestbook list (phone)"></iframe></a></div>
+</div>
+<div class="label"><a href="guestbook-list.html">Guestbook list</a></div>
+<div class="delta">Adds the entry-count line above the list.</div></div>
+<p class="sizes">Shown at desktop 1280×800 with the phone at 360×800 over its corner, as the structure's Devices line names; the tablet (768×1024) is drawn in the next step.</p>
+</section>
+<aside><details open><summary>Choices made in this prototype</summary><ul>
+<li>The count stands out as a bold line on a tinted band with a teal left edge.</li>
+<li>The guestbook page has no source today (only the JSON API exists), so the page around the count is a minimal centred list drawn from the story; only the count line is marked as the change.</li>
+<li>Palette and type follow the product's earlier design records (sign-up screens).</li>
+<li>Next step draws the three states: "12 entries", "1 entry" and "No entries so far".</li>
+</ul></details></aside></div></body></html>

@@ -1,4 +1,11 @@
-from testbed_utils.textutils import count_digits, slugify, truncate, truncate_middle, word_count
+from testbed_utils.textutils import (
+    count_digits,
+    is_palindrome,
+    slugify,
+    truncate,
+    truncate_middle,
+    word_count,
+)
 
 
 class TestSlugify:
@@ -78,6 +85,17 @@ class TestWordCount:
 
     def test_empty(self):
         assert word_count("") == 0
+
+
+class TestIsPalindrome:
+    def test_basic(self):
+        assert is_palindrome("A man, a plan, a canal: Panama")
+        assert is_palindrome("")
+        assert is_palindrome("No 'x' in Nixon")
+        assert not is_palindrome("hello")
+        assert is_palindrome("12321")
+        assert is_palindrome("İpİ")
+        assert is_palindrome("ssß")
 
 
 class TestCountDigits:

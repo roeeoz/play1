@@ -1,0 +1,33 @@
+{
+  "storyId": "162cf20f-3e01-46bd-85e4-62aed2d4f1b7",
+  "storyKey": "162cf20f",
+  "title": "e2e-openruns guestbook empty state",
+  "approvals": [
+    {
+      "step": "structure",
+      "decisionId": "bb067a5d-f1e7-4781-8d57-66f34fb006c1",
+      "actor": "Ally PO \u0026 DEV",
+      "approvedAt": "2026-12-24T11:55:13.918489Z",
+      "headSha": "68f32af7ab581bb0329c3cdcc6e472eab9aaaebf"
+    },
+    {
+      "step": "prototype",
+      "decisionId": "5795e1d3-b720-451b-b080-7ed8d32295a8",
+      "actor": "Ally PO \u0026 DEV",
+      "approvedAt": "2026-12-24T12:03:37.074183Z",
+      "headSha": "b23f59cd832e13a75a3a6f7615ee8e4b06db0a63",
+      "concept": {
+        "id": "a",
+        "folder": "a",
+        "name": "A"
+      }
+    },
+    {
+      "step": "screens",
+      "decisionId": "d1e05086-52f7-4e3d-b50d-33c00d0f4786",
+      "actor": "Ally PO \u0026 DEV",
+      "approvedAt": "2026-12-24T12:07:11.657513Z",
+      "headSha": "b8e82d6af7b6c22b2a9f65d7eb3fd7d459bc5930"
+    }
+  ]
+}
