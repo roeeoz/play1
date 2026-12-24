@@ -1,0 +1,21 @@
+{
+  "storyId": "c18b493d-3c2e-45e3-9b0a-ca3f2500472a",
+  "storyKey": "ED5A88-1",
+  "title": "e2e-design: a one-screen greeting page",
+  "approvals": [
+    {
+      "step": "structure",
+      "actor": "Ally PO \u0026 DEV",
+      "approvedAt": "2026-12-24T17:47:32.29557Z",
+      "messageId": "6fcaaf9c-01f4-41a9-b09e-3691e7d3e282",
+      "headSha": "afe6e5d1a25fce9d288325ff3e0f9967e019c956"
+    },
+    {
+      "step": "prototype",
+      "actor": "Ally PO \u0026 DEV",
+      "approvedAt": "2026-12-24T17:48:51.340692Z",
+      "messageId": "41605133-d3ab-4a80-9974-8814aed4cfb1",
+      "headSha": "c3f28d1c04c5f4ccdb0fc533a6896cd99489652f"
+    }
+  ]
+}
