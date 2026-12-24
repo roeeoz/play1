@@ -29,7 +29,7 @@ flowchart LR
 ## Screen inventory
 | screen | purpose | main elements | states | based on |
 | --- | --- | --- | --- | --- |
-| Guestbook list | read all entries, newest first | entry-count line above list ("12 entries" / "1 entry" / "No entries yet"); entry list (author, message, time) | default (many), one entry, empty | not found |
+| Guestbook list | read all entries, newest first | entry-count line above list ("12 entries" / "1 entry" / "No entries so far"); entry list (author, message, time) | default (many), one entry, empty | not found |
 
 ## Open branches
 - The guestbook page has no source yet (the repo holds only the JSON API, `play1-79db628f23/src/guestbook/app.py`); the design draws a minimal list page around the count line. The story said to ask nothing, so this is assumed rather than asked.
