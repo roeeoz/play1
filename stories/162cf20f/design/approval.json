@@ -1,0 +1,14 @@
+{
+  "storyId": "162cf20f-3e01-46bd-85e4-62aed2d4f1b7",
+  "storyKey": "162cf20f",
+  "title": "e2e-openruns guestbook empty state",
+  "approvals": [
+    {
+      "step": "structure",
+      "decisionId": "bb067a5d-f1e7-4781-8d57-66f34fb006c1",
+      "actor": "Ally PO \u0026 DEV",
+      "approvedAt": "2026-12-24T11:55:13.918489Z",
+      "headSha": "68f32af7ab581bb0329c3cdcc6e472eab9aaaebf"
+    }
+  ]
+}
