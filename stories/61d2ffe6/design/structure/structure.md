@@ -28,7 +28,8 @@ flowchart LR
 ## Screen inventory
 | screen | purpose | main elements | states | based on |
 | --- | --- | --- | --- | --- |
-| Opening hours | show weekly hours and current open/closed status | page title "Opening hours"; status line above the hours; hours list: Sun–Thu 09:00–17:00, Fri 09:00–13:00, Sat closed; contact line at the bottom "Questions? Call 03-5550100" | default (open now), closed now | new |
+| Opening hours | show weekly hours and current open/closed status | page title "Opening hours"; status line above the hours; hours list: Sun–Thu 09:00–17:00, Fri 09:00–13:00, Sat closed; holiday note under the hours "Closed on public holidays"; contact line at the bottom "Questions? Call 03-5550100" | default (open now), closed now | new |
 
 ## Open branches
 - Which clock decides "open now"? Assumed: the business's local time, since the hours are the business's.
+- Does the status line say "closed now" on a public holiday? Assumed: no; the holiday note is static text only, so the status follows the weekly hours, which keeps the page static.
