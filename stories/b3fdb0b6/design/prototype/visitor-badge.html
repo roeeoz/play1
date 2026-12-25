@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="design-viewport" content="1280x800">
+<title>Visitor badge</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  body{min-height:800px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s3)}
+  .card{width:420px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 4px 16px rgba(31,41,51,.08)}
+  .band{background:var(--accent);color:#fff;padding:var(--s2) var(--s3);font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;text-align:center}
+  .body{padding:var(--s4) var(--s3);text-align:center}
+  .name{font-size:32px;font-weight:700;margin:0 0 var(--s3)}
+  dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:var(--s1) var(--s2);text-align:left;border-top:1px solid var(--line);padding-top:var(--s3)}
+  dt{color:var(--muted);font-size:14px}
+  dd{margin:0;font-size:16px;font-weight:600}
+  .back{font-size:14px}
+</style>
+</head>
+<body data-change="new">
+  <main class="card" aria-label="Visitor badge">
+    <div class="band">Visitor</div>
+    <div class="body">
+      <h1 class="name">Maya Levin</h1>
+      <dl>
+        <dt>Host</dt><dd>Daniel Cohen</dd>
+        <dt>Date</dt><dd>25 December 2026</dd>
+      </dl>
+    </div>
+  </main>
+  <a class="back" href="index.html">← Back to overview</a>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>QA-20261225-S2 Badge</title>
+<meta name="description" content="One centred badge card: name first, host and date below">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  :root{--scale:.4}
+  @media (min-width:900px){:root{--scale:.45}}
+  @media (min-width:1200px){:root{--scale:.55}}
+  @media (min-width:1600px){:root{--scale:.7}}
+  @media (min-width:2400px){:root{--scale:.9}}
+  body{display:flex;min-height:100vh}
+  .flow{flex:1;padding:var(--s4)}
+  h1{margin:0 0 var(--s1);font-size:24px}
+  .intro{margin:0 0 var(--s4);color:var(--muted)}
+  .row{display:flex;gap:var(--s4);align-items:flex-start}
+  .step{display:flex;flex-direction:column;gap:var(--s1)}
+  .num{font-size:13px;font-weight:700;color:var(--accent)}
+  .thumb{width:calc(1280px * var(--scale));height:calc(800px * var(--scale));overflow:hidden;border:1px solid var(--line);border-radius:8px;background:var(--surface);display:block}
+  .thumb iframe{width:1280px;height:800px;border:0;transform:scale(var(--scale));transform-origin:0 0;pointer-events:none}
+  .name{font-weight:600}
+  .sizes{margin-top:var(--s4);font-size:13px;color:var(--muted)}
+  aside{width:340px;flex:none;background:var(--surface);border-left:1px solid var(--line)}
+  aside details{height:100%;padding:var(--s3)}
+  aside summary{font-weight:700;cursor:pointer}
+  aside details:not([open]){width:44px;padding:var(--s2) var(--s1)}
+  aside details:not([open]) summary{writing-mode:vertical-rl}
+  aside:has(details:not([open])){width:44px}
+  aside ul{padding-left:18px;color:var(--ink);font-size:14px;line-height:1.5}
+  @media (max-width:700px){body{flex-direction:column}aside{width:auto;border-left:0;border-top:1px solid var(--line)}}
+</style>
+</head>
+<body>
+  <div class="flow">
+    <h1>Visitor badge</h1>
+    <p class="intro">The whole journey is one screen: the visitor's badge card, showing name, host and date.</p>
+    <div class="row">
+      <div class="step">
+        <span class="num">01</span>
+        <a class="thumb" href="visitor-badge.html"><iframe src="visitor-badge.html" title="Visitor badge"></iframe></a>
+        <a class="name" href="visitor-badge.html">Visitor badge</a>
+      </div>
+    </div>
+    <p class="sizes">Shown at desktop 1280×800, the only device the approved structure names.</p>
+  </div>
+  <aside><details open><summary>Choices made in this prototype</summary>
+    <ul>
+      <li>One concept only, as the story asks.</li>
+      <li>One centred card on a plain page, since there is no product shell to follow.</li>
+      <li>The visitor's name is the biggest text. Host and date sit below it as labelled rows.</li>
+      <li>A teal "Visitor" band across the top of the card, so it reads as a badge.</li>
+      <li>No actions on the card: the story names none.</li>
+      <li>Loading and expired states come in the Design step.</li>
+    </ul>
+  </details></aside>
+</body>
+</html>
