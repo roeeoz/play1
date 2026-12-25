@@ -1,10 +1,10 @@
 ## Summary
 
-- **roeeoz/play1:** new module `src/testbed_utils/wordstats.py` with `word_counts(text) -> dict[str, int]`: words compared without case, punctuation around a word dropped, an ASCII apostrophe inside a word kept (`don't`), ordered by count (descending) then alphabetically (accents ignored when comparing), `{}` for an empty text.
+- **roeeoz/play1:** new module `src/testbed_utils/wordstats.py` with `word_counts(text) -> dict[str, int]`: words compared without case, punctuation around a word dropped, an apostrophe (`'` or `’`) inside a word kept (`don't`), ordered by count (descending) then alphabetically (accents ignored when comparing), `{}` for an empty text.
 - `docs/modules.md` lists `wordstats`, which `scripts/check_modules.py` (the modules test layer) requires.
 - New tests in `tests/test_wordstats.py` cover each acceptance criterion.
 - Two departures from the plan, both made in the review round: the typographic apostrophe `’` also joins the parts of a word and is counted as `'` (so `don’t` and `don't` are one word), and combining marks (accents in decomposed text, `İ` once lower-cased, Hebrew niqqud, vowel signs) stay inside a word. Text is NFC-normalised, so decomposed and composed `résumé` count as one word. To do this the regex became a small character scanner.
-- Invisible format characters (ZWNJ, ZWJ, soft hyphen) with letters on both sides stay inside a word. Soft hyphens are dropped from the counted word, and ZWNJ and ZWJ are kept.
+- Three invisible characters stay inside a word when they have letters on both sides: ZWNJ (U+200C), ZWJ (U+200D) and the soft hyphen (U+00AD). No other format character does, so a zero width space (U+200B) separates words. Soft hyphens are dropped from the counted word, and ZWNJ and ZWJ are kept.
 - Left for the reviewer: hyphens and underscores split words (`well-known` counts as `well` + `known`), and digits count as words.
 - Not run here: the full `pytest` suite. It runs after the session, as `.factory/testing.md` says.
 
@@ -27,3 +27,8 @@
 
 - F-1f452595 (ZWNJ and the soft hyphen split words): fixed. A Unicode `Cf` character with a letter or digit after it now continues a word, the same rule as the apostrophe. A trailing one is not part of the word. U+00AD is removed from the counted word, so `infor\u00admation` counts as `information`. ZWNJ and ZWJ are kept, because they change how Persian is spelled. Tests: Persian `می‌خواهم کتاب‌ها` gives two words, the soft hyphen case, and a trailing ZWNJ.
 - `pytest tests/test_wordstats.py`: 16 passed. The doctest passed.
+
+### Merge request review (thread on `wordstats.py` line 26)
+
+- The reviewer asked that U+200B, the zero width space, separate words rather than join them, and that only ZWNJ, ZWJ and the soft hyphen be accepted. Fixed: the Unicode category `Cf` check is replaced by an explicit set, `_INVISIBLE_JOINERS` = U+200C, U+200D, U+00AD. New tests: `one\u200btwo` gives two words, and `a\u200db` gives one.
+- `pytest tests/test_wordstats.py`: 18 passed. The doctest passed.
