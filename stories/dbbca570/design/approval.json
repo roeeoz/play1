@@ -1,0 +1,14 @@
+{
+  "storyId": "dbbca570-720d-45e1-a9dd-1ec1dec836fd",
+  "storyKey": "dbbca570",
+  "title": "QA-20261225-S2 Ticket",
+  "approvals": [
+    {
+      "step": "structure",
+      "actor": "QA-20261225-S2 (guest)",
+      "approvedAt": "2026-12-25T08:08:59.786358Z",
+      "messageId": "06cdd031-c5af-450f-b91b-dbf4e91590ed",
+      "headSha": "feb29ea5d897af5d1cb2592567664fa617a72e66"
+    }
+  ]
+}
