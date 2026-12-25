@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>QA-20261225-S2 Badge</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  .gallery{max-width:960px;margin:0 auto;padding:var(--s5) var(--s4)}
+  h1{margin:0 0 var(--s1);font-size:24px}
+  .intro{margin:0 0 var(--s4);color:var(--muted)}
+  section{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:var(--s3)}
+  h2{margin:0 0 var(--s2);font-size:18px}
+  ul{margin:0;padding-left:20px;line-height:1.8}
+  .note{margin:var(--s2) 0 0;color:var(--muted);font-size:14px}
+  .choices{margin-top:var(--s4);font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+  <div class="gallery">
+    <h1>Visitor badge: all screens</h1>
+    <p class="intro">Every screen and state of the story, desktop 1280×800.</p>
+    <section>
+      <h2>01 Visitor badge</h2>
+      <ul>
+        <li><a href="visitor-badge.default.html">Default</a>: name, host and date</li>
+        <li><a href="visitor-badge.loading.html">Loading</a>: skeleton where the name, host and date will appear</li>
+        <li><a href="visitor-badge.expired.html">Expired</a>: red "Expired" band, muted details, the date it expired</li>
+      </ul>
+      <p class="note">New screen.</p>
+    </section>
+    <div class="choices">
+      <strong>Choices made</strong>
+      <ul>
+        <li>The card sits on columns 5–8 of the 12-column desktop grid (24 px gutter, 32 px margin).</li>
+        <li>Loading keeps the "Visitor" band and labels, and shows skeleton bars for the values.</li>
+        <li>Expired swaps the band to red with the word "Expired", greys the details and adds an "Expired on …" line. Colour is never the only signal.</li>
+        <li>No actions on the badge: the story names none.</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+:root{
+  --bg:#F4F5F7; --surface:#FFFFFF; --ink:#1F2933; --muted:#5F6B7A; --line:#DDE1E6;
+  --accent:#0F766E; --accent-soft:#E6F2F1;
+  --expired:#B42318; --expired-soft:#FEF3F2; --skeleton:#E6E9ED;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px;
+  --r:12px;
+  /* grid, breakpoint m: 12 columns, 24 gutter, 32 margin */
+  --cols:12; --gutter:24px; --margin:32px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg)}
+a{color:var(--accent)}
+
+/* badge page */
+.page{min-height:800px;padding:0 var(--margin);display:grid;grid-template-columns:repeat(var(--cols),1fr);column-gap:var(--gutter);align-content:center;row-gap:var(--s3)}
+.card{grid-column:5 / span 4;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 4px 16px rgba(31,41,51,.08)}
+.band{background:var(--accent);color:#fff;padding:var(--s2) var(--s3);font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;text-align:center}
+.card-body{padding:var(--s4) var(--s3);text-align:center}
+.name{font-size:32px;font-weight:700;margin:0 0 var(--s3)}
+.details{margin:0;display:grid;grid-template-columns:auto 1fr;gap:var(--s1) var(--s2);text-align:left;border-top:1px solid var(--line);padding-top:var(--s3)}
+.details dt{color:var(--muted);font-size:14px}
+.details dd{margin:0;font-size:16px;font-weight:600}
+.back{grid-column:1 / -1;text-align:center;font-size:14px}
+
+/* loading */
+.sk{display:block;background:var(--skeleton);border-radius:6px}
+.sk-name{height:38px;width:70%;margin:0 auto var(--s3)}
+.sk-line{height:20px;width:100%}
+.status{color:var(--muted);font-size:14px;margin:var(--s3) 0 0}
+
+/* expired */
+.card.is-expired{border-color:#F4C7C3}
+.card.is-expired .band{background:var(--expired)}
+.card.is-expired .name,.card.is-expired .details dd{color:var(--muted)}
+.notice{margin:var(--s3) 0 0;padding:var(--s1) var(--s2);background:var(--expired-soft);color:var(--expired);border-radius:8px;font-size:14px;font-weight:600}
