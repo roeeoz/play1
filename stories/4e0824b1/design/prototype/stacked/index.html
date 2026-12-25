@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Stacked</title>
+<meta name="description" content="Narrow vertical card: initials on top, details stacked, full-width Call button at the bottom.">
+<link rel="stylesheet" href="tokens.css"><style>
+body{background:#fff}
+.layout{display:flex;min-height:100vh}
+.flow{flex:1;padding:32px 40px;min-width:0}
+h1{font-size:24px;margin:0 0 8px}.intro{color:var(--muted);margin:0 0 32px;max-width:720px}
+:root{--s:.3}
+@media (min-width:900px){:root{--s:.3}}
+@media (min-width:1200px){:root{--s:.38}}
+@media (min-width:1600px){:root{--s:.55}}
+@media (min-width:2000px){:root{--s:.7}}
+@media (min-width:2400px){:root{--s:.9}}
+.row{display:flex;align-items:center;gap:16px;flex-wrap:nowrap}
+.step{display:flex;flex-direction:column;gap:8px}
+.num{font-size:13px;font-weight:700;color:var(--teal)}
+.thumb{width:calc(1280px * var(--s));height:calc(800px * var(--s));overflow:hidden;border:1px solid var(--line);border-radius:8px;display:block;position:relative;background:var(--bg)}
+.thumb iframe{width:1280px;height:800px;border:0;transform:scale(var(--s));transform-origin:0 0;pointer-events:none;position:absolute;top:0;left:0}
+.name{color:var(--teal);font-weight:600;text-decoration:none}.name:hover{text-decoration:underline}
+.new{font-size:13px;color:var(--muted);margin:0}
+.arrow{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;color:var(--ink)}
+.ext{flex-shrink:0;border:1.5px solid var(--muted);border-radius:999px;padding:12px 20px;color:var(--muted);font-size:14px;text-align:center}
+.note{margin-top:32px;font-size:13px;color:var(--muted)}
+aside{border-left:1px solid var(--line);background:var(--bg)}
+aside details{height:100%}
+aside details[open]{width:340px;padding:24px}
+aside summary{cursor:pointer;font-weight:600;color:var(--teal)}
+aside details:not([open]){width:44px;padding:16px 10px}
+aside details:not([open]) summary{writing-mode:vertical-rl;list-style:none}
+aside ul{padding-left:18px;font-size:14px;line-height:1.5}
+@media (max-width:700px){.layout{flex-direction:column}aside{border-left:0;border-top:1px solid var(--line)}aside details[open],aside details:not([open]){width:auto}aside details:not([open]) summary{writing-mode:horizontal-tb}}
+</style></head>
+<body><div class="layout"><main class="flow">
+<h1>Stacked: Contact card</h1>
+<p class="intro">A colleague opens one person's contact card, reads their details and clicks “Call” to start a call in their own calling app.</p>
+<div class="row">
+<div class="step"><span class="num">01</span>
+<a class="thumb" href="contact-card.html"><iframe src="contact-card.html" title="Contact card"></iframe></a>
+<a class="name" href="contact-card.html">Contact card</a><p class="new">New screen</p></div>
+<div class="arrow"><span>Clicks “Call”</span><svg width="72" height="14" viewBox="0 0 72 14" aria-hidden="true"><path d="M0 7H64" stroke="#0F766E" stroke-width="2"/><path d="M62 1l8 6-8 6" fill="none" stroke="#0F766E" stroke-width="2"/></svg></div>
+<div class="ext">System calling app<br><small>outside the product, no page</small></div>
+</div>
+<p class="note">Shown at desktop 1280×800, the only device the approved structure names.</p>
+</main>
+<aside><details open><summary>Choices made in this prototype</summary><ul><li>Card 360 px wide, everything centred; the Call button spans the card so it reads as the one action.</li><li>The only action is the teal #0F766E “Call” button with white text, as the brand rule asks. It would open the phone number in the computer's own calling app (tel:). The calling app is outside the product, so the prototype draws the button without linking it.</li><li>Initials “DC” in a rounded square, as you asked; no photo.</li><li>Email and phone are plain text, not links, so the card keeps one action.</li><li>The small “← Overview” link is only here to get back through the prototype. It is not part of the design.</li><li>No other screens or states: the next step draws only the default state, at desktop 1280×800.</li></ul></details></aside>
+</div></body></html>
