@@ -1,7 +1,7 @@
 # Structure: Opening hours page
 
 ## What changes
-- New: a visitor can see the site's opening hours and whether it is open right now.
+- New: a visitor can see the site's opening hours and whether it is open right now, and find a phone number for questions.
 - Screens added: Opening hours.
 - Screens changed: none. Screens removed: none.
 - Screens that only show the change: none. No other screens exist; nothing else changes.
@@ -28,7 +28,7 @@ flowchart LR
 ## Screen inventory
 | screen | purpose | main elements | states | based on |
 | --- | --- | --- | --- | --- |
-| Opening hours | show weekly hours and current open/closed status | page title "Opening hours"; status line above the hours; hours list: Sun–Thu 09:00–17:00, Fri 09:00–13:00, Sat closed | default (open now), closed now | new |
+| Opening hours | show weekly hours and current open/closed status | page title "Opening hours"; status line above the hours; hours list: Sun–Thu 09:00–17:00, Fri 09:00–13:00, Sat closed; contact line at the bottom "Questions? Call 03-5550100" | default (open now), closed now | new |
 
 ## Open branches
 - Which clock decides "open now"? Assumed: the business's local time, since the hours are the business's.
