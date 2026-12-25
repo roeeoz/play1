@@ -39,6 +39,12 @@ class TestWordCounts:
     def test_soft_hyphen_is_dropped_and_joins_the_word(self):
         assert word_counts("infor\u00admation information") == {"information": 2}
 
+    def test_zero_width_space_separates_words(self):
+        assert word_counts("one\u200btwo one") == {"one": 2, "two": 1}
+
+    def test_zero_width_joiner_stays_in_the_word(self):
+        assert word_counts("a\u200db") == {"a\u200db": 1}
+
     def test_trailing_format_character_is_not_part_of_the_word(self):
         assert word_counts("word\u200c word") == {"word": 2}
 
