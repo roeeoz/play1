@@ -8,6 +8,9 @@ class TestSalute:
     def test_salute_keeps_case(self):
         assert salute("ada") == "Good day, ada."
 
+    def test_salute_defaults_to_friend(self):
+        assert salute() == "Good day, friend."
+
 
 class TestShout:
     def test_shout(self):
