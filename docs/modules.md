@@ -10,3 +10,4 @@ One line for each module of `src/testbed_utils`.
 - `play1_cli`
 - `s3_greeting`
 - `textutils`
+- `wordstats`
