@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Contact card (default)</title>
+<meta name="design-viewport" content="1280x800">
+<link rel="stylesheet" href="tokens.css"><style>.wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:0 32px}
+.card{width:400px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px;text-align:left;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+.avatar{width:80px;height:80px;border-radius:var(--r);font-size:28px;margin:0 0 16px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin:0 0 24px}
+h1{font-size:22px;margin:0}.role{color:var(--muted);margin:4px 0 0;white-space:nowrap}
+dl{margin:0;border-top:1px solid var(--line)}dl div{padding:12px 0;border-bottom:1px solid var(--line)}
+dt{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}dd{margin:2px 0 0;font-size:16px}
+.btn{font-size:14px;padding:8px 14px;gap:6px;flex-shrink:0}</style></head>
+<body data-change="new"><a class="back" href="index.html">← All screens</a>
+<div class="wrap"><main class="card">
+<div class="avatar" aria-hidden="true">DC</div>
+<div class="head"><div><h1>Dana Cohen</h1><p class="role">Senior Platform Engineer</p></div>
+<button class="btn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg> Call Dana</button></div>
+<dl><div><dt>Email</dt><dd>dana.cohen@example.com</dd></div><div><dt>Phone</dt><dd>+1 415 555 0142</dd></div><div><dt>Location</dt><dd>Tel Aviv</dd></div></dl>
+</main></div>
+</body></html>

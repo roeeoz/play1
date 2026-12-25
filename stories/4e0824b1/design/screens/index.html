@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Contact card: screens</title>
+<link rel="stylesheet" href="tokens.css"><style>
+body{background:#fff}main{max-width:960px;margin:0 auto;padding:40px 32px}
+h1{font-size:24px;margin:0 0 8px}.intro{color:var(--muted);margin:0 0 32px}
+h2{font-size:18px;margin:0 0 4px}.sub{color:var(--muted);font-size:14px;margin:0 0 16px}
+ul{list-style:none;padding:0;margin:0}li a{color:var(--teal);font-weight:600;text-decoration:none}li a:hover{text-decoration:underline}
+li span{color:var(--muted);font-size:14px;margin-left:8px}
+.note{margin-top:40px;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+.note ul{list-style:disc;padding-left:18px;line-height:1.6}
+</style></head>
+<body><main>
+<h1>Contact card: screen set</h1>
+<p class="intro">Every screen and state in the approved structure, drawn for desktop 1280×800.</p>
+<section><h2>01 Contact card</h2><p class="sub">New screen</p>
+<ul><li><a href="contact-card.default.html">default</a><span>desktop 1280×800</span></li></ul></section>
+<div class="note"><strong>Choices</strong><ul>
+<li>Drawn from the approved prototype (Stacked): a 400 px card centred on the m grid (12 columns, 24 px gutter, 32 px margin). It shows initials “DC” in a rounded square, the name and role with a small teal “Call Dana” button beside them, then Email, Phone and Location.</li>
+<li>“Call Dana” opens the phone number in the system calling app (tel:), outside the product, so the button leads to no page here.</li>
+<li>Only the default state, as the structure names; no tablet or phone layout.</li>
+<li>Font: the system UI stack; no font file is embedded.</li>
+</ul></div>
+</main></body></html>
