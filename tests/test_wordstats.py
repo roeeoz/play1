@@ -30,6 +30,18 @@ class TestWordCounts:
     def test_hebrew_niqqud_stays_in_the_word(self):
         assert len(word_counts("\u05e9\u05c1\u05b8\u05dc\u05d5\u05b9\u05dd")) == 1
 
+    def test_zero_width_non_joiner_stays_in_the_word(self):
+        assert word_counts("\u0645\u06cc\u200c\u062e\u0648\u0627\u0647\u0645 \u06a9\u062a\u0627\u0628\u200c\u0647\u0627") == {
+            "\u0645\u06cc\u200c\u062e\u0648\u0627\u0647\u0645": 1,
+            "\u06a9\u062a\u0627\u0628\u200c\u0647\u0627": 1,
+        }
+
+    def test_soft_hyphen_is_dropped_and_joins_the_word(self):
+        assert word_counts("infor\u00admation information") == {"information": 2}
+
+    def test_trailing_format_character_is_not_part_of_the_word(self):
+        assert word_counts("word\u200c word") == {"word": 2}
+
     def test_ordered_by_frequency_then_alphabetically(self):
         result = word_counts("d c a b a b a")
         assert list(result.items()) == [("a", 3), ("b", 2), ("c", 1), ("d", 1)]

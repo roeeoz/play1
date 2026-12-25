@@ -21,12 +21,20 @@ def _is_mark(ch: str) -> bool:
     return unicodedata.category(ch).startswith("M")
 
 
+def _is_format(ch: str) -> bool:
+    """Return True for an invisible format character (ZWNJ, ZWJ, soft hyphen)."""
+    return unicodedata.category(ch) == "Cf"
+
+
 def _words(text: str) -> Iterator[str]:
     """Yield the words of *text*.
 
     A word starts with a letter or digit and goes on over letters, digits and
-    combining marks. An apostrophe with a letter or digit on both sides is part
-    of the word (``don't``); punctuation around a word is not.
+    combining marks. An apostrophe or an invisible format character (ZWNJ,
+    ZWJ, soft hyphen) with a letter or digit on both sides is part of the
+    word (``don't``); punctuation around a word is not. Soft hyphens are
+    dropped from the word, since they are invisible; ZWNJ and ZWJ are kept,
+    since they change how a word is spelled (Persian).
     """
     i, n = 0, len(text)
     while i < n:
@@ -38,11 +46,11 @@ def _words(text: str) -> Iterator[str]:
             ch = text[i]
             if _is_letter(ch) or _is_mark(ch):
                 i += 1
-            elif ch in _APOSTROPHES and i + 1 < n and _is_letter(text[i + 1]):
+            elif (ch in _APOSTROPHES or _is_format(ch)) and i + 1 < n and _is_letter(text[i + 1]):
                 i += 1
             else:
                 break
-        yield text[start:i].replace("’", "'")
+        yield text[start:i].replace("’", "'").replace("\u00ad", "")
 
 
 def _alpha_key(word: str) -> str:
