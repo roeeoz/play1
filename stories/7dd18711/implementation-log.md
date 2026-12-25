@@ -2,7 +2,7 @@
 
 - `roeeoz/play1`: added `src/testbed_utils/greeting_formats.py` with `salute(name="friend")` returning `"Good day, <name>."` (`salute()` with no name gives `"Good day, friend."`) and `shout(name)` returning `"HELLO, <NAME>!"` (the name upper-cased). Added `tests/test_greeting_formats.py`, which covers both functions.
 - Departure from the plan, asked for by the developer in the story chat: `salute()` now defaults to `"friend"`. The plan had made `name` a required argument. Only a missing argument gets the default. A name passed explicitly is used as given, even when it is empty or `None` (`salute("")` gives `"Good day, ."`), which keeps the plan's "no handling of blank names". This differs from `s3_greeting.farewell`, which treats a blank name as missing. If blank names should also become `"friend"`, that is a one-line change plus a test, left for the developer to ask for. `shout(name)` still requires a name. Nothing else changed: no `__init__.py`, `pyproject.toml` or docs edits.
-- Verified locally: `pip install -e ".[test]" && pytest` gave 191 passed, including the 5 new tests. The CI run at the head commit is the authoritative result.
+- Verified locally: `pip install -e ".[test]" && pytest` gave 193 passed after the platform merged `qa-20261225-s3-base` into the branch, including the 5 new tests. The CI run at the head commit is the authoritative result.
 
 ## Log
 
@@ -23,3 +23,8 @@
 - The review noted that `salute()` falls back to `"friend"` only when the argument is left out, and that the Summary did not say so. The finding accepts either reading.
 - Kept the narrow reading, which matches the approved plan ("no handling of blank names"). I asked the developer in the chat whether blank names should fall back too, and they have not answered yet. The Summary now states the chosen reading and its effect on `""` and `None`.
 - No code change in this turn, so no new commit. The tests from turn 2 still stand: 191 passed.
+
+## Turn 4: continued after a cancelled run
+
+- No new request in the chat. The branch already holds everything asked for: the plan, plus the `"friend"` default. The platform merged `qa-20261225-s3-base` into the branch (`f82aea1`) with no conflict in this story's files.
+- Re-ran `python -m pip install -e ".[test]"` and then `pytest` on the merged head: 193 passed. No code change, no new commit.
