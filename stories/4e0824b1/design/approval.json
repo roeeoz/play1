@@ -1,0 +1,14 @@
+{
+  "storyId": "4e0824b1-0a8d-4627-aef8-8b4011a693c0",
+  "storyKey": "4e0824b1",
+  "title": "QA-20261225-S2 Contact card",
+  "approvals": [
+    {
+      "step": "structure",
+      "actor": "QA-20261225-S2 (guest)",
+      "approvedAt": "2026-12-25T07:56:54.942862Z",
+      "messageId": "094f7ee8-1317-4bc6-a013-2c82450d9702",
+      "headSha": "f03ba9b86f89970edb626f32d603089694633099"
+    }
+  ]
+}
