@@ -11,3 +11,7 @@ def test_wave():
 
 def test_wave_upper_cases_lowercase_name():
     assert wave("bob") == "BYE, BOB!"
+
+
+def test_farewell_defaults_to_friend():
+    assert farewell() == "Goodbye, friend."

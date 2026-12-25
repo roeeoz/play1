@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 
-def farewell(name: str) -> str:
-    """Return ``Goodbye, <name>.``.
+def farewell(name: str = "friend") -> str:
+    """Return ``Goodbye, <name>.``; ``name`` defaults to ``friend``.
 
     >>> farewell("Ada")
     'Goodbye, Ada.'
+    >>> farewell()
+    'Goodbye, friend.'
     """
     return f"Goodbye, {name}."
 
