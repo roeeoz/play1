@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>QA-20261225-S2 Ticket — screens</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+body{padding:var(--s4);max-width:900px;margin:0 auto}
+h1{font-size:24px;margin:0 0 var(--s1)}
+h2{font-size:18px;margin:var(--s4) 0 var(--s1)}
+ul{padding-left:20px} li{margin-bottom:6px}
+.muted{color:var(--muted);font-size:14px}
+</style></head>
+<body>
+<h1>Event ticket: screen set</h1>
+<p class="muted">A new screen, drawn at desktop 1280×800 only (the structure's single device), on the m grid: 12 columns, 24 px gutter, 32 px margin.</p>
+<h2>01 Event ticket</h2>
+<ul>
+  <li><a href="event-ticket.default.html">default</a>: the card shows the event name, seat and date</li>
+  <li><a href="event-ticket.loading.html">loading</a>: skeleton bars where the name, seat and date will appear</li>
+  <li><a href="event-ticket.expired.html">expired</a>: the title reads "Ticket expired" in red, with the event name below it</li>
+</ul>
+<h2>Choices</h2>
+<ul class="muted">
+  <li>Expired state: at the designer's request, the title reads "Ticket expired" in red (#B91C1C). The event name moves to a muted line under the title so the ticket still identifies the event. Nothing else changes.</li>
+  <li>The loading state uses pulsing skeleton bars inside the same card, with a screen-reader label "Loading ticket…".</li>
+  <li>The "Back to gallery" link exists only so the set can be navigated. The screen itself has no controls.</li>
+</ul>
+</body></html>

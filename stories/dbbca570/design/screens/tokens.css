@@ -1,0 +1,23 @@
+:root{--bg:#F4F5F7;--surface:#FFFFFF;--ink:#1F2933;--muted:#616E7C;--line:#D9DEE3;--accent:#0F766E;--danger:#B91C1C;--skel:#E4E7EB;
+--font:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--r:12px;--s1:8px;--s2:16px;--s3:24px;--s4:32px}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg)}
+a{color:var(--accent)}
+/* Event ticket — desktop m grid: 12 columns, 24 gutter, 32 margin; card centred */
+.page{min-height:800px;padding:0 32px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s3)}
+.ticket{width:520px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.band{height:8px;background:var(--accent)}
+.body{padding:var(--s4)}
+.label{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 4px}
+h1{font-size:26px;margin:0 0 var(--s3)}
+.row{display:flex;gap:var(--s4);white-space:nowrap;border-top:1px dashed var(--line);padding-top:var(--s3)}
+.value{font-size:18px;font-weight:600;margin:0}
+.back{font-size:14px}
+.expired-title{color:var(--danger)}
+.sub{font-size:16px;margin:calc(-1 * var(--s2)) 0 var(--s3);color:var(--muted)}
+.sk{background:var(--skel);border-radius:4px;animation:p 1.2s ease-in-out infinite}
+@keyframes p{50%{opacity:.5}}
+.sk-label{width:48px;height:10px;margin-bottom:8px}
+.sk-title{width:300px;height:26px;margin-bottom:var(--s3)}
+.sk-value{width:150px;height:18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
