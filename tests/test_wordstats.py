@@ -14,9 +14,25 @@ class TestWordCounts:
     def test_apostrophe_inside_a_word_is_kept(self):
         assert word_counts("Don't stop, don't") == {"don't": 2, "stop": 1}
 
+    def test_typographic_apostrophe_inside_a_word_is_kept(self):
+        assert word_counts("Don\u2019t stop, don't") == {"don't": 2, "stop": 1}
+
+    def test_closing_quote_after_a_word_is_stripped(self):
+        assert word_counts("\u2018yes\u2019 'no'") == {"no": 1, "yes": 1}
+
+    def test_combining_marks_stay_in_the_word(self):
+        assert len(word_counts("\u0130stanbul")) == 1
+
+    def test_decomposed_text_counts_with_composed(self):
+        nfd = "re\u0301sume\u0301"
+        assert word_counts(f"{nfd} r\u00e9sum\u00e9") == {"r\u00e9sum\u00e9": 2}
+
+    def test_hebrew_niqqud_stays_in_the_word(self):
+        assert len(word_counts("\u05e9\u05c1\u05b8\u05dc\u05d5\u05b9\u05dd")) == 1
+
     def test_ordered_by_frequency_then_alphabetically(self):
-        result = word_counts("b a c b a d b")
-        assert list(result.items()) == [("b", 3), ("a", 2), ("c", 1), ("d", 1)]
+        result = word_counts("d c a b a b a")
+        assert list(result.items()) == [("a", 3), ("b", 2), ("c", 1), ("d", 1)]
 
     def test_ties_ignore_accents(self):
         assert list(word_counts("zebra éclair")) == ["éclair", "zebra"]

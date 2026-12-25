@@ -2,13 +2,47 @@
 
 from __future__ import annotations
 
-import re
 import unicodedata
 from collections import Counter
+from collections.abc import Iterator
 
-# A word is a run of letters and digits; single ASCII apostrophes may join
-# parts of one word (``don't``). Punctuation around a word is not part of it.
-_WORD_RE = re.compile(r"[^\W_]+(?:'[^\W_]+)*")
+# The ASCII apostrophe and the typographic one (U+2019) both join the parts
+# of one word; the typographic one is counted as the ASCII one.
+_APOSTROPHES = frozenset("'’")
+
+
+def _is_letter(ch: str) -> bool:
+    """Return True for a letter or digit (``_`` is not one)."""
+    return ch.isalnum()
+
+
+def _is_mark(ch: str) -> bool:
+    """Return True for a combining mark (accents, niqqud, vowel signs)."""
+    return unicodedata.category(ch).startswith("M")
+
+
+def _words(text: str) -> Iterator[str]:
+    """Yield the words of *text*.
+
+    A word starts with a letter or digit and goes on over letters, digits and
+    combining marks. An apostrophe with a letter or digit on both sides is part
+    of the word (``don't``); punctuation around a word is not.
+    """
+    i, n = 0, len(text)
+    while i < n:
+        if not _is_letter(text[i]):
+            i += 1
+            continue
+        start = i
+        while i < n:
+            ch = text[i]
+            if _is_letter(ch) or _is_mark(ch):
+                i += 1
+            elif ch in _APOSTROPHES and i + 1 < n and _is_letter(text[i + 1]):
+                i += 1
+            else:
+                break
+        yield text[start:i].replace("’", "'")
 
 
 def _alpha_key(word: str) -> str:
@@ -26,5 +60,5 @@ def word_counts(text: str) -> dict[str, int]:
     >>> word_counts("The cat saw the dog.")
     {'the': 2, 'cat': 1, 'dog': 1, 'saw': 1}
     """
-    counts = Counter(_WORD_RE.findall(text.lower()))
+    counts = Counter(_words(unicodedata.normalize("NFC", text.lower())))
     return dict(sorted(counts.items(), key=lambda kv: (-kv[1], _alpha_key(kv[0]), kv[0])))
