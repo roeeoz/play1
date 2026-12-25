@@ -1,0 +1,14 @@
+{
+  "storyId": "b3fdb0b6-1d32-48b9-bba0-7605a87a8a42",
+  "storyKey": "b3fdb0b6",
+  "title": "QA-20261225-S2 Badge",
+  "approvals": [
+    {
+      "step": "structure",
+      "actor": "QA-20261225-S2 (guest)",
+      "approvedAt": "2026-12-25T08:05:53.733619Z",
+      "messageId": "5b0a7a28-634f-429f-831d-169b404508e5",
+      "headSha": "23a258c07c0e791d723c5d9cafc2b20841a25eb6"
+    }
+  ]
+}
