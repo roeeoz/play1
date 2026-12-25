@@ -9,6 +9,13 @@
       "approvedAt": "2026-12-25T08:05:53.733619Z",
       "messageId": "5b0a7a28-634f-429f-831d-169b404508e5",
       "headSha": "23a258c07c0e791d723c5d9cafc2b20841a25eb6"
+    },
+    {
+      "step": "prototype",
+      "actor": "QA-20261225-S2 (guest)",
+      "approvedAt": "2026-12-25T08:06:38.902891Z",
+      "messageId": "038fb64d-1aa5-41fc-9eb9-3b9cc554bd7d",
+      "headSha": "b0fb018a662d724a23c233fa129ffa9a4276c2a8"
     }
   ]
 }
