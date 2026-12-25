@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>QA-20261225-S2 Ticket</title>
+<meta name="description" content="One centred ticket card: event, seat, date">
+<link rel="stylesheet" href="tokens.css">
+<style>
+:root{--scale:.4}
+@media (min-width:1100px){:root{--scale:.5}}
+@media (min-width:1500px){:root{--scale:.65}}
+@media (min-width:2000px){:root{--scale:.85}}
+@media (min-width:2400px){:root{--scale:1}}
+body{display:flex;min-height:100vh}
+main{flex:1;padding:var(--s4);min-width:0}
+h1{margin:0 0 var(--s1);font-size:24px}
+.intro{margin:0 0 var(--s4);color:var(--muted)}
+.step{display:inline-flex;flex-direction:column;gap:var(--s1)}
+.num{font-size:13px;font-weight:700;color:var(--accent)}
+.thumb{display:block;width:calc(1280px * var(--scale));height:calc(800px * var(--scale));overflow:hidden;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.thumb iframe{width:1280px;height:800px;border:0;transform:scale(var(--scale));transform-origin:0 0;pointer-events:none}
+.name{font-weight:600}
+.note{margin-top:var(--s4);font-size:13px;color:var(--muted)}
+aside{background:var(--surface);border-left:1px solid var(--line)}
+aside details[open]{width:340px;padding:var(--s3);height:100%}
+aside summary{cursor:pointer;font-weight:600}
+aside details:not([open]){width:44px;padding:var(--s2) 0}
+aside details:not([open]) summary{writing-mode:vertical-rl;margin:0 auto}
+aside li{margin-bottom:var(--s1);font-size:14px}
+@media (max-width:700px){body{flex-direction:column}aside details[open]{width:auto}aside{border-left:0;border-top:1px solid var(--line)}}
+</style></head>
+<body>
+<main>
+  <h1>Event ticket</h1>
+  <p class="intro">The ticket holder opens the ticket and reads the event name, seat and date on a single card.</p>
+  <div class="step">
+    <span class="num">01</span>
+    <a class="thumb" href="event-ticket.html"><iframe src="event-ticket.html" title="Event ticket"></iframe></a>
+    <a class="name" href="event-ticket.html">Event ticket</a>
+  </div>
+  <p class="note">Shown at desktop 1280×800, the only device in the approved structure.</p>
+</main>
+<aside><details open><summary>Choices made in this prototype</summary>
+<ul>
+  <li>One concept only, as the story asks.</li>
+  <li>The card is centred in the window because there is no product shell to place it in.</li>
+  <li>A thin teal band at the top is the only accent. Teal #0F766E is the brand colour; the card has no buttons.</li>
+  <li>Sample event: Northern Lights Jazz Night, Row F · Seat 12, Sat 14 Feb 2027 · 20:00.</li>
+  <li>The page has no controls. The "Back to overview" link exists only so the prototype can be navigated.</li>
+  <li>The Design step draws the loading and expired states.</li>
+</ul></details></aside>
+</body></html>
