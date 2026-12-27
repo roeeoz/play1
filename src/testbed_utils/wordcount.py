@@ -17,9 +17,13 @@ def main():
     parser.add_argument("path", help="file to count the words of")
     args = parser.parse_args()
     try:
-        text = Path(args.path).read_text(encoding="utf-8", errors="replace")
+        # utf-8-sig drops a leading BOM, which str.split() would count as a word.
+        # Counting line by line keeps memory flat on large files; newlines are
+        # whitespace, so the total equals word_count() of the whole text.
+        with Path(args.path).open(encoding="utf-8-sig", errors="replace") as fh:
+            count = sum(word_count(line) for line in fh)
     except OSError as exc:
         reason = exc.strerror or str(exc)
         print(f"Error: cannot read '{args.path}': {reason}", file=sys.stderr)
         sys.exit(2)
-    print(word_count(text))
+    print(count)

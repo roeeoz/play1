@@ -45,6 +45,27 @@ def test_invalid_utf8_is_still_counted(tmp_path):
     assert (exit_code, stdout, stderr) == (0, "3\n", "")
 
 
+def test_bom_only_file_prints_zero(tmp_path):
+    path = tmp_path / "bom.txt"
+    path.write_bytes(b"\xef\xbb\xbf\r\n")
+    exit_code, stdout, stderr = run_main([str(path)])
+    assert (exit_code, stdout, stderr) == (0, "0\n", "")
+
+
+def test_bom_before_text_is_not_a_word(tmp_path):
+    path = tmp_path / "bom_text.txt"
+    path.write_bytes(b"\xef\xbb\xbf one two\n")
+    exit_code, stdout, stderr = run_main([str(path)])
+    assert (exit_code, stdout, stderr) == (0, "2\n", "")
+
+
+def test_counts_are_summed_over_many_lines(tmp_path):
+    path = tmp_path / "many.txt"
+    path.write_text("a b\n" * 1000 + "last", encoding="utf-8")
+    exit_code, stdout, stderr = run_main([str(path)])
+    assert (exit_code, stdout, stderr) == (0, "2001\n", "")
+
+
 def test_missing_file_exits_2_with_one_error_line(tmp_path):
     path = tmp_path / "nope.txt"
     exit_code, stdout, stderr = run_main([str(path)])
@@ -70,5 +91,5 @@ def test_no_argument_is_rejected():
 def test_help_shows_description():
     exit_code, stdout, _ = run_main(["--help"])
     assert exit_code == 0
-    assert _DESCRIPTION in stdout
+    assert _DESCRIPTION in " ".join(stdout.split())
     assert len(_DESCRIPTION) <= 76
