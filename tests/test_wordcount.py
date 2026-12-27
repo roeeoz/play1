@@ -88,7 +88,10 @@ def test_no_argument_is_rejected():
     assert stdout == ""
 
 
-def test_help_shows_description():
+def test_help_shows_description(monkeypatch):
+    # argparse wraps to the terminal width and may break "whitespace-separated"
+    # at its hyphen, so pin a wide width; the join below absorbs other wrapping.
+    monkeypatch.setenv("COLUMNS", "200")
     exit_code, stdout, _ = run_main(["--help"])
     assert exit_code == 0
     assert _DESCRIPTION in " ".join(stdout.split())

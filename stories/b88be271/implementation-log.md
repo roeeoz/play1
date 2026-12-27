@@ -15,11 +15,14 @@
 
 ## Verification
 
-- `pytest tests/test_wordcount.py tests/test_textutils.py`: 25 passed, also with `COLUMNS=30`.
+- `pytest tests/test_wordcount.py tests/test_textutils.py`: 25 passed. `tests/test_wordcount.py` also passes with `COLUMNS` set to 20, 35, 40 and 60, and under `pytest -s`.
 - Fixes after the platform's checks (round 1):
   - Added tests for a BOM-only file (prints `0`), a BOM before text, and a file with many lines.
   - The `--help` test now normalizes whitespace before matching `_DESCRIPTION`, like `tests/test_hello_cli.py`, so argparse wrapping on a narrow terminal does not break it.
   - The log entry that said the build followed the plan with no departures is corrected above.
+- Fix after the platform's checks (round 2):
+  - The round 1 `--help` fix was incomplete. At some widths (for example `COLUMNS=35` or `40`), argparse breaks "whitespace-separated" at its hyphen, which whitespace normalization cannot undo.
+  - The test now pins `COLUMNS=200` with `monkeypatch`, so it no longer depends on the terminal width.
 - Ran the installed `testbed-wordcount` on a real file (it printed `4`, exit 0), on a missing path (one error line on stderr, exit 2), and with `--help`.
 - As `.factory/testing.md` says, the full `pytest` suite was not run in this session. It runs at the factory's test gate and in CI.
 - No screenshots: this is a command line tool with no UI.
