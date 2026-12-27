@@ -9,7 +9,7 @@
 ```json
 {
   "layers": [
-    {"id": "unit", "command": "pytest", "runBy": "local", "timeoutMinutes": 10}
+    {"id": "unit", "command": "pytest", "runBy": "local"}
   ]
 }
 ```
