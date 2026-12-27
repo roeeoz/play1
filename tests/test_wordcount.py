@@ -66,6 +66,27 @@ def test_counts_are_summed_over_many_lines(tmp_path):
     assert (exit_code, stdout, stderr) == (0, "2001\n", "")
 
 
+def test_lines_option_counts_lines(tmp_path):
+    path = tmp_path / "lines.txt"
+    path.write_text("one two three\n\nfour\nfive six", encoding="utf-8")
+    exit_code, stdout, stderr = run_main(["--lines", str(path)])
+    assert (exit_code, stdout, stderr) == (0, "4\n", "")
+
+
+def test_lines_option_on_empty_file_prints_zero(tmp_path):
+    path = tmp_path / "empty.txt"
+    path.write_text("", encoding="utf-8")
+    exit_code, stdout, stderr = run_main([str(path), "--lines"])
+    assert (exit_code, stdout, stderr) == (0, "0\n", "")
+
+
+def test_lines_option_on_missing_file_exits_2(tmp_path):
+    exit_code, stdout, stderr = run_main(["--lines", str(tmp_path / "nope.txt")])
+    assert exit_code == 2
+    assert stdout == ""
+    assert_one_error_line(stderr)
+
+
 def test_missing_file_exits_2_with_one_error_line(tmp_path):
     path = tmp_path / "nope.txt"
     exit_code, stdout, stderr = run_main([str(path)])
