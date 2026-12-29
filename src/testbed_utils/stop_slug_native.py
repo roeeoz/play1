@@ -10,3 +10,8 @@ def stop_slug_native(text: str) -> str:
     'hello-big-world'
     """
     return "-".join(text.lower().split())
+
+
+def backwards_native(text: str) -> str:
+    """Return *text* reversed."""
+    return text[::-1]
