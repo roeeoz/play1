@@ -21,3 +21,9 @@
   - `backwards_native('Hello')` gave `'olleH'`.
   - `pytest tests/test_stop_slug_native.py` gave 1 passed.
   - The module's doctest passed.
+
+## Review round 1
+
+- Fixed: the module docstring now names all three helpers, not only the slug helper. Afterwards `pytest tests/test_stop_slug_native.py` gave 1 passed, and the module's doctest passed.
+- Left: the comment line above `backwards_native`. It was the last step of a request that the developer stopped part-way. Their next message asked only for `whisper_native`, so I take the stop as cancelling the rest. If they still want the comment, it is a one-line commit.
+- Left: tests for `backwards_native` and `whisper_native`. The story asks for one pytest test, and the developer did not ask for tests of the two extra helpers. Adding them is the developer's call.

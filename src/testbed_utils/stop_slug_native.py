@@ -1,4 +1,4 @@
-"""Native slug helper: lower-case text and join its words with hyphens."""
+"""Native text helpers: a hyphen slug (`stop_slug_native`), a reverser (`backwards_native`) and a lower-caser (`whisper_native`)."""
 
 from __future__ import annotations
 
