@@ -527,3 +527,6 @@ body { margin: 0px; background-color: rgb(246, 248, 251); font-family: var(--hal
 .halo-theme .halo-budget-row-form__spent { width: 150px; flex: none; color: var(--on-surface-variant); }
 .halo-theme .halo-budget-row-form__spent strong { color: var(--on-surface); }
 .halo-theme .halo-budget__confirm .halo-budget-row-form__spent { margin-right: var(--space-4); }
+
+.halo-theme .halo-budget__spent { margin-top: var(--space-1); color: var(--on-surface-variant); font-size: var(--halo-text-title); line-height: var(--halo-leading-title); }
+.halo-theme .halo-budget__spent strong { color: var(--on-surface); }
