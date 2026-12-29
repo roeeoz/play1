@@ -89,6 +89,45 @@ def test_missing_columns_in_canonical_order():
     assert (info.value.line, info.value.reason) == (1, "missing column(s): currency, category, memo")
 
 
+def test_header_error_names_its_physical_line():
+    with pytest.raises(LedgerError) as info:
+        parse_text("\n  \nid,date,amount,currency,category\n")
+    assert (info.value.line, info.value.reason) == (3, "missing column(s): memo")
+
+
+@pytest.mark.parametrize(
+    "row, reason",
+    [
+        (",,,,,", "empty id"),
+        (",,", "expected 6 fields, got 3"),
+    ],
+)
+def test_row_of_empty_fields_is_not_blank(row, reason):
+    with pytest.raises(LedgerError) as info:
+        parse_text(HEADER + row + "\n")
+    assert (info.value.line, info.value.reason) == (2, reason)
+
+
+def test_unclosed_quote_is_a_bad_row_not_swallowed_rows():
+    text = (
+        HEADER
+        + "a1,2026-03-01,1.00,ILS,x,ok\n"
+        + 'a2,2026-03-02,2.00,ILS,x,"never closed\n'
+        + "a3,2026-03-03,3.00,ILS,x,lost\n"
+    )
+    with pytest.raises(LedgerError) as info:
+        parse_text(text)
+    assert info.value.line == 3
+    assert info.value.reason.startswith("malformed CSV: ")
+
+
+def test_stray_character_after_closing_quote_is_a_bad_row():
+    with pytest.raises(LedgerError) as info:
+        parse_text(HEADER + 'a1,2026-03-01,1.00,ILS,x,"memo"x\n')
+    assert info.value.line == 2
+    assert info.value.reason.startswith("malformed CSV: ")
+
+
 def test_empty_file_is_missing_header():
     with pytest.raises(LedgerError) as info:
         parse_csv(FIXTURES / "empty.csv")

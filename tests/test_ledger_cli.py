@@ -69,6 +69,24 @@ def test_data_error_exits_3():
     assert p.stderr == f"error: {BAD}:3: amount '-2.505' has more than 2 decimal places\n"
 
 
+def test_file_not_utf8_exits_3(tmp_path):
+    path = tmp_path / "latin1.csv"
+    path.write_bytes(b"id,date,amount,currency,category,memo\nx1,2026-03-01,-2.50,ILS,food,caf\xe9\n")
+    p = run("report", str(path), "--month", "2026-03")
+    assert p.returncode == 3
+    assert p.stdout == ""
+    assert p.stderr == f"error: {path}: not valid UTF-8\n"
+
+
+def test_unclosed_quote_exits_3_with_line(tmp_path):
+    path = tmp_path / "unclosed.csv"
+    path.write_bytes(b'id,date,amount,currency,category,memo\nx1,2026-03-01,-2.50,ILS,food,"open\nx2,2026-03-02,-1.00,ILS,food,lost\n')
+    p = run("report", str(path), "--month", "2026-03")
+    assert p.returncode == 3
+    assert p.stdout == ""
+    assert p.stderr.startswith(f"error: {path}:2: malformed CSV: ")
+
+
 def test_help_documents_month():
     p = run("report", "--help")
     assert p.returncode == 0

@@ -16,7 +16,8 @@ _AMOUNT_RE = re.compile(r"[+-]?\d+(\.\d+)?", re.ASCII)
 
 
 def _is_blank(record: list[str]) -> bool:
-    return all(not cell.strip() for cell in record)
+    """An empty or whitespace-only line; a line of empty fields is not blank."""
+    return not record or (len(record) == 1 and not record[0].strip())
 
 
 def parse_csv(path: str | os.PathLike[str]) -> list[Transaction]:
@@ -29,9 +30,11 @@ def parse_lines(lines: Iterable[str]) -> list[Transaction]:
     """Parse ledger text given as an iterable of lines.
 
     Raises ``LedgerError(line, reason)`` at the first bad row, ``line`` being
-    the physical line the record starts on (the header is line 1).
+    the physical line the record starts on (blank lines count).
     """
-    reader = csv.reader(lines)
+    # strict: a malformed record (such as a quote never closed) raises
+    # instead of silently swallowing the rows that follow it.
+    reader = csv.reader(lines, strict=True)
     header: dict[str, int] | None = None
     width = 0
     seen: dict[str, int] = {}
@@ -43,6 +46,8 @@ def parse_lines(lines: Iterable[str]) -> list[Transaction]:
             record = next(reader)
         except StopIteration:
             break
+        except csv.Error as error:
+            raise LedgerError(line, f"malformed CSV: {error}") from None
         if _is_blank(record):
             continue
         if header is None:
@@ -50,7 +55,7 @@ def parse_lines(lines: Iterable[str]) -> list[Transaction]:
             names[0] = names[0].lstrip("\ufeff").strip()
             missing = [c for c in COLUMNS if c not in names]
             if missing:
-                raise LedgerError(1, f"missing column(s): {', '.join(missing)}")
+                raise LedgerError(line, f"missing column(s): {', '.join(missing)}")
             header = {c: names.index(c) for c in COLUMNS}
             width = len(names)
             continue
