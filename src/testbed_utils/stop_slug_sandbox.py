@@ -1,4 +1,4 @@
-"""Sandbox slug helper: lower-case text and hyphen-join its words."""
+"""Sandbox text helpers: slug, upper-case and lower-case."""
 
 from __future__ import annotations
 

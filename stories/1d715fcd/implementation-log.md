@@ -24,3 +24,8 @@
 - play1: added `whisper_sandbox(text)` to `stop_slug_sandbox.py`, with a one-line docstring. It lower-cases the text.
 - Ran: `pip install -e ".[test]"` in the turn's virtualenv, a manual call (`whisper_sandbox("Hello WORLD")` → `"hello world"`), and `pytest tests/test_stop_slug_sandbox.py` → 1 passed.
 - Departs from the plan for the same reason as above: the developer asked for it, and no test was added for it.
+
+## Review fixes
+
+- Fixed: the module docstring of `stop_slug_sandbox.py` now covers all three helpers ("Sandbox text helpers: slug, upper-case and lower-case."). Ran `pytest tests/test_stop_slug_sandbox.py` → 1 passed.
+- Left open: there are still no tests for `shout_sandbox` and `whisper_sandbox`. The story asks for exactly one test, and the developer did not ask for tests when requesting these helpers. Whether to add them is the developer's call.
