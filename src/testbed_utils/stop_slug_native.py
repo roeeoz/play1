@@ -15,3 +15,8 @@ def stop_slug_native(text: str) -> str:
 def backwards_native(text: str) -> str:
     """Return *text* reversed."""
     return text[::-1]
+
+
+def whisper_native(text: str) -> str:
+    """Return *text* lower-cased."""
+    return text.lower()
