@@ -71,3 +71,17 @@ Lenient reading would count these files, but it would also count `missing_page.p
 
 ### F-472f8ba4 (no product owner approval on record) — left open
 This needs the product owner's approval, which the build cannot give. The Summary says plainly that the story is not deliverable until they approve, and that whoever merges should confirm it.
+
+## Fixes after the checks — round 2
+
+### F-3fea2605 (the launcher put the user's current folder first on Python's import path) — fixed
+- **The problem.** The round-1 launcher ran `python -m testbed_utils.pdfpages`. With `-m`, Python puts the current folder first on its import path. So a `pypdf.py`, `logging.py` or similar file in the folder the user runs from would be run instead of the real module.
+- **The fix.** The launcher now runs `python -c 'import sys; del sys.path[0]; from testbed_utils.pdfpages import main; main()' "$@"`. With `-c`, the first entry on the import path is `""`, the current folder, and it is removed before anything is imported. `-P` would do the same, but it needs Python 3.11, and the project declares `>=3.10`. The user's arguments still reach `main()` as `sys.argv[1:]`.
+- **The tests.**
+  - New `test_launcher_ignores_modules_in_the_current_folder`: runs the launcher with `cwd` set to a folder holding a `pypdf.py`, a `logging.py` and a `warnings.py` that each exit if they are run, and expects `(0, "4\n", "")`.
+  - New `test_launcher_passes_arguments_through`: checks that `--help` and the refusal work through the launcher.
+- **Checked by hand.** The round-1 launcher, run from a folder holding a planted `pypdf.py`, exited 1 with the planted text. The new launcher printed `4`.
+- **Ran.** `pytest tests/test_pdf_pages_cli.py tests/test_pdf_extract_cli.py tests/test_pdfutils.py`: 47 passed.
+
+### F-719443c5 and F-472f8ba4 — still left open
+Both need the product owner, as round 1 says: choosing strict or lenient reading, and approving the wording and decisions listed in the Summary. Neither can be settled in code.

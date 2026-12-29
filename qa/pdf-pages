@@ -5,4 +5,7 @@
 case "$0" in */*) here=${0%/*} ;; *) here=. ;; esac
 py="$here/../.venv/bin/python"
 [ -x "$py" ] || py=python3
-exec "$py" -m testbed_utils.pdfpages "$@"
+# Not "python -m": that puts the current folder first on the import path, so
+# a file such as pypdf.py in the user's folder would run. -c puts "" there
+# instead, which is removed before anything is imported (-P needs 3.11).
+exec "$py" -c 'import sys; del sys.path[0]; from testbed_utils.pdfpages import main; main()' "$@"

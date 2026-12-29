@@ -202,11 +202,16 @@ class TestHelpAndRefusals:
 # --- The qa/ launcher ------------------------------------------------------------
 
 
-def run_launcher(*args, launcher=LAUNCHER, env=None):
+def run_launcher(*args, launcher=LAUNCHER, env=None, cwd=None):
     # The environment is passed through unchanged: the launcher must find its
     # Python by itself, as it does in a person's shell.
     return subprocess.run(
-        [str(launcher), *args], capture_output=True, text=True, env=env, timeout=60
+        [str(launcher), *args],
+        capture_output=True,
+        text=True,
+        env=env,
+        cwd=cwd,
+        timeout=60,
     )
 
 
@@ -247,3 +252,25 @@ class TestLauncher:
             str(FIXTURES / "invoice_4_pages.pdf"), launcher=launcher, env=env
         )
         assert (result.returncode, result.stdout, result.stderr) == (0, "4\n", "")
+
+    def test_launcher_ignores_modules_in_the_current_folder(self, tmp_path):
+        # A folder of received files may hold a file named like a module the
+        # command imports; it must not be run instead of the real one.
+        for name in ("pypdf.py", "logging.py", "warnings.py"):
+            (tmp_path / name).write_text("raise SystemExit('planted module ran')\n")
+        result = run_launcher(str(FIXTURES / "invoice_4_pages.pdf"), cwd=tmp_path)
+        assert (result.returncode, result.stdout, result.stderr) == (0, "4\n", "")
+
+    def test_launcher_passes_arguments_through(self):
+        result = run_launcher("--help")
+        assert (result.returncode, result.stdout, result.stderr) == (
+            0,
+            HELP_LINE + "\n",
+            "",
+        )
+        result = run_launcher("a.pdf", "b.pdf")
+        assert (result.returncode, result.stdout, result.stderr) == (
+            2,
+            "",
+            REFUSAL_LINE + "\n",
+        )
