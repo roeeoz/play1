@@ -27,3 +27,10 @@
 - Fixed: the module docstring now names all three helpers, not only the slug helper. Afterwards `pytest tests/test_stop_slug_native.py` gave 1 passed, and the module's doctest passed.
 - Left: the comment line above `backwards_native`. It was the last step of a request that the developer stopped part-way. Their next message asked only for `whisper_native`, so I take the stop as cancelling the rest. If they still want the comment, it is a one-line commit.
 - Left: tests for `backwards_native` and `whisper_native`. The story asks for one pytest test, and the developer did not ask for tests of the two extra helpers. Adding them is the developer's call.
+
+## Review round 2
+
+- No code change. The review raised both findings from round 1 again.
+- The comment line above `backwards_native` is still left out. The developer stopped the turn that would have added it, and the build does not carry out a stopped instruction on its own initiative. The request also never said what the comment should say. The remedy is to tell the developer, so the reply for this turn says plainly that the step was not done and offers to make it as a one-line commit.
+- Tests for `backwards_native` and `whisper_native` are still left out, for the reason given in round 1: nobody asked for them, and the story asks for one test. The reply offers to add them.
+- `pytest tests/test_stop_slug_native.py` gave 1 passed, on the code as committed.
