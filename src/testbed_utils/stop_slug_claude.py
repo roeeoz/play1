@@ -1,4 +1,4 @@
-"""Slug helper: lower-case text and join its words with hyphens."""
+"""Small text helpers: a hyphenated lower-case slug, and upper/lower-case conversions."""
 
 
 def stop_slug_claude(text: str) -> str:
