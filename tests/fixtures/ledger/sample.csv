@@ -1,0 +1,10 @@
+id,date,amount,currency,category,memo
+t001,2026-02-27,-99.99,ILS,groceries,end of February shop
+t002,2026-03-01,12000.00,ILS,salary,March salary
+t003,2026-03-02,-1500.00,ILS,rent,March rent
+t004,2026-03-05,250.00,USD,freelance,logo design
+t005,2026-03-08,-460.50,ILS,groceries,weekly shop
+t006,2026-03-15,-111.00,EUR,software,annual licence
+t007,2026-03-20,-300.00,ILS,groceries,
+t008,2026-03-28,-321.00,ILS,travel,train passes
+t009,2026-04-01,-1500.00,ILS,rent,April rent
