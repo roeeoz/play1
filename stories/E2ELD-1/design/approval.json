@@ -1,0 +1,14 @@
+{
+  "storyId": "a791703d-1848-4669-9543-14159253f93b",
+  "storyKey": "E2ELD-1",
+  "title": "e2e-lean-design: a monthly budget on Monitoring \u003e Cost",
+  "approvals": [
+    {
+      "step": "structure",
+      "actor": "Service",
+      "approvedAt": "2026-12-29T09:12:09.946264Z",
+      "messageId": "07aafbbd-45e6-4caf-93ac-42f6e55e98ac",
+      "headSha": "6d19a4949891b6e89272bade5a65a6c52e0a4dd2"
+    }
+  ]
+}
