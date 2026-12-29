@@ -8,3 +8,8 @@ def stop_slug_claude(text: str) -> str:
 
 def shout_claude(text: str) -> str:
     return text.upper()
+
+
+def whisper_claude(text: str) -> str:
+    """Return ``text`` lower-cased."""
+    return text.lower()
