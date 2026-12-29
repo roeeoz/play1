@@ -4,3 +4,7 @@
 def stop_slug_claude(text: str) -> str:
     """Return ``text`` lower-cased, its whitespace-separated words joined by hyphens."""
     return "-".join(text.lower().split())
+
+
+def shout_claude(text: str) -> str:
+    return text.upper()
