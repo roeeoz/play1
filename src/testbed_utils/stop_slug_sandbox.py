@@ -6,3 +6,7 @@ from __future__ import annotations
 def stop_slug_sandbox(text: str) -> str:
     """Lower-case *text* and join its words with hyphens."""
     return "-".join(text.lower().split())
+
+
+def shout_sandbox(text: str) -> str:
+    return text.upper()
