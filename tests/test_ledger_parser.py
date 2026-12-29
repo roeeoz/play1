@@ -121,6 +121,20 @@ def test_unclosed_quote_is_a_bad_row_not_swallowed_rows():
     assert info.value.reason.startswith("malformed CSV: ")
 
 
+def test_quoted_field_followed_by_trailing_spaces_is_accepted():
+    text = HEADER + 'b2,2026-03-02,-20.00,ILS,car,"rent, parking"  \t\r\nb3,2026-03-03,-1.00,ILS,car,x\n'
+    first, second = parse_text(text)
+    assert first.memo == "rent, parking"
+    assert second.id == "b3"
+
+
+def test_quoted_field_padded_before_a_comma_is_a_bad_row():
+    with pytest.raises(LedgerError) as info:
+        parse_text(HEADER + 'a1,2026-03-01,1.00,ILS,"x" ,memo\n')
+    assert info.value.line == 2
+    assert info.value.reason.startswith("malformed CSV: ")
+
+
 def test_stray_character_after_closing_quote_is_a_bad_row():
     with pytest.raises(LedgerError) as info:
         parse_text(HEADER + 'a1,2026-03-01,1.00,ILS,x,"memo"x\n')

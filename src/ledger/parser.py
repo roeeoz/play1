@@ -7,7 +7,7 @@ import datetime
 import os
 import re
 from decimal import Decimal
-from typing import Iterable
+from typing import Iterable, Iterator
 
 from ledger.model import COLUMNS, CURRENCIES, LedgerError, Transaction
 
@@ -18,6 +18,18 @@ _AMOUNT_RE = re.compile(r"[+-]?\d+(\.\d+)?", re.ASCII)
 def _is_blank(record: list[str]) -> bool:
     """An empty or whitespace-only line; a line of empty fields is not blank."""
     return not record or (len(record) == 1 and not record[0].strip())
+
+
+def _rstrip_lines(lines: Iterable[str]) -> Iterator[str]:
+    """Drop trailing spaces/tabs from each physical line, keeping its line end.
+
+    Lets a quoted field followed by trailing spaces (``"a, b"  ``) pass the
+    strict reader, as fields are trimmed anyway. One line in, one line out,
+    so line numbers are unchanged.
+    """
+    for text in lines:
+        body = text.rstrip("\r\n")
+        yield body.rstrip(" \t") + text[len(body):]
 
 
 def parse_csv(path: str | os.PathLike[str]) -> list[Transaction]:
@@ -34,7 +46,7 @@ def parse_lines(lines: Iterable[str]) -> list[Transaction]:
     """
     # strict: a malformed record (such as a quote never closed) raises
     # instead of silently swallowing the rows that follow it.
-    reader = csv.reader(lines, strict=True)
+    reader = csv.reader(_rstrip_lines(lines), strict=True)
     header: dict[str, int] | None = None
     width = 0
     seen: dict[str, int] = {}

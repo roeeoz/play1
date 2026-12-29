@@ -40,3 +40,10 @@
 ### What was run
 - `pytest tests/test_ledger_parser.py tests/test_ledger_report.py tests/test_ledger_cli.py`: 59 passed (Python 3.11.9).
 - By hand: an unclosed-quote file exits 3 with `error: FILE:2: malformed CSV: unexpected end of data`.
+
+## Fixes after the second review
+
+- F-471b5a0c: strict CSV parsing had started rejecting a quoted field followed by trailing spaces, e.g. `...,"rent, parking"  `. That case is accepted again. Trailing spaces and tabs are now stripped from each physical line, keeping its line ending, before the strict reader sees it. Line numbers don't change, and the trimmed fields are the same as before.
+- Departure, kept on purpose: a quoted field with spaces between its closing quote and the next comma, such as `"x" ,memo`, is still reported as `malformed CSV: ',' expected after '"'` on its line, with exit 3. Accepting it would mean rewriting text that may sit inside a quoted field. It fails safe: no total comes out wrong, and the line is named.
+- Side effect: trailing spaces at the end of a physical line inside a multi-line quoted memo are dropped. Memos are stripped anyway, and no figure depends on them.
+- Tests: both cases are pinned in `tests/test_ledger_parser.py`. `pytest` on the three ledger test files: 61 passed (Python 3.11.9).
