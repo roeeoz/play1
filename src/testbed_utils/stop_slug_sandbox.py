@@ -11,3 +11,8 @@ def stop_slug_sandbox(text: str) -> str:
 def shout_sandbox(text: str) -> str:
     """Upper-case *text*."""
     return text.upper()
+
+
+def whisper_sandbox(text: str) -> str:
+    """Lower-case *text*."""
+    return text.lower()
