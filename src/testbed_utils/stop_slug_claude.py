@@ -7,6 +7,7 @@ def stop_slug_claude(text: str) -> str:
 
 
 def shout_claude(text: str) -> str:
+    """Return ``text`` upper-cased."""
     return text.upper()
 
 
