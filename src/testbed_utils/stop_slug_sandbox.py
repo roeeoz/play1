@@ -9,4 +9,5 @@ def stop_slug_sandbox(text: str) -> str:
 
 
 def shout_sandbox(text: str) -> str:
+    """Upper-case *text*."""
     return text.upper()
