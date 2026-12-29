@@ -1,0 +1,5 @@
+#!/usr/bin/env python3
+"""pdf-pages: prints the page count of one PDF file (E2ESMC-2)."""
+from testbed_utils.pdfpages import main
+
+main()
