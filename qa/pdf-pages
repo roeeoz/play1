@@ -1,5 +1,8 @@
-#!/usr/bin/env python3
-"""pdf-pages: prints the page count of one PDF file (E2ESMC-2)."""
-from testbed_utils.pdfpages import main
-
-main()
+#!/bin/sh
+# pdf-pages: prints the page count of one PDF file (E2ESMC-2).
+# Uses the checkout's .venv (made by .factory/start.sh) when it is there,
+# otherwise the python3 on PATH; either needs the package installed.
+case "$0" in */*) here=${0%/*} ;; *) here=. ;; esac
+py="$here/../.venv/bin/python"
+[ -x "$py" ] || py=python3
+exec "$py" -m testbed_utils.pdfpages "$@"

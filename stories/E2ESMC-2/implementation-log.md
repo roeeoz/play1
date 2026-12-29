@@ -1,10 +1,13 @@
 ## Summary
 
-- New command `pdf-pages <file>` in the pdf-extract toolbox. It prints only the page count of one PDF (exit 0). Delivered as `qa/pdf-pages` (mode 755), and also as a `pdf-pages` console script in `pyproject.toml`.
+- New command `pdf-pages <file>` in the pdf-extract toolbox. It prints only the page count of one PDF (exit 0).
+- Delivered as `qa/pdf-pages`, a shell launcher (mode 755) that uses the checkout's `.venv` when there is one, otherwise `python3`. It is also a `pdf-pages` console script in `pyproject.toml`.
 - A file that is missing, damaged, not a PDF, or password-locked gets one stderr line, `This file could not be read: <name as typed>`, with empty stdout and exit 1. pypdf's own wording, warnings and log lines never reach the screen.
 - `--help` prints `Counts the pages of a PDF file.` (exit 0). Anything else is refused with `Please give just one file name.` on stderr (exit 2).
 - `pdf-extract` is unchanged: the same output, messages and exit codes as on the base branch.
 - **Not deliverable until the product owner approves:** the three message lines (Q3); printing `0` for a PDF with 0 pages; strict reading, so slightly malformed files get the message instead of a possibly wrong count; and the extra `pdf-pages` line in `pyproject.toml`.
+  - Strict reading also turns away some common files that viewers open: files with bytes before `%PDF-`, files with a wrong `startxref` pointer, and files with a key written twice in a page dictionary. Lenient reading counts each of these correctly, but it also gives a wrong count, 3, for the file with a missing page (`missing_page.pdf`). The product owner picks one of the two.
+  - Nothing on record shows the product owner approved these items: the only approval is the plan's. Whoever merges should confirm it first.
 
 ## Build — 2026-12-29
 
@@ -38,3 +41,33 @@
 ### Not verified
 - No real accountant PDFs were available, so strict mode's effect on slightly malformed real-world files was not tried. This is the trade-off listed for the product owner above.
 - The product owner has not approved the wording.
+
+## Fixes after the checks — round 1
+
+### F-cc2d8c39 (the qa/ launcher used the wrong Python) — fixed
+- **The problem.** `qa/pdf-pages` was a Python script starting with `#!/usr/bin/env python3`, so it used whatever `python3` came first on PATH. The preview installs the package only into the checkout's `.venv` (`.factory/start.sh`), so there the launcher would have failed with a Python traceback. The test hid this by putting the test's own Python first on PATH.
+- **The fix.** `qa/pdf-pages` is now a POSIX shell script. It runs `<checkout>/.venv/bin/python -m testbed_utils.pdfpages "$@"` when that file is executable, and otherwise `python3 -m ...`. It finds its own folder with shell parameter expansion rather than `dirname`, so it runs even when PATH holds no tools. This also keeps Python source out of `qa/` (layout gate, rule 1).
+- **The tests.**
+  - The launcher tests now run it with the environment unchanged.
+  - A new test, `test_launcher_prefers_the_checkouts_venv`, copies the launcher into a temporary folder that has a `.venv/bin/python`, then runs it with a PATH that holds no Python at all.
+  - `pytest tests/test_pdf_pages_cli.py tests/test_pdf_extract_cli.py tests/test_pdfutils.py`: 45 passed.
+- **By hand, as in the preview.** I ran a copy of the launcher with `PATH=/usr/bin:/bin`, where the system `python3` gives `ModuleNotFoundError: No module named 'testbed_utils'`, and with the package only in `.venv`. It printed `4`, exit 0.
+- **Departure from the plan.** The plan asked for a Python launcher (`#!/usr/bin/env python3`). A shell launcher replaces it, for the reasons above.
+- **Still possible.** If neither `.venv` nor `python3` has the package installed, Python's own error text still appears. Installing the toolbox is a precondition, as it is for every command here.
+
+### F-719443c5 (strict reading turns away common files) — left open for the product owner
+I checked the review's cases against pypdf 7.4.2 on the hand-written 3-page fixture:
+
+| Case | Strict | Lenient |
+| --- | --- | --- |
+| Bytes before `%PDF-` | refused | 3 |
+| Wrong `startxref` | refused | 3 |
+| A key written twice in a page dictionary | refused | 3 |
+| No `%%EOF` | refused | refused |
+
+The plan said wrong cross-reference offsets are repaired in both modes. That holds for wrong per-object offsets, but a wrong `startxref` pointer is refused in strict mode.
+
+Lenient reading would count these files, but it would also count `missing_page.pdf` as 3 instead of refusing it (RK2). Choosing between the two is a product decision, so the code keeps the approved strict reading. The cases are listed in the Summary for the product owner.
+
+### F-472f8ba4 (no product owner approval on record) — left open
+This needs the product owner's approval, which the build cannot give. The Summary says plainly that the story is not deliverable until they approve, and that whoever merges should confirm it.

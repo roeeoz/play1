@@ -3,6 +3,7 @@
 import io
 import os
 import pathlib
+import shutil
 import subprocess
 import sys
 from contextlib import redirect_stderr, redirect_stdout
@@ -201,18 +202,18 @@ class TestHelpAndRefusals:
 # --- The qa/ launcher ------------------------------------------------------------
 
 
-def run_launcher(*args):
-    env = dict(os.environ)
-    env["PATH"] = os.path.dirname(sys.executable) + os.pathsep + env.get("PATH", "")
+def run_launcher(*args, launcher=LAUNCHER, env=None):
+    # The environment is passed through unchanged: the launcher must find its
+    # Python by itself, as it does in a person's shell.
     return subprocess.run(
-        [str(LAUNCHER), *args], capture_output=True, text=True, env=env, timeout=60
+        [str(launcher), *args], capture_output=True, text=True, env=env, timeout=60
     )
 
 
 class TestLauncher:
-    def test_launcher_is_executable_python(self):
+    def test_launcher_is_an_executable_shell_script(self):
         assert os.access(LAUNCHER, os.X_OK)
-        assert LAUNCHER.read_text().startswith("#!/usr/bin/env python3\n")
+        assert LAUNCHER.read_text().startswith("#!/bin/sh\n")
 
     def test_launcher_counts_pages(self):
         result = run_launcher(str(FIXTURES / "invoice_4_pages.pdf"))
@@ -227,3 +228,22 @@ class TestLauncher:
             "",
             unreadable(arg),
         )
+
+    def test_launcher_prefers_the_checkouts_venv(self, tmp_path):
+        # As in the preview: the package is only in the checkout's .venv
+        # (.factory/start.sh), and python3 on PATH does not have it.
+        (tmp_path / "qa").mkdir()
+        launcher = tmp_path / "qa" / "pdf-pages"
+        shutil.copy2(LAUNCHER, launcher)
+        venv_bin = tmp_path / ".venv" / "bin"
+        venv_bin.mkdir(parents=True)
+        venv_python = venv_bin / "python"
+        venv_python.write_text(f'#!/bin/sh\nexec "{sys.executable}" "$@"\n')
+        venv_python.chmod(0o755)
+        no_python = tmp_path / "empty-path"
+        no_python.mkdir()
+        env = {"PATH": str(no_python)}
+        result = run_launcher(
+            str(FIXTURES / "invoice_4_pages.pdf"), launcher=launcher, env=env
+        )
+        assert (result.returncode, result.stdout, result.stderr) == (0, "4\n", "")
