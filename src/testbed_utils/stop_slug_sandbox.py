@@ -1,0 +1,8 @@
+"""Sandbox slug helper: lower-case text and hyphen-join its words."""
+
+from __future__ import annotations
+
+
+def stop_slug_sandbox(text: str) -> str:
+    """Lower-case *text* and join its words with hyphens."""
+    return "-".join(text.lower().split())
