@@ -56,7 +56,10 @@ class TestTitleWords:
     def test_single_letter(self):
         assert title_words("a") == "A"
 
-    @pytest.mark.parametrize("value", [None, 42, b"hello", ["hello"]])
-    def test_non_str_raises_type_error(self, value):
-        with pytest.raises(TypeError, match=r"title_words\(\) expects a str, got "):
+    @pytest.mark.parametrize(
+        ("value", "type_name"),
+        [(None, "NoneType"), (42, "int"), (b"hello", "bytes"), (["hello"], "list")],
+    )
+    def test_non_str_raises_type_error(self, value, type_name):
+        with pytest.raises(TypeError, match=rf"^title_words\(\) expects a str, got {type_name}$"):
             title_words(value)
