@@ -1,0 +1,21 @@
+{
+  "storyId": "b3922c35-d36d-49b2-9f43-ff65487b210d",
+  "storyKey": "b3922c35",
+  "title": "QA-20261230-S6 visitor book: a filter by name and an empty state",
+  "approvals": [
+    {
+      "step": "structure",
+      "actor": "Ally PO \u0026 DEV",
+      "approvedAt": "2026-12-30T06:37:54.484508Z",
+      "messageId": "d760c76b-43ee-4cf1-b1a5-4d346480d8b1",
+      "headSha": "d22f1b4e6db0a01f3b257bbae4073bb98c995fb6"
+    },
+    {
+      "step": "prototype",
+      "actor": "Ally PO \u0026 DEV",
+      "approvedAt": "2026-12-30T06:48:41.874401Z",
+      "messageId": "e8ceacf3-445f-4df9-8509-d673254dc648",
+      "headSha": "39b1612d75328fffa72208740ae4c96937170334"
+    }
+  ]
+}
