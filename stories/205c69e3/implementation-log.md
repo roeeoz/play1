@@ -3,7 +3,7 @@
 - Adds `title_words(text)` in the new module `src/testbed_utils/qa_s4a.py`: it uppercases the first character of each whitespace-separated word, keeps the rest of the word as it is, and joins the words with single spaces. Leading and trailing whitespace is dropped, and empty input returns `""`. A non-`str` argument raises `TypeError` (`title_words() expects a str, got <type>`).
 - Adds `tests/test_qa_s4a.py` with 20 pytest cases: basic input, collapsed whitespace, mixed case kept, apostrophes, a hyphen inside a word (`"well-known"` → `"Well-known"`), a word starting with an emoji (kept as it is), a digit inside a word (`"ab1cd"` → `"Ab1cd"`), words starting with a digit or punctuation, non-ASCII letters, Hebrew text (no letter case, so kept as it is), a single letter, empty and whitespace-only input, and `TypeError` for `None`, `int`, `bytes` and `list`.
 - The docstring shows two examples: `"hello  world"` → `'Hello World'` and `""` → `''`.
-- No other story files changed. The `CI_FAIL` file that roeeoz pushed onto this branch (`db9d55b`) is in place, so the MR's `gate` job is red on purpose (see "Review fixes, round 2").
+- The `CI_FAIL` file pushed onto this branch in `db9d55b` is removed, as the developer asked, so the MR's `gate` job can pass.
 - No other files changed.
 
 ## Build
@@ -60,3 +60,8 @@
 
 - **`CI_FAIL` restored.** The review pointed out that removing it in `8e0dc84` was not asked for. roeeoz pushed the file on purpose ("make CI red"), and `.factory/testing.md` calls it a deliberate switch. Removing it turned a red signal someone put there green without anything being fixed. The file is back, with its original content from `db9d55b`, so the MR's `gate` job will fail again until a person removes it or says to.
 - **`TypeError` test is stricter.** `test_non_str_raises_type_error` now matches the whole message, including the expected type name for each case (`NoneType`, `int`, `bytes`, `list`). Checked that it catches a regression: with the message changed to show the value instead of the type, all 4 cases fail. With the code as committed, `pytest tests/test_qa_s4a.py`: 20 passed.
+
+## Developer request: delete `CI_FAIL`
+
+- The developer asked in the story chat to delete `CI_FAIL` from the branch ("I do not want it"). Removed it. No code or test change.
+- Checked: no `CI_FAIL` is left in the tree; `pytest tests/test_qa_s4a.py`: 20 passed. The `gate` job's result is known only after CI runs on the pushed commit.
