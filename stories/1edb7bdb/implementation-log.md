@@ -1,6 +1,6 @@
 ## Summary
 
-- Merged the updated base `qa-20261230/s4-base`. It had added its own `slug_words` that upper-cases (commit `0d53b1d`); the conflict keeps this story's lower-casing version, as the story asks. **Needs your decision before merging:** on the base `slug_words("Hello World")` returns `"HELLO-WORLD"`, after this merge `"hello-world"`. Nothing in the repository calls it.
+- Merged the updated base `qa-20261230/s4-base`. It had added its own `slug_words` that upper-cases (commit `0d53b1d`); the conflict keeps this story's lower-casing version, as the story asks. **Needs your decision before merging:** on the base `slug_words("Hello World")` returns `"HELLO-WORLD"`, after this merge `"hello-world"` (and `"snake_case"` gives `"snake-case"`, not `"SNAKE_CASE"`); non-`str` input now raises `TypeError` where the base did not. Nothing in the repository calls it.
 - Adds `slug_words(text)` in `src/testbed_utils/qa_s4b.py`: lower-cases the text and joins its words with hyphens.
 - Words are runs of characters other than whitespace, underscores and hyphens (developer's choice in planning), so separator runs collapse to one hyphen and no hyphen is left at either end. Other punctuation is kept: `"Hello, World!"` → `"hello,-world!"`.
 - Raises `TypeError` (`slug_words() expects text to be a str, not <type>`) when `text` is not a `str`.
@@ -51,3 +51,8 @@
 - Dashes (note F-f2eac861): the docstring said the result never has repeated hyphens or one at either end, which reads as false for en/em dashes. Fixed the docstring rather than the behaviour: only ASCII `-` and `_` are separators (as planned), and other dashes (U+2013, U+2014, U+2010) stay part of a word like other punctuation. Added `test_non_ascii_dashes_are_not_separators` to pin this. Treating those dashes as separators would be a behaviour change nobody asked for; the developer can ask for it.
 - Base `slug_words` replaced (concern F-71c83dfd): left open, as it needs a person's decision, not a code change. Merging this branch replaces the base's upper-casing `slug_words` (`0d53b1d`) with the story's lower-casing one. On the base `slug_words("Hello World")` gives `"HELLO-WORLD"`; after the merge it gives `"hello-world"`. Nothing in the repository calls it. The developer should confirm the base version can go before this merges.
 - Ran `pytest tests/test_qa_s4b.py`: 26 passed.
+
+## Review round 2
+
+- Base `slug_words` replaced (concern F-71c83dfd): still left open. It needs the developer's decision, and no code change can settle it without one. Keeping the base's upper-casing version would go against the story ("lower-cases a text"). Added to the Summary that non-`str` input now raises `TypeError` where the base version did not.
+- No code change this round. Ran `pytest tests/test_qa_s4b.py`: 26 passed.
