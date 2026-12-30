@@ -1,5 +1,6 @@
 ## Summary
 
+- Merged the updated base `qa-20261230/s4-base`. It had added its own `slug_words` that upper-cases (commit `0d53b1d`); the conflict keeps this story's lower-casing version, as the story asks. A reviewer should confirm the base version can go.
 - Adds `slug_words(text)` in `src/testbed_utils/qa_s4b.py`: lower-cases the text and joins its words with hyphens.
 - Words are runs of characters other than whitespace, underscores and hyphens (developer's choice in planning), so separator runs collapse to one hyphen and no hyphen is left at either end. Other punctuation is kept: `"Hello, World!"` → `"hello,-world!"`.
 - Raises `TypeError` (`slug_words() expects text to be a str, not <type>`) when `text` is not a `str`.
@@ -31,3 +32,10 @@
 
 - The developer asked for `064faff` (TypeError) and `89a805a` (Hebrew and single-letter tests) to go on the merge request unchanged. The platform only pushes when a turn commits, so this log-only commit carries them. No code or tests changed.
 - Re-ran `pytest tests/test_qa_s4b.py` in this turn's virtualenv: 25 passed.
+
+## Merge of the base (conflict fix)
+
+- The platform merged `qa-20261230/s4-base` into the branch and stopped on a conflict in `src/testbed_utils/qa_s4b.py`. The base had added a different `slug_words` in `0d53b1d` ("a conflicting slug_words on the base"). It upper-cases the text, splits only on whitespace and has no type check.
+- Resolved by keeping this branch's version. The story says the function "lower-cases a text", and the base version would fail this story's tests. Nothing on the base calls `slug_words` or tests the upper-casing version (checked with `git grep`). The base's other change, `docs/qa-s4-base-note.md`, came in unchanged.
+- This drops the base's upper-casing behaviour. A reviewer should confirm that is intended.
+- Ran `pytest tests/test_qa_s4b.py` after the merge: 25 passed.
