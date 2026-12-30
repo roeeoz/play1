@@ -1,3 +1,4 @@
+QA S7 was here
 # Demerzel coding-phase testbed
 
 Fixture content for **deterministic coding-phase testing of the Demerzel agent**
