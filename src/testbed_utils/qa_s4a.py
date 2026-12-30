@@ -8,9 +8,11 @@ def title_words(text: str) -> str:
 
     Words are runs of non-whitespace. Only the first character of each word is
     uppercased; the rest of the word is kept as it is. Leading and trailing
-    whitespace is dropped.
+    whitespace is dropped. Raises ``TypeError`` when *text* is not a ``str``.
 
     >>> title_words("hello  world")
     'Hello World'
     """
+    if not isinstance(text, str):
+        raise TypeError(f"title_words() expects a str, got {type(text).__name__}")
     return " ".join(word[:1].upper() + word[1:] for word in text.split())

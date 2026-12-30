@@ -1,7 +1,7 @@
 ## Summary
 
-- Adds `title_words(text)` in the new module `src/testbed_utils/qa_s4a.py`: it uppercases the first character of each whitespace-separated word, keeps the rest of the word as it is, and joins the words with single spaces. Leading and trailing whitespace is dropped, and empty input returns `""`.
-- Adds `tests/test_qa_s4a.py` with 11 pytest cases: basic input, collapsed whitespace, mixed case kept, apostrophes, words starting with a digit or punctuation, non-ASCII letters, empty and whitespace-only input.
+- Adds `title_words(text)` in the new module `src/testbed_utils/qa_s4a.py`: it uppercases the first character of each whitespace-separated word, keeps the rest of the word as it is, and joins the words with single spaces. Leading and trailing whitespace is dropped, and empty input returns `""`. A non-`str` argument raises `TypeError` (`title_words() expects a str, got <type>`).
+- Adds `tests/test_qa_s4a.py` with 15 pytest cases: basic input, collapsed whitespace, mixed case kept, apostrophes, words starting with a digit or punctuation, non-ASCII letters, empty and whitespace-only input, and `TypeError` for `None`, `int`, `bytes` and `list`.
 - No other files changed.
 
 ## Build
@@ -13,3 +13,9 @@
 ## Review fixes
 
 - The docstring's summary line now says "Uppercase the first character of each word", which matches the behaviour and the plan. It used to repeat the story's "first letter" wording. Nothing else changed, and the 11 tests in `tests/test_qa_s4a.py` and the doctest still pass.
+
+## Developer request: TypeError for non-str input
+
+- Asked in the story chat, after the plan; the plan did not cover type checking. `title_words` now raises `TypeError("title_words() expects a str, got <type name>")` when `text` is not a `str`. Before, `None`, an int or a list failed with an `AttributeError`, and `bytes` with an unclear `TypeError` from `str.join`.
+- Test: `test_non_str_raises_type_error`, parametrised over `None`, `42`, `b"hello"`, `["hello"]`, matching the message.
+- Ran `pytest tests/test_qa_s4a.py`: 15 passed. Doctest passes.

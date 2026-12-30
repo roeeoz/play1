@@ -1,3 +1,5 @@
+import pytest
+
 from testbed_utils.qa_s4a import title_words
 
 
@@ -34,3 +36,8 @@ class TestTitleWords:
 
     def test_already_title(self):
         assert title_words("Already Title") == "Already Title"
+
+    @pytest.mark.parametrize("value", [None, 42, b"hello", ["hello"]])
+    def test_non_str_raises_type_error(self, value):
+        with pytest.raises(TypeError, match=r"title_words\(\) expects a str, got "):
+            title_words(value)
