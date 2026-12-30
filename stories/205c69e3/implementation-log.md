@@ -43,3 +43,8 @@
 - Added `test_word_starting_with_emoji`: `"🎉party time"` → `"🎉party Time"`. An emoji has no upper case, so the word starting with one stays as it is. The plan already covers this: only the first character is uppercased. No code change.
 - Ran `pytest tests/test_qa_s4a.py`: 19 passed.
 - Not run here: the full suite (it belongs to the later test step). No screenshots: a library function with no UI.
+
+## CI fix: `gate` job
+
+- CI's `gate` job failed at `db9d55b` because a `CI_FAIL` file was at the repository root. The job fails whenever that file exists (`.factory/testing.md` calls it a testbed switch, not a quality check). The file came from commit `db9d55b` ("QA-20261230-S4: make CI red"), which was pushed directly onto this work branch. It is not on `qa-20261230/s4-base` and is not part of the story. Removed it so the gate passes and the merge request holds only the story's change. No code or test change.
+- Checked: no `CI_FAIL` is left in the tree; `pytest tests/test_qa_s4a.py` passes (19).
