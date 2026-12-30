@@ -63,3 +63,11 @@ def test_hyphens_separate_words_and_collapse(text):
 def test_non_str_raises_type_error(value):
     with pytest.raises(TypeError, match=r"slug_words\(\) expects text to be a str, not "):
         slug_words(value)
+
+
+def test_hebrew_text():
+    assert slug_words("שלום עולם") == "שלום-עולם"
+
+
+def test_single_letter():
+    assert slug_words("A") == "a"

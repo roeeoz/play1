@@ -3,7 +3,7 @@
 - Adds `slug_words(text)` in `src/testbed_utils/qa_s4b.py`: lower-cases the text and joins its words with hyphens.
 - Words are runs of characters other than whitespace, underscores and hyphens (developer's choice in planning), so separator runs collapse to one hyphen and no hyphen is left at either end. Other punctuation is kept: `"Hello, World!"` → `"hello,-world!"`.
 - Raises `TypeError` (`slug_words() expects text to be a str, not <type>`) when `text` is not a `str`.
-- Tests in `tests/test_qa_s4b.py` (23 cases). Nothing else changed: no export from `__init__.py`, no README/CI changes.
+- Tests in `tests/test_qa_s4b.py` (25 cases, including Hebrew text and a single letter). Nothing else changed: no export from `__init__.py`, no README/CI changes.
 
 ## Build
 
@@ -20,3 +20,9 @@
 - The developer asked for this. `slug_words` now checks `isinstance(text, str)` and raises `TypeError("slug_words() expects text to be a str, not <type name>")`. The plan's interface section had no input check, so this goes beyond the plan.
 - Test: `test_non_str_raises_type_error` with `None`, `42`, `b"Hello World"` and a list. `bytes` is rejected on purpose: it is not a `str`.
 - Ran `pytest tests/test_qa_s4b.py` after `pip install -e ".[test]"` in the turn's virtualenv: 23 passed.
+
+## Change 2 (build chat): Hebrew and single-letter tests
+
+- The developer asked for two more tests: `test_hebrew_text` (`"שלום עולם"` → `"שלום-עולם"`: Hebrew has no case, so the letters are unchanged and the words are joined) and `test_single_letter` (`"A"` → `"a"`). No code change.
+- Ran `pytest tests/test_qa_s4b.py`: 25 passed.
+- Not verified: the full suite (left to the later steps). There is nothing visual to screenshot.
