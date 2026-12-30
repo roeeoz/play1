@@ -27,3 +27,9 @@
 - `harel-pdlc-frontend`: `initials` now keeps the first three words only (`.slice(0, 3)`); new test: `'augusta ada king lovelace'` → `'AAK'`, and an eight-word name → `'ABC'`.
 - Departure from the story and the plan: the story says "each word"; the reviewer's cap of three letters now overrides that. "At most three" is read as the first three words' letters.
 - Ran: `node --test tests/unit/initials.test.ts` (4 tests pass), `npm run lint` (passes).
+
+## Review question: hyphenated names
+
+- MR 780 comment (roeeoz) asked whether `jean-luc` counts as one word and whether a test covers it.
+- Answer: yes. Words are split on whitespace only, so `'jean-luc picard'` gives `'JP'`. This is already tested in `tests/unit/initials.test.ts:19`, as the plan decided. No code change.
+- Ran: `node --test tests/unit/initials.test.ts` (4 tests pass).
