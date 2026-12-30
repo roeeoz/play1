@@ -18,8 +18,11 @@ there is no `conftest.py`.
    `from __future__ import annotations` (as `textutils.py` has) and one function:
    ```python
    def slug_words(text: str) -> str:
-       """Lower-case *text* and join its whitespace-separated words with hyphens."""
-       return "-".join(text.lower().split())
+       """Lower-case *text* and join its words with hyphens.
+
+       Words are separated by whitespace or underscores.
+       """
+       return "-".join(text.lower().replace("_", " ").split())
    ```
    There is no doctest example: `pyproject.toml` sets `testpaths = ["tests"]`
    and does not use `--doctest-modules`, so nothing would run it.
@@ -31,14 +34,21 @@ there is no `conftest.py`.
    - a single word: `"Word"` gives `"word"`
    - empty or whitespace-only input: `""` and `"   "` both give `""`
    - punctuation and hyphens are kept as they are: `"Hello, World!"` gives `"hello,-world!"`
+   - underscores separate words: `"Snake_Case_Name"` gives `"snake-case-name"`,
+     mixed and repeated separators `"a__b _c"` give `"a-b-c"`, and
+     underscores at the ends or on their own (`"_x_"` and `"__"`) give `"x"`
+     and `""`
 
-If either file already exists when you build, add to it; do not overwrite it.
+If either file already exists when you build, do not overwrite it or merge
+into it: stop and report back.
 
 ## Decisions
-- **What counts as a word:** a run of non-whitespace characters, as split by
-  `str.split()`. This matches the existing `textutils.word_count`. The story
-  only asks to lower-case and join, so punctuation, accents and hyphens already
-  in the text are kept. The punctuation test makes this reading binding. The
+- **What counts as a word:** a run of characters that are neither whitespace
+  nor underscores. Underscores are first turned into spaces, then the text is
+  split with `str.split()`, so runs of mixed separators collapse into one
+  hyphen and separators at either end are dropped. The developer asked for
+  underscores to separate words. Punctuation, accents and hyphens already in
+  the text are kept. The punctuation test makes this reading binding. The
   story's author could have meant alphanumeric words (`"hello-world"`), so the
   merge request description should state this reading.
 - **No reuse of `textutils.slugify`:** that function also removes punctuation
@@ -60,4 +70,5 @@ If either file already exists when you build, add to it; do not overwrite it.
   story does not ask for them.
 
 ## Departures from the story
-None.
+- Underscores also separate words, which the story does not say. The developer
+  asked for this, together with a test for it.
