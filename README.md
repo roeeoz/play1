@@ -1,4 +1,4 @@
-# Demerzel coding-phase testbed
+# Demerzel coding-phase testbed (QA S7)
 
 Fixture content for **deterministic coding-phase testing of the Demerzel agent**
 (per `pdlc-infra/docs/plans/coding-phase-testing-plan.md`, option O6). It gives
