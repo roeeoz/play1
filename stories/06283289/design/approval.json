@@ -1,0 +1,14 @@
+{
+  "storyId": "06283289-87c1-4417-be3f-a33205f724a0",
+  "storyKey": "06283289",
+  "title": "QA-20261230-S6-B דף תודה אחרי חתימה בספר המבקרים",
+  "approvals": [
+    {
+      "step": "structure",
+      "actor": "Ally PO \u0026 DEV",
+      "approvedAt": "2026-12-30T07:24:18.215075Z",
+      "messageId": "f81e617f-c1df-4339-9c75-1abe2006b99a",
+      "headSha": "51633d69da5ae0efa1117efb9abe5e2f1844aaf3"
+    }
+  ]
+}
