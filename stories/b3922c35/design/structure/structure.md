@@ -2,7 +2,7 @@
 
 ## What changes
 
-- The visitor book page gets a name filter above the list of entries.
+- The visitor book page gets a filter above the list of entries; it matches the author name and the words of the message.
 - When no entry matches the filter, the page shows a friendly message and a way to clear the filter.
 - Nothing else changes: entries keep what the guestbook API returns (author, message, time), newest first.
 - No visitor book page exists in the checkout today: the guestbook is a JSON API only (`src/guestbook/app.py`), so the page is mapped whole.
@@ -25,7 +25,7 @@ Devices: desktop, landscape, 1280×800 (m); tablet, portrait, 768×1024 (s); pho
 ### Visitor (main persona)
 
 - **Who**: Someone reading the visitor book, often looking for their own entry or one from a person they know.
-- **Needs**: Narrow the list to one name quickly, on a phone as often as on a desktop.
+- **Needs**: Narrow the list to one name, or to a word they remember from a message, quickly, on a phone as often as on a desktop.
 - **Pain points**: Today they scroll the whole list; when a name is not there, they need to be told so plainly instead of facing a blank page.
 
 ## User interaction
@@ -33,21 +33,21 @@ Devices: desktop, landscape, 1280×800 (m); tablet, portrait, 768×1024 (s); pho
 ```mermaid
 flowchart TD
     Entry([Visitor opens the visitor book]) --> VB[Visitor book]
-    VB -->|"Types a name in the filter"| VB
+    VB -->|"Types a name or a word in the filter"| VB
     VB -->|"Clears the filter"| VB
 ```
 
-The page is rendered with its entries. The filter narrows the list on the same page; failure, filtered results and no matches are states of the Visitor book, not separate screens.
+The page is rendered with its entries. The filter narrows the list on the same page; filtered results and no matches are states of the Visitor book, not separate screens.
 
 ## Screen inventory
 
 | screen | purpose | main elements | states | based on |
 | --- | --- | --- | --- | --- |
-| Visitor book | List the visitor book's entries and let a visitor narrow them by name | Page heading "Visitor book"; name filter: a text field labelled "Find a visitor" with a clear (×) control; entry count ("12 entries" / "2 of 12 entries"); list of entries, newest first, each with author name, message and date; friendly no-match message with a "Clear filter" link | **default** — all entries, empty filter. **filtered** — a name typed, only matching entries, count shows "n of N". **no matches** — a name typed, nothing matches: friendly message naming what was typed ("No entries from “Dana” yet") and "Clear filter"; filter stays as typed. **empty book** — no entries at all: friendly message, filter hidden. **load failed** — message that entries could not be loaded, with "Try again". | not found |
+| Visitor book | List the visitor book's entries and let a visitor narrow them by name or by words of the message | Page heading "Visitor book"; filter: a text field labelled "Find in the visitor book" with a clear (×) control; entry count ("12 entries" / "2 of 12 entries"); list of entries, newest first, each with author name, message and date; friendly no-match message with a "Clear filter" link | **default** — all entries, empty filter. **filtered** — a name or word typed, only entries whose author or message matches, count shows "n of N". **no matches** — text typed, nothing matches: friendly message naming what was typed ("Nothing matches “Yoav”") and "Clear filter"; filter stays as typed. **empty book** — no entries at all: friendly message, filter hidden. | not found |
 
 ## Open branches
 
-1. **How the filter matches.** The story says "by name" only. Assumed: it matches the entry's author name, case-insensitive, anywhere in the name ("ana" finds "Dana"), and updates as the visitor types — no Search button, so no primary action on the page.
+1. **How the filter matches.** The designer asked for the author name and the words of the message. Assumed: case-insensitive, anywhere in the name or the message ("ana" finds "Dana" and "banana"), with no highlighting of the matched text, and the list updates as the visitor types — no Search button, so no primary action on the page.
 2. **The empty book.** The story asks for a message "when nothing matches". Assumed: a book with no entries at all also gets a friendly message (its own wording, filter hidden), as a separate state. If you want only the no-match message, the **empty book** state drops.
-3. **Failure state.** The story does not name it. The page is rendered with its entries, so there is no loading state. Assumed: the page still draws **load failed** for when the entries cannot be read; drop it if you want the page kept to the filter states.
+3. **No loading or failure state.** The page is rendered with its entries, and the designer dropped **load failed**. Assumed: nothing is drawn for entries that cannot be read.
 4. **Removing entries.** Only an administrator may remove entries, and this story does not touch removal. Assumed: the page shows no remove control.
