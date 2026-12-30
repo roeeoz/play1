@@ -13,6 +13,8 @@ and the Confluence page has no comments. Each rule is quoted word for word:
 - **Confluence "QA-20261230-S3 slug rules" (page 63078409):** "A slug is never longer than
   24 characters. When the text gives a longer one, cut it at 24 characters and remove a dash
   left at the end of the cut." This is a plain character cut, not a word-boundary cut.
+  **The developer has overridden the limit: a slug is at most 20 characters, not 24.** The
+  cut-and-trim rule is otherwise unchanged.
 - **Jira comment (Roee Oz):** "when nothing is left of the text (for example "!!!" or an
   empty string), return "untitled"."
 
@@ -21,7 +23,7 @@ and says it "returns `make_slug(text)` from `testbed_utils.qa_s3`". The module p
 name therefore stay exactly as given.
 
 ## Change (repo `play1-79db628f23`, new files only)
-1. **`src/testbed_utils/qa_s3.py`**: a module docstring, the private constants `_MAX_LENGTH = 24`
+1. **`src/testbed_utils/qa_s3.py`**: a module docstring, the private constants `_MAX_LENGTH = 20`
    and `_FALLBACK = "untitled"`, and `make_slug`. It uses only stdlib `re` and does these steps
    in this order:
    1. `text.replace("&", " and ")`
@@ -38,7 +40,7 @@ name therefore stay exactly as given.
 - **`&` becomes `" and "`, padded with spaces.** The padding melts into the dash runs, so
   `"Salt & Pepper"` still gives `"salt-and-pepper"`. `"A&B"` gives `"a-and-b"` rather than
   `"aandb"`, and a lone `"&"` gives `"and"`. The attachment leaves the unspaced case open;
-  this reading keeps "and" a separate word.
+  this reading keeps "and" a separate word. The developer confirmed `"a-and-b"`.
 - **Strictly `a-z0-9`, no transliteration**, as the ticket says. `"Café au Lait"` gives
   `"caf-au-lait"` and `"snake_case"` gives `"snake-case"`. The plan doesn't reuse
   `textutils.slugify` (`src/testbed_utils/textutils.py:16`) because its rules differ: it keeps
@@ -57,11 +59,12 @@ name therefore stay exactly as given.
 | `"Hello, World!"` | `"hello-world"` | Acceptance criterion |
 | `"  --Hi--  "` | `"hi"` | No dash at either end |
 | `"Salt & Pepper"` | `"salt-and-pepper"` | Attachment rule |
-| `"A&B"` | `"a-and-b"` | The `&` padding decision (only this test changes if the decision does) |
+| `"A&B"` | `"a-and-b"` | The `&` padding decision |
+| `"&"` | `"and"` | Lone `&` |
 | `"!!!"` | `"untitled"` | Comment rule |
 | `""` | `"untitled"` | Comment rule |
-| `"The quick brown fox jumps over the lazy dog"` | `"the-quick-brown-fox-jump"` | Plain cut at 24 |
-| `"abcdefghijklmnopqrstuvw xyz"` | `"abcdefghijklmnopqrstuvw"` | Dash left at the cut is removed |
+| `"abcdefghijklmnopqrstuvwxyz"` | `"abcdefghijklmnopqrst"` | Plain cut at 20 |
+| `"The quick brown fox jumps over the lazy dog"` | `"the-quick-brown-fox"` | Dash left at the cut is removed (20th char is `-`) |
 
 Plus the doctest run described above.
 
@@ -70,7 +73,10 @@ Plus the doctest run described above.
 - PLAY-405 (`shout_slug`) is its own story.
 
 ## Departures from what was asked
-- None. The `&` padding is the one choice the sources leave open (see Decisions).
+- **Length limit is 20, not 24** as the Confluence page says: the developer asked for this.
+- The `&` padding (`"A&B"` → `"a-and-b"`) is a choice the sources leave open; the developer confirmed it.
+- **Added beyond the request:** a docstring example on `make_slug` and a test that runs it with
+  `doctest.testmod`. The repository already does this for `numutils` and `hello`.
 
 ## Verification
 Run `pip install -q -e ".[test]" && pytest` from the repo root, as `.factory/testing.md` says.
