@@ -12,6 +12,8 @@ def title_words(text: str) -> str:
 
     >>> title_words("hello  world")
     'Hello World'
+    >>> title_words("")
+    ''
     """
     if not isinstance(text, str):
         raise TypeError(f"title_words() expects a str, got {type(text).__name__}")

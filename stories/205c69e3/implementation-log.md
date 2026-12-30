@@ -2,6 +2,7 @@
 
 - Adds `title_words(text)` in the new module `src/testbed_utils/qa_s4a.py`: it uppercases the first character of each whitespace-separated word, keeps the rest of the word as it is, and joins the words with single spaces. Leading and trailing whitespace is dropped, and empty input returns `""`. A non-`str` argument raises `TypeError` (`title_words() expects a str, got <type>`).
 - Adds `tests/test_qa_s4a.py` with 17 pytest cases: basic input, collapsed whitespace, mixed case kept, apostrophes, words starting with a digit or punctuation, non-ASCII letters, Hebrew text (no letter case, so kept as it is), a single letter, empty and whitespace-only input, and `TypeError` for `None`, `int`, `bytes` and `list`.
+- The docstring shows two examples: `"hello  world"` → `'Hello World'` and `""` → `''`.
 - No other files changed.
 
 ## Build
@@ -25,3 +26,8 @@
 - Added `test_hebrew_text_unchanged` (`"שלום   עולם"` → `"שלום עולם"`: Hebrew has no upper case, so only the whitespace changes) and `test_single_letter` (`"a"` → `"A"`). No code change.
 - Ran `pytest tests/test_qa_s4a.py`: 17 passed.
 - Not run here: the full suite (it belongs to the later test step). No screenshots: a library function with no UI.
+
+## Developer request: docstring example for empty text
+
+- Added a second doctest example to `title_words`'s docstring: `title_words("")` → `''`. No code change.
+- Ran `python -m doctest src/testbed_utils/qa_s4a.py` (2 examples, passed) and `pytest tests/test_qa_s4a.py` (17 passed).
