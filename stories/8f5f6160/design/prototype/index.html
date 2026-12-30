@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>QA-20261223B-S5 B status banner</title>
+<meta name="description" content="One page with a single green status banner">
+<style>
+  :root{--s:.4}
+  @media (min-width:900px){:root{--s:.45}}
+  @media (min-width:1300px){:root{--s:.6}}
+  @media (min-width:1800px){:root{--s:.8}}
+  @media (min-width:2400px){:root{--s:1}}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#F8FAFC;color:#0F172A;display:flex;min-height:100vh}
+  .flow{flex:1;padding:32px;min-width:0}
+  h1{margin:0 0 8px;font-size:24px}
+  p{margin:0 0 24px;color:#475569}
+  .step{display:inline-block}
+  .num{font-size:13px;font-weight:600;color:#475569;margin-bottom:6px}
+  .thumb{width:calc(1280px * var(--s));height:calc(800px * var(--s));overflow:hidden;border:1px solid #CBD5E1;border-radius:8px;background:#fff;display:block}
+  .thumb iframe{width:1280px;height:800px;border:0;transform:scale(var(--s));transform-origin:0 0;pointer-events:none}
+  .name{display:block;margin-top:8px;color:#0F766E;font-weight:600}
+  .note{margin-top:24px;font-size:13px;color:#64748B}
+  aside{flex:none;border-left:1px solid #E2E8F0;background:#fff}
+  aside details[open]{width:340px;padding:24px;box-sizing:border-box;height:100%}
+  aside details:not([open]) summary{writing-mode:vertical-rl;padding:16px 10px}
+  summary{cursor:pointer;font-weight:600}
+  aside ul{padding-left:18px;font-size:14px;color:#334155}
+  @media (max-width:700px){body{flex-direction:column}aside{border-left:0;border-top:1px solid #E2E8F0}aside details[open]{width:auto}aside details:not([open]) summary{writing-mode:horizontal-tb}}
+</style>
+</head>
+<body>
+<div class="flow">
+  <h1>Status banner</h1>
+  <p>An internal developer opens one page and sees at a glance that all systems are operational.</p>
+  <div class="step">
+    <div class="num">01</div>
+    <a class="thumb" href="status-page.html"><iframe src="status-page.html" title="Status page"></iframe></a>
+    <a class="name" href="status-page.html">Status page</a>
+  </div>
+  <div class="note">Shown at desktop 1280×800, the only device the approved structure names (internal tool, desktop only).</div>
+</div>
+<aside><details open><summary>Choices made in this prototype</summary>
+<ul>
+  <li>One concept only, as the story asks: no alternatives.</li>
+  <li>The banner sits centred on an empty page: the product has no shell to take.</li>
+  <li>Green banner with a check icon, as the designer chose in Structure.</li>
+  <li>No controls, header or navigation: the inventory names only the banner. A small "Back to overview" link exists only to return to this index.</li>
+  <li>Next step draws the default state only.</li>
+</ul>
+</details></aside>
+</body>
+</html>

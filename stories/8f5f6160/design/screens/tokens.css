@@ -1,0 +1,9 @@
+:root{
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --bg:#F8FAFC;--text:#0F172A;--muted:#475569;--link:#0F766E;
+  --ok-bg:#DCFCE7;--ok-border:#86EFAC;--ok-text:#14532D;--ok-icon:#16A34A;
+  --cols:12;--gutter:24px;--margin:32px;
+}
+html,body{margin:0;height:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--text)}
+a{color:var(--link)}
