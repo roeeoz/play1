@@ -37,17 +37,17 @@ flowchart TD
     VB -->|"Clears the filter"| VB
 ```
 
-The filter narrows the list on the same page; loading, failure, filtered results and no matches are states of the Visitor book, not separate screens.
+The page is rendered with its entries. The filter narrows the list on the same page; failure, filtered results and no matches are states of the Visitor book, not separate screens.
 
 ## Screen inventory
 
 | screen | purpose | main elements | states | based on |
 | --- | --- | --- | --- | --- |
-| Visitor book | List the visitor book's entries and let a visitor narrow them by name | Page heading "Visitor book"; name filter: a text field labelled "Filter by name" with a clear (×) control; entry count ("12 entries" / "2 of 12 entries"); list of entries, newest first, each with author name, message and date; friendly no-match message with a "Clear filter" link | **default** — all entries, empty filter. **filtered** — a name typed, only matching entries, count shows "n of N". **no matches** — a name typed, nothing matches: friendly message naming what was typed ("No entries from “Dana” yet") and "Clear filter"; filter stays as typed. **empty book** — no entries at all: friendly message, filter hidden. **loading** — list placeholder while entries load, filter disabled. **load failed** — message that entries could not be loaded, with "Try again". | not found |
+| Visitor book | List the visitor book's entries and let a visitor narrow them by name | Page heading "Visitor book"; name filter: a text field labelled "Find a visitor" with a clear (×) control; entry count ("12 entries" / "2 of 12 entries"); list of entries, newest first, each with author name, message and date; friendly no-match message with a "Clear filter" link | **default** — all entries, empty filter. **filtered** — a name typed, only matching entries, count shows "n of N". **no matches** — a name typed, nothing matches: friendly message naming what was typed ("No entries from “Dana” yet") and "Clear filter"; filter stays as typed. **empty book** — no entries at all: friendly message, filter hidden. **load failed** — message that entries could not be loaded, with "Try again". | not found |
 
 ## Open branches
 
 1. **How the filter matches.** The story says "by name" only. Assumed: it matches the entry's author name, case-insensitive, anywhere in the name ("ana" finds "Dana"), and updates as the visitor types — no Search button, so no primary action on the page.
 2. **The empty book.** The story asks for a message "when nothing matches". Assumed: a book with no entries at all also gets a friendly message (its own wording, filter hidden), as a separate state. If you want only the no-match message, the **empty book** state drops.
-3. **Loading and failure states.** The story names neither. Assumed: the page reads entries from the guestbook API, so it draws **loading** and **load failed**; drop them if you want the page kept to the three filter states.
+3. **Failure state.** The story does not name it. The page is rendered with its entries, so there is no loading state. Assumed: the page still draws **load failed** for when the entries cannot be read; drop it if you want the page kept to the filter states.
 4. **Removing entries.** Only an administrator may remove entries, and this story does not touch removal. Assumed: the page shows no remove control.
