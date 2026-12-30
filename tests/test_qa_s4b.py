@@ -57,3 +57,9 @@ def test_hyphens_at_ends_removed(text, expected):
 @pytest.mark.parametrize("text", ["a-b", "a - b", "a--b", "a_-_b"])
 def test_hyphens_separate_words_and_collapse(text):
     assert slug_words(text) == "a-b"
+
+
+@pytest.mark.parametrize("value", [None, 42, b"Hello World", ["Hello", "World"]])
+def test_non_str_raises_type_error(value):
+    with pytest.raises(TypeError, match=r"slug_words\(\) expects text to be a str, not "):
+        slug_words(value)

@@ -2,7 +2,8 @@
 
 - Adds `slug_words(text)` in `src/testbed_utils/qa_s4b.py`: lower-cases the text and joins its words with hyphens.
 - Words are runs of characters other than whitespace, underscores and hyphens (developer's choice in planning), so separator runs collapse to one hyphen and no hyphen is left at either end. Other punctuation is kept: `"Hello, World!"` → `"hello,-world!"`.
-- Tests in `tests/test_qa_s4b.py` (19 cases). Nothing else changed: no export from `__init__.py`, no README/CI changes.
+- Raises `TypeError` (`slug_words() expects text to be a str, not <type>`) when `text` is not a `str`.
+- Tests in `tests/test_qa_s4b.py` (23 cases). Nothing else changed: no export from `__init__.py`, no README/CI changes.
 
 ## Build
 
@@ -13,3 +14,9 @@
 
 - `pip install -e ".[test]"` in the turn's virtualenv, then `pytest tests/test_qa_s4b.py`: 19 passed.
 - Full suite not run (left to the later steps). Library function only, so no screenshots.
+
+## Change 1 (build chat): TypeError for non-str input
+
+- The developer asked for this. `slug_words` now checks `isinstance(text, str)` and raises `TypeError("slug_words() expects text to be a str, not <type name>")`. The plan's interface section had no input check, so this goes beyond the plan.
+- Test: `test_non_str_raises_type_error` with `None`, `42`, `b"Hello World"` and a list. `bytes` is rejected on purpose: it is not a `str`.
+- Ran `pytest tests/test_qa_s4b.py` after `pip install -e ".[test]"` in the turn's virtualenv: 23 passed.
