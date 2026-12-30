@@ -1,0 +1,22 @@
+## Summary
+
+- QA test story, not to be merged: adds a pure `initials(name)` helper to `harel-pdlc-frontend` (`src/lib/initials.ts`) — the first letter of each whitespace-separated word, upper-cased (`'ada lovelace'` → `'AL'`; `''` for an empty or blank name).
+- Unit tests in `tests/unit/initials.test.ts`. Nothing else changes and nothing uses the helper.
+- `play1` carries only the plan and this log.
+
+## Build
+
+### What changed
+- `harel-pdlc-frontend`: new `src/lib/initials.ts` and `tests/unit/initials.test.ts`, as the plan gives them (one commit).
+- `play1`: this log only.
+
+### What ran
+- `node --test tests/unit/initials.test.ts`: 3 tests, all pass (one-word, multi-word, mixed case, extra whitespace and tabs, hyphenated name, empty and blank).
+- `npm run test:unit`: 938 pass, 0 fail.
+- `npm run lint` (`tsc` over both projects): passes.
+
+### Not verified
+- No screen changes, so no component spec and no screenshot; `contract:verify` not run, as no API contract is touched.
+
+### Departures from the plan
+- None. As the plan notes, `src/lib/auth.ts` already has a different avatar `initials`; it is left untouched, as the story asks for a separate, unused function.
