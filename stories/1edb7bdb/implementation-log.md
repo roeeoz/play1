@@ -39,3 +39,8 @@
 - Resolved by keeping this branch's version. The story says the function "lower-cases a text", and the base version would fail this story's tests. Nothing on the base calls `slug_words` or tests the upper-casing version (checked with `git grep`). The base's other change, `docs/qa-s4-base-note.md`, came in unchanged.
 - This drops the base's upper-casing behaviour. A reviewer should confirm that is intended.
 - Ran `pytest tests/test_qa_s4b.py` after the merge: 25 passed.
+
+## Restore after archive
+
+- The story was archived (which closed play1!368) and then restored. No new request. The branch on the remote already held every commit up to the merge `80cac78`, so nothing was waiting to be pushed. This log-only commit lets the platform open a merge request again. No code or tests changed.
+- Re-ran `pytest tests/test_qa_s4b.py` in this turn's virtualenv: 25 passed.
