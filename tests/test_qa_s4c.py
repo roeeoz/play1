@@ -25,3 +25,7 @@ def test_non_letters_ignored():
 def test_non_ascii_letters_not_counted():
     assert count_vowels("éü") == 0
     assert count_vowels("İ") == 0
+
+
+def test_decomposed_accent_counts_its_base_vowel():
+    assert count_vowels("e\u0301") == 1
