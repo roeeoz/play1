@@ -19,3 +19,6 @@ ul.entries{list-style:none;margin:0;padding:0}
 .btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:600;border-radius:6px;padding:10px 24px;border:0;font:inherit;font-weight:600}
 .btn:hover{background:var(--teal-dark)}
 @media(max-width:599px){.page{padding:24px 16px}h1{font-size:26px}}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:24px}.head h1{margin:0}.head .count{margin:0;white-space:nowrap}
+.field .go{position:absolute;left:0;top:0;bottom:0;right:44px;z-index:1}
+.field+ul.entries,.field+.empty{margin-top:16px}
