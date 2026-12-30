@@ -2,6 +2,7 @@
 
 - play1: new `shout(text)` in `src/testbed_utils/qa_s5.py` returns the text in upper case with one `!` appended. The `!` is always added, so `shout("hi!") == "HI!!"`. Tests are in `tests/test_qa_s5.py`, including a case with digits (`shout("abc123") == "ABC123!"`).
 - qa-20261203-untrusted: new exported `labelMajor(version)` in `src/label.js` returns `v<major>` for a valid semantic version. On anything else it throws the same error as `label` (`not a semantic version: …`). Tests are in `test/label.test.js`.
+- qa-20261203-untrusted: `.factory/testing.md` now declares the unit tests (`npm test`) as the `unit` layer, so the factory's test gate runs them on the merge request. The developer asked for this in the story chat.
 - Nothing else changes in either repository.
 
 ## Build — 2026-12-30
@@ -36,3 +37,17 @@ The developer asked for this in the story chat.
 
 ### Not verified / departures from the plan
 - The approved plan lists 4 test cases. This fifth one comes from the developer's request in the story chat. There are no other departures.
+
+## Follow-up — 2026-12-30: test declaration in qa-20261203-untrusted
+
+The developer asked for this in the story chat.
+
+### What changed
+- **roeeoz/qa-20261203-untrusted**: new `.factory/testing.md`. It describes the repository's only suite (`node:test` in `test/`), says how to run all of it or one file, and says where it runs: the factory's test gate and GitHub Actions CI. It declares one layer, `unit` (`npm test`, `runBy: local`, default 600 s time limit).
+- **roeeoz/play1**: only this log.
+
+### What was run
+- Nothing. The factory's checks run the declared `unit` layer after the session.
+
+### Departures from the plan
+- The plan and the story ("Nothing else") do not include the declaration file. It was added because the developer asked for it in the story chat.
