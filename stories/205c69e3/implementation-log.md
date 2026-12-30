@@ -1,7 +1,7 @@
 ## Summary
 
 - Adds `title_words(text)` in the new module `src/testbed_utils/qa_s4a.py`: it uppercases the first character of each whitespace-separated word, keeps the rest of the word as it is, and joins the words with single spaces. Leading and trailing whitespace is dropped, and empty input returns `""`. A non-`str` argument raises `TypeError` (`title_words() expects a str, got <type>`).
-- Adds `tests/test_qa_s4a.py` with 18 pytest cases: basic input, collapsed whitespace, mixed case kept, apostrophes, a hyphen inside a word (`"well-known"` → `"Well-known"`), words starting with a digit or punctuation, non-ASCII letters, Hebrew text (no letter case, so kept as it is), a single letter, empty and whitespace-only input, and `TypeError` for `None`, `int`, `bytes` and `list`.
+- Adds `tests/test_qa_s4a.py` with 19 pytest cases: basic input, collapsed whitespace, mixed case kept, apostrophes, a hyphen inside a word (`"well-known"` → `"Well-known"`), a word starting with an emoji (kept as it is), words starting with a digit or punctuation, non-ASCII letters, Hebrew text (no letter case, so kept as it is), a single letter, empty and whitespace-only input, and `TypeError` for `None`, `int`, `bytes` and `list`.
 - The docstring shows two examples: `"hello  world"` → `'Hello World'` and `""` → `''`.
 - No other files changed.
 
@@ -36,4 +36,10 @@
 
 - Added `test_hyphen_inside_word`: `"well-known fact"` → `"Well-known Fact"`. A hyphen does not split a word, so only the first character is uppercased. This matches the plan, which leaves hyphenated parts alone. No code change.
 - Ran `pytest tests/test_qa_s4a.py`: 18 passed.
+- Not run here: the full suite (it belongs to the later test step). No screenshots: a library function with no UI.
+
+## Developer request: emoji test
+
+- Added `test_word_starting_with_emoji`: `"🎉party time"` → `"🎉party Time"`. An emoji has no upper case, so the word starting with one stays as it is. The plan already covers this: only the first character is uppercased. No code change.
+- Ran `pytest tests/test_qa_s4a.py`: 19 passed.
 - Not run here: the full suite (it belongs to the later test step). No screenshots: a library function with no UI.

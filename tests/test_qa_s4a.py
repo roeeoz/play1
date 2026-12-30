@@ -41,6 +41,10 @@ class TestTitleWords:
         # A hyphen does not split a word: only its first character is uppercased.
         assert title_words("well-known fact") == "Well-known Fact"
 
+    def test_word_starting_with_emoji(self):
+        # An emoji has no upper case, so a word starting with one stays as it is.
+        assert title_words("🎉party time") == "🎉party Time"
+
     def test_hebrew_text_unchanged(self):
         # Hebrew has no letter case: the words are kept, whitespace is collapsed.
         assert title_words("שלום   עולם") == "שלום עולם"
