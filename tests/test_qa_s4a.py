@@ -45,6 +45,10 @@ class TestTitleWords:
         # An emoji has no upper case, so a word starting with one stays as it is.
         assert title_words("🎉party time") == "🎉party Time"
 
+    def test_digit_inside_word(self):
+        # A digit does not split a word: only the first character is uppercased.
+        assert title_words("ab1cd ef") == "Ab1cd Ef"
+
     def test_hebrew_text_unchanged(self):
         # Hebrew has no letter case: the words are kept, whitespace is collapsed.
         assert title_words("שלום   עולם") == "שלום עולם"

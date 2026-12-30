@@ -1,7 +1,7 @@
 ## Summary
 
 - Adds `title_words(text)` in the new module `src/testbed_utils/qa_s4a.py`: it uppercases the first character of each whitespace-separated word, keeps the rest of the word as it is, and joins the words with single spaces. Leading and trailing whitespace is dropped, and empty input returns `""`. A non-`str` argument raises `TypeError` (`title_words() expects a str, got <type>`).
-- Adds `tests/test_qa_s4a.py` with 19 pytest cases: basic input, collapsed whitespace, mixed case kept, apostrophes, a hyphen inside a word (`"well-known"` → `"Well-known"`), a word starting with an emoji (kept as it is), words starting with a digit or punctuation, non-ASCII letters, Hebrew text (no letter case, so kept as it is), a single letter, empty and whitespace-only input, and `TypeError` for `None`, `int`, `bytes` and `list`.
+- Adds `tests/test_qa_s4a.py` with 20 pytest cases: basic input, collapsed whitespace, mixed case kept, apostrophes, a hyphen inside a word (`"well-known"` → `"Well-known"`), a word starting with an emoji (kept as it is), a digit inside a word (`"ab1cd"` → `"Ab1cd"`), words starting with a digit or punctuation, non-ASCII letters, Hebrew text (no letter case, so kept as it is), a single letter, empty and whitespace-only input, and `TypeError` for `None`, `int`, `bytes` and `list`.
 - The docstring shows two examples: `"hello  world"` → `'Hello World'` and `""` → `''`.
 - No other files changed.
 
@@ -48,3 +48,9 @@
 
 - CI's `gate` job failed at `db9d55b` because a `CI_FAIL` file was at the repository root. The job fails whenever that file exists (`.factory/testing.md` calls it a testbed switch, not a quality check). The file came from commit `db9d55b` ("QA-20261230-S4: make CI red"), which was pushed directly onto this work branch. It is not on `qa-20261230/s4-base` and is not part of the story. Removed it so the gate passes and the merge request holds only the story's change. No code or test change.
 - Checked: no `CI_FAIL` is left in the tree; `pytest tests/test_qa_s4a.py` passes (19).
+
+## Developer request: digit-inside-word test
+
+- Added `test_digit_inside_word`: `"ab1cd ef"` → `"Ab1cd Ef"`. A digit does not split a word, so the letter after it stays lowercase. No code change.
+- Ran `pytest tests/test_qa_s4a.py`: 20 passed.
+- Not run here: the full suite (it belongs to the later test step). No screenshots: a library function with no UI.
