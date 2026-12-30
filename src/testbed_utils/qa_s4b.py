@@ -6,8 +6,11 @@ from __future__ import annotations
 def slug_words(text: str) -> str:
     """Lower-case *text* and join its words with hyphens.
 
-    Words are separated by whitespace, underscores or hyphens, so the
-    result never has repeated hyphens or a hyphen at either end.
+    Words are separated by whitespace, underscores or ASCII hyphens
+    ("-"), so the result never has repeated ASCII hyphens or one at
+    either end. Other dashes, such as the en dash, em dash or Unicode
+    hyphen (U+2013, U+2014, U+2010), are not separators and stay part
+    of a word, like other punctuation.
 
     Raises TypeError when *text* is not a str.
     """

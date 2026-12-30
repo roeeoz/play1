@@ -71,3 +71,9 @@ def test_hebrew_text():
 
 def test_single_letter():
     assert slug_words("A") == "a"
+
+
+def test_non_ascii_dashes_are_not_separators():
+    # Only ASCII "-" (and "_") separate words; other dashes stay in a word.
+    assert slug_words("a – b") == "a-–-b"
+    assert slug_words("–x—") == "–x—"
