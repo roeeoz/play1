@@ -26,3 +26,8 @@
 - The developer asked for two more tests: `test_hebrew_text` (`"שלום עולם"` → `"שלום-עולם"`: Hebrew has no case, so the letters are unchanged and the words are joined) and `test_single_letter` (`"A"` → `"a"`). No code change.
 - Ran `pytest tests/test_qa_s4b.py`: 25 passed.
 - Not verified: the full suite (left to the later steps). There is nothing visual to screenshot.
+
+## Push of the two build-chat commits
+
+- The developer asked for `064faff` (TypeError) and `89a805a` (Hebrew and single-letter tests) to go on the merge request unchanged. The platform only pushes when a turn commits, so this log-only commit carries them. No code or tests changed.
+- Re-ran `pytest tests/test_qa_s4b.py` in this turn's virtualenv: 25 passed.
