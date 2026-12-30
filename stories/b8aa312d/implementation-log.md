@@ -1,6 +1,6 @@
 ## Summary
 
-- play1: new `shout(text)` in `src/testbed_utils/qa_s5.py` returns the text in upper case with one `!` appended. The `!` is always added, so `shout("hi!") == "HI!!"`. Tests are in `tests/test_qa_s5.py`.
+- play1: new `shout(text)` in `src/testbed_utils/qa_s5.py` returns the text in upper case with one `!` appended. The `!` is always added, so `shout("hi!") == "HI!!"`. Tests are in `tests/test_qa_s5.py`, including a case with digits (`shout("abc123") == "ABC123!"`).
 - qa-20261203-untrusted: new exported `labelMajor(version)` in `src/label.js` returns `v<major>` for a valid semantic version. On anything else it throws the same error as `label` (`not a semantic version: …`). Tests are in `test/label.test.js`.
 - Nothing else changes in either repository.
 
@@ -22,3 +22,17 @@
 - The plan's verification also runs play1's full `pytest`. Full suites are not part of the build step, so it was not run here; the later test and CI steps run it. The plan notes that `tests/test_qa_project_secret.py` fails without the project secret in the environment, and that failure has nothing to do with this change.
 - The plan's verification also runs qa-untrusted's `npm test`. It is that repository's whole test command and covers only `test/label.test.js`, so it was run.
 - No other departures from the plan.
+
+## Follow-up — 2026-12-30: digits test case
+
+The developer asked for this in the story chat.
+
+### What changed
+- **roeeoz/play1**: `tests/test_qa_s5.py` gains `test_digits_are_kept`, which checks that `shout("abc123") == "ABC123!"`.
+- **roeeoz/qa-20261203-untrusted**: nothing, as the developer asked.
+
+### What was run
+- play1: `pytest tests/test_qa_s5.py` → 5 passed.
+
+### Not verified / departures from the plan
+- The approved plan lists 4 test cases. This fifth one comes from the developer's request in the story chat. There are no other departures.

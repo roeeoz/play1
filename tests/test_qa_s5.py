@@ -13,3 +13,6 @@ class TestShout:
 
     def test_always_appends_exactly_one_bang(self):
         assert shout("hi!") == "HI!!"
+
+    def test_digits_are_kept(self):
+        assert shout("abc123") == "ABC123!"
