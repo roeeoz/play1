@@ -37,6 +37,13 @@ class TestTitleWords:
     def test_already_title(self):
         assert title_words("Already Title") == "Already Title"
 
+    def test_hebrew_text_unchanged(self):
+        # Hebrew has no letter case: the words are kept, whitespace is collapsed.
+        assert title_words("שלום   עולם") == "שלום עולם"
+
+    def test_single_letter(self):
+        assert title_words("a") == "A"
+
     @pytest.mark.parametrize("value", [None, 42, b"hello", ["hello"]])
     def test_non_str_raises_type_error(self, value):
         with pytest.raises(TypeError, match=r"title_words\(\) expects a str, got "):
