@@ -8,5 +8,8 @@
 ## Departures from the plan
 - None.
 
+## Left as is
+- When the Markdown is rendered (on GitHub, or as the package description), `QA S7 auto` joins the paragraph before it, because there is no blank line between them. I kept it that way on purpose. The story asks for one line and nothing else changed, and a blank line would be a second added line. In the source file, `QA S7 auto` is its own last line, exactly as the story asks. If it has to show as a separate line when rendered, the story needs to allow the extra blank line.
+
 ## Not verified
 - No tests were run. This is a documentation-only change and no test reads `README.md`. The repository's pytest gate runs in the later step.
