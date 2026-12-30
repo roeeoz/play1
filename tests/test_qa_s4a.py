@@ -1,0 +1,36 @@
+from testbed_utils.qa_s4a import title_words
+
+
+class TestTitleWords:
+    def test_basic(self):
+        assert title_words("hello world") == "Hello World"
+
+    def test_docstring_example(self):
+        assert title_words("hello  world") == "Hello World"
+
+    def test_collapses_and_trims_whitespace(self):
+        assert title_words("  hello   big\tworld\n") == "Hello Big World"
+
+    def test_keeps_rest_of_word(self):
+        assert title_words("hELLO wORLD") == "HELLO WORLD"
+
+    def test_apostrophe_inside_word(self):
+        assert title_words("don't stop") == "Don't Stop"
+
+    def test_word_starting_with_digit(self):
+        assert title_words("1st place") == "1st Place"
+
+    def test_word_starting_with_punctuation(self):
+        assert title_words("'quoted' text") == "'quoted' Text"
+
+    def test_non_ascii_letter(self):
+        assert title_words("élan vital") == "Élan Vital"
+
+    def test_empty(self):
+        assert title_words("") == ""
+
+    def test_whitespace_only(self):
+        assert title_words("   ") == ""
+
+    def test_already_title(self):
+        assert title_words("Already Title") == "Already Title"
