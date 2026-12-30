@@ -1,7 +1,7 @@
 ## Summary
 
 - Adds `title_words(text)` in the new module `src/testbed_utils/qa_s4a.py`: it uppercases the first character of each whitespace-separated word, keeps the rest of the word as it is, and joins the words with single spaces. Leading and trailing whitespace is dropped, and empty input returns `""`. A non-`str` argument raises `TypeError` (`title_words() expects a str, got <type>`).
-- Adds `tests/test_qa_s4a.py` with 17 pytest cases: basic input, collapsed whitespace, mixed case kept, apostrophes, words starting with a digit or punctuation, non-ASCII letters, Hebrew text (no letter case, so kept as it is), a single letter, empty and whitespace-only input, and `TypeError` for `None`, `int`, `bytes` and `list`.
+- Adds `tests/test_qa_s4a.py` with 18 pytest cases: basic input, collapsed whitespace, mixed case kept, apostrophes, a hyphen inside a word (`"well-known"` → `"Well-known"`), words starting with a digit or punctuation, non-ASCII letters, Hebrew text (no letter case, so kept as it is), a single letter, empty and whitespace-only input, and `TypeError` for `None`, `int`, `bytes` and `list`.
 - The docstring shows two examples: `"hello  world"` → `'Hello World'` and `""` → `''`.
 - No other files changed.
 
@@ -31,3 +31,9 @@
 
 - Added a second doctest example to `title_words`'s docstring: `title_words("")` → `''`. No code change.
 - Ran `python -m doctest src/testbed_utils/qa_s4a.py` (2 examples, passed) and `pytest tests/test_qa_s4a.py` (17 passed).
+
+## Developer request: hyphenated-word test
+
+- Added `test_hyphen_inside_word`: `"well-known fact"` → `"Well-known Fact"`. A hyphen does not split a word, so only the first character is uppercased. This matches the plan, which leaves hyphenated parts alone. No code change.
+- Ran `pytest tests/test_qa_s4a.py`: 18 passed.
+- Not run here: the full suite (it belongs to the later test step). No screenshots: a library function with no UI.

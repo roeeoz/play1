@@ -37,6 +37,10 @@ class TestTitleWords:
     def test_already_title(self):
         assert title_words("Already Title") == "Already Title"
 
+    def test_hyphen_inside_word(self):
+        # A hyphen does not split a word: only its first character is uppercased.
+        assert title_words("well-known fact") == "Well-known Fact"
+
     def test_hebrew_text_unchanged(self):
         # Hebrew has no letter case: the words are kept, whitespace is collapsed.
         assert title_words("שלום   עולם") == "שלום עולם"
