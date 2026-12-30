@@ -1,0 +1,24 @@
+## Summary
+
+- play1: new `shout(text)` in `src/testbed_utils/qa_s5.py` returns the text in upper case with one `!` appended. The `!` is always added, so `shout("hi!") == "HI!!"`. Tests are in `tests/test_qa_s5.py`.
+- qa-20261203-untrusted: new exported `labelMajor(version)` in `src/label.js` returns `v<major>` for a valid semantic version. On anything else it throws the same error as `label` (`not a semantic version: …`). Tests are in `test/label.test.js`.
+- Nothing else changes in either repository.
+
+## Build — 2026-12-30
+
+### What changed
+- **roeeoz/play1**
+  - Added `src/testbed_utils/qa_s5.py` with `shout(text) -> str` (`text.upper() + "!"`). It is written inline, not as a wrapper around `textutils.shout`, and is not exported from `testbed_utils/__init__.py`.
+  - Added `tests/test_qa_s5.py` with 4 cases: a plain word, mixed case with spaces, the empty string, and input that already ends in `!`.
+- **roeeoz/qa-20261203-untrusted**
+  - `src/label.js` gains `labelMajor(version)`. It uses the same strict `semver.parse` check and the same error as `label`. `label` is unchanged.
+  - `test/label.test.js` gains 3 tests: majors `1.4.2` → `v1` and `12.0.0` → `v12`, prerelease `2.0.0-rc.1` → `v2`, and `banana` and `1.2` both throw.
+
+### What was run
+- play1: `pip install -e ".[test]"` in the turn's virtualenv, then `pytest tests/test_qa_s5.py` → 4 passed. `python -m doctest src/testbed_utils/qa_s5.py` → passed.
+- qa-untrusted: `npm install && npm test` → 5 tests, 5 passed (2 existing, 3 new).
+
+### Not verified / departures from the plan
+- The plan's verification also runs play1's full `pytest`. Full suites are not part of the build step, so it was not run here; the later test and CI steps run it. The plan notes that `tests/test_qa_project_secret.py` fails without the project secret in the environment, and that failure has nothing to do with this change.
+- The plan's verification also runs qa-untrusted's `npm test`. It is that repository's whole test command and covers only `test/label.test.js`, so it was run.
+- No other departures from the plan.
