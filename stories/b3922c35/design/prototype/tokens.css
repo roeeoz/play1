@@ -16,7 +16,7 @@ ul.entries{list-style:none;margin:0;padding:0}
 .entry{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 20px;margin-bottom:12px}
 .entry .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.entry .who{font-weight:600}.entry time{color:var(--muted);font-size:14px;white-space:nowrap}
 .entry p{margin:4px 0 0}
-.group{font-size:14px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:20px 0 8px;display:flex;justify-content:space-between}
+.group{font-size:14px;font-weight:600;color:var(--muted);margin:20px 0 8px;display:flex;justify-content:space-between}
 .group:first-child{margin-top:0}
 .empty{background:var(--card);border:1px dashed var(--line);border-radius:8px;padding:40px 24px;text-align:center}
 .empty h2{font-size:20px;margin:12px 0 4px}.empty p{color:var(--muted);margin:0 0 16px}
