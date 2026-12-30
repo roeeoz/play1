@@ -164,3 +164,4 @@ Both failure modes return 400 with the same shape:
   non-object such as an array or `null`). No `fields` key.
 
 Nothing is stored when a request is rejected.
+QA S7 auto
