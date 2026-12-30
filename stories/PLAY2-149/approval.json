@@ -1,0 +1,9 @@
+{
+  "storyId": "531c2302-d883-42da-965e-1a2887ec2675",
+  "storyKey": "PLAY2-149",
+  "epicKey": "PLAY2-148",
+  "title": "מפתח מריץ סקריפט שמדפיס \"בוקר טוב\" ותומך בדגל --help",
+  "actor": "qa-s2 (guest)",
+  "approvedAt": "2026-12-23T20:02:29Z",
+  "planHeadSha": "01e3cf6f2955dedf15d033fcb22698c80fb7f632"
+}
