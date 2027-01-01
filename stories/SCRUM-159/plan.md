@@ -21,6 +21,7 @@ No other file in the repository is changed.
 ## Decisions
 
 - **Wording `goodbye world`.** The story asks only for "one farewell line", and this is one. It matches `hello-world/hello.sh` (`hello world`). SCRUM-158 may still agree on other wording (see *Unfinished dependencies*).
+- **The line goes to stdout**, not stderr; the developer confirmed this on 2027-01-01.
 - **Same style as `hello-world/hello.sh`.** The script has a `#!/bin/bash` shebang and a single `echo`. The executable bit is committed in git; if the file system loses it, run `git update-index --chmod=+x e2e-writes/farewell.sh`.
 - **No new pytest test,** because the story allows no other change. The repository's gate (`pytest`) therefore does not cover the script. The merge request description says a test like `tests/test_hello_sh.py` can be added if the story owner wants one.
 
@@ -30,8 +31,8 @@ No test file is added (see Decisions). The build checks the script by hand, as d
 
 ## Departures from the story
 
-- **Halo's story files are also in the diff.** Halo commits `stories/SCRUM-159/plan.md`, the implementation log and `approval.json`, so the merge request has more files than the script. Every earlier Halo merge into this repository has the same files (for example `stories/PLAY-405/`). They are records of the process, not code.
-- **The work goes ahead while the blocker is open.** The person who started the story asked for the merge request even though SCRUM-158 is not Done. The workaround is described below.
+- **Halo's story files are also in the diff.** Halo commits `stories/SCRUM-159/plan.md`, the implementation log and `approval.json`, so the merge request has more files than the script. Every earlier Halo merge into this repository has the same files (for example `stories/PLAY-405/`). They are records of the process, not code. The merge request description says so too, so the story owner sees this departure.
+- **The work goes ahead while the blocker is open.** The request that started this plan said that after the build, Halo opens the merge request into `e2e-writes-base`. It also said that an open blocker is recorded under *Unfinished dependencies* in the merge request's description. The workaround is described below.
 
 ## Left out
 
